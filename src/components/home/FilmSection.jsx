@@ -21,9 +21,6 @@ export function FilmSection() {
 
     let rafId = 0;
 
-    // Keep video smoothly playing on all devices (especially mobile) while scroll drives zoom, captions & transitions
-    video.play().catch(() => {});
-
     const frame = () => {
       rafId = requestAnimationFrame(frame);
       const vh = window.innerHeight;
@@ -32,10 +29,11 @@ export function FilmSection() {
 
       stage.style.visibility = r.top > 2 ? 'hidden' : 'visible';
 
+      if (r.top < vh * 1.5 && r.bottom > 0 && video.paused) {
+        video.play().catch(() => {});
+      }
+
       if (r.top < vh && r.bottom > 0) {
-        if (video.paused) {
-          video.play().catch(() => {});
-        }
         video.style.transform = `scale(${1 + p * 0.18})`;
 
         FILM_CHAPTERS.forEach((chapter, idx) => {
@@ -72,9 +70,8 @@ export function FilmSection() {
           poster={BRAND.heroPoster}
           muted
           playsInline
-          autoPlay
           loop
-          preload="auto"
+          preload="metadata"
           aria-hidden="true"
         />
         <div className="film-tint" />

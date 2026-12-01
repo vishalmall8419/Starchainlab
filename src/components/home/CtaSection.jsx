@@ -62,7 +62,9 @@ export function CtaSection() {
       <div className="bgv">
         <video muted playsInline loop autoPlay preload="none" src={BRAND.heroVideo} />
       </div>
-      {BRAND.astroImage && <img className="bastro" src={BRAND.astroImage} alt="" />}
+      {BRAND.astroImage && (
+        <img className="bastro" src={BRAND.astroImage} alt="" loading="lazy" decoding="async" />
+      )}
 
       <div className="wrap bookg">
         <div className="rise">

@@ -1,7 +1,7 @@
 export const BRAND = {
   name: 'StarchainLab',
   short: 'StarchainLab',
-  logo: '/img/starchain-logo.png',
+  logo: '/img/starchain-logo.webp',
   phone: '+91 91043 79253',
   phoneRaw: '+919104379253',
   phoneAlt: '+91 77729 61169',
@@ -10,7 +10,7 @@ export const BRAND = {
   heroVideo: '/video/hero-tech.mp4',
   filmVideo: '/video/film-starchain.mp4',
   heroPoster: '/img/hero-bg.webp',
-  astroImage: '/img/starchain-hero-3d.png',
+  astroImage: '/img/starchain-hero-3d.webp',
 };
 
 export const NAV_DROPDOWN_ITEMS = [

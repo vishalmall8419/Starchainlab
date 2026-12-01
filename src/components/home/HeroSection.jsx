@@ -209,7 +209,7 @@ export function HeroSection({ onNavigate, onReady }) {
             playsInline
             loop
             autoPlay
-            preload="auto"
+            preload="metadata"
             poster={BRAND.heroPoster}
           >
             <source src={BRAND.heroVideo} type="video/mp4" />
@@ -253,7 +253,7 @@ export function HeroSection({ onNavigate, onReady }) {
 
         <div className="astro" id="astro" ref={astroRef}>
           {BRAND.astroImage ? (
-            <img src={BRAND.astroImage} alt="" fetchPriority="high" />
+            <img src={BRAND.astroImage} alt="" fetchPriority="high" decoding="async" />
           ) : (
             <div className="astro-core">
               <div className="astro-orb" />
@@ -266,7 +266,7 @@ export function HeroSection({ onNavigate, onReady }) {
         <div className="fog" />
 
         <div className="lbrand">
-          <img src={BRAND.logo} alt={BRAND.name} />
+          <img src={BRAND.logo} alt={BRAND.name} decoding="async" />
         </div>
 
         <div className="counter" aria-hidden="true">

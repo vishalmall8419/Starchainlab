@@ -1,7 +1,10 @@
-import { useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { SHOWCASE_CHAPTERS } from '../../data/homeData';
 import { Button } from '../common/Button';
-import { ShowcaseModal } from './ShowcaseModal';
+
+const ShowcaseModal = lazy(() =>
+  import('./ShowcaseModal').then((m) => ({ default: m.ShowcaseModal }))
+);
 
 const CAPABILITY_PILLS = [
   'MLM Software',
@@ -18,6 +21,27 @@ const CAPABILITY_PILLS = [
 export function ShowcaseSection({ onNavigate }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [activeTab, setActiveTab] = useState(0);
+  const sectionRef = useRef(null);
+  const previewVideoRef = useRef(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const video = previewVideoRef.current;
+    if (!section || !video) return undefined;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { rootMargin: '250px 0px' }
+    );
+    io.observe(section);
+    return () => io.disconnect();
+  }, []);
 
   const openModal = (tabIdx = 0) => {
     setActiveTab(tabIdx);
@@ -25,7 +49,7 @@ export function ShowcaseSection({ onNavigate }) {
   };
 
   return (
-    <section id="showcase" className="pad">
+    <section id="showcase" ref={sectionRef} className="pad">
       <div className="wrap sc-wrap-wide">
         <div className="sc-showcase-card">
           <div className="sc-showcase-grid">
@@ -78,13 +102,13 @@ export function ShowcaseSection({ onNavigate }) {
             >
               <div className="sc-video-frame">
                 <video
+                  ref={previewVideoRef}
                   src={SHOWCASE_CHAPTERS[0].video}
                   poster={SHOWCASE_CHAPTERS[0].poster}
-                  autoPlay
                   muted
                   loop
                   playsInline
-                  preload="auto"
+                  preload="none"
                 />
                 <span className="sc-live-badge">
                   <i /> 02:00 FULL REEL
@@ -113,14 +137,18 @@ export function ShowcaseSection({ onNavigate }) {
         </div>
       </div>
 
-      <ShowcaseModal
-        isOpen={modalOpen}
-        chapters={SHOWCASE_CHAPTERS}
-        activeIndex={activeTab}
-        onSelectTab={setActiveTab}
-        onClose={() => setModalOpen(false)}
-        onNavigate={onNavigate}
-      />
+      {modalOpen && (
+        <Suspense fallback={null}>
+          <ShowcaseModal
+            isOpen={modalOpen}
+            chapters={SHOWCASE_CHAPTERS}
+            activeIndex={activeTab}
+            onSelectTab={setActiveTab}
+            onClose={() => setModalOpen(false)}
+            onNavigate={onNavigate}
+          />
+        </Suspense>
+      )}
     </section>
   );
 }
