@@ -483,6 +483,7 @@
   height: 34px;
   width: auto;
   display: block;
+  filter: brightness(0) invert(1) drop-shadow(0 1px 6px rgba(0, 0, 0, 0.25));
 }
 
 .ready .lbrand {
