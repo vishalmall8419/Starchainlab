@@ -5,15 +5,15 @@
   --line: #e4e2dc;
   --soft: #f3f1ec;
   --dark: #0b0e14;
-  --accent: #059669;
+  --accent: #1d4ed8;
   --accent2: #d97706;
-  --ok: #10b981;
+  --ok: #1d4ed8;
   --serif: 'Instrument Serif', Georgia, serif;
   --sans: 'Inter', system-ui, sans-serif;
   --m: 'JetBrains Mono', ui-monospace, monospace;
-  --cy: #10b981;
-  --bl: #059669;
-  --gl: #34d399;
+  --cy: #1d4ed8;
+  --bl: #1d4ed8;
+  --gl: #2563eb;
   --vh: 100vh;
   --r: 22px;
   --pad: clamp(20px, 5vw, 72px);
@@ -164,13 +164,13 @@ h2.big em {
 
 .btn.cy {
   background: var(--cy);
-  color: #03150e;
+  color: #ffffff;
 }
 
 .btn.cy:hover {
   background: var(--gl);
   transform: translateY(-2px);
-  box-shadow: 0 12px 30px -10px rgba(16, 185, 129, 0.55);
+  box-shadow: 0 12px 26px -10px rgba(29, 78, 216, 0.42);
 }
 
 .btn.out {
@@ -406,10 +406,10 @@ nav.links > .dd > button:hover {
 }
 
 .menu-card:hover {
-  background: #f0fdf8;
-  border-color: rgba(5, 150, 105, 0.5);
+  background: #eff6ff;
+  border-color: rgba(29, 78, 216, 0.45);
   transform: translateY(-2px);
-  box-shadow: 0 14px 28px -16px rgba(5, 150, 105, 0.45);
+  box-shadow: 0 14px 28px -16px rgba(29, 78, 216, 0.35);
 }
 
 .menu-thumb {
@@ -501,11 +501,11 @@ nav.links > .dd > button:hover {
 }
 
 .menu-foot:hover {
-  background: #11221d;
+  background: #131b2e;
 }
 
 .menu-foot b {
-  color: #34d399;
+  color: #60a5fa;
   font-size: 13.5px;
   white-space: nowrap;
 }

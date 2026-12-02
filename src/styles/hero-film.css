@@ -389,7 +389,7 @@
 
 .hcopy h1 em.g {
   font-style: normal;
-  background: linear-gradient(100deg, #047857, #10b981);
+  background: linear-gradient(100deg, #1e3a8a, #2563eb);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -654,7 +654,7 @@
   text-transform: uppercase;
   margin-bottom: 12px;
   opacity: 1;
-  color: #6ee7b7;
+  color: #93c5fd;
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7);
 }
 
