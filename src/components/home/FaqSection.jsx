@@ -1,22 +1,15 @@
 import { FAQ_ITEMS } from '../../data/homeData';
 
-export function FaqSection() {
+export function FaqSection({ onNavigate }) {
   return (
-    <section id="faq" className="pad">
-      <div className="wrap faqg">
-        <div className="rise">
-          <span className="kick">FAQ</span>
-          <h2>
-            Questions owners
-            <br />
-            ask us.
-          </h2>
-          <p className="lede">
-            Still wondering about something? Ask us on the free call. No sales pitch.
-          </p>
+    <section className="pad light" id="faq">
+      <div className="wrap">
+        <div className="center">
+          <span className="kick rv">FAQ</span>
+          <h2 className="rv d1">Commonly asked questions</h2>
         </div>
 
-        <div className="faql" id="faql">
+        <div className="faq">
           {FAQ_ITEMS.map((item) => (
             <details key={item.q}>
               <summary>{item.q}</summary>
@@ -24,6 +17,12 @@ export function FaqSection() {
             </details>
           ))}
         </div>
+      </div>
+
+      <div className="secta rv">
+        <a className="btn cy" href="#book" onClick={(e) => onNavigate(e, '#book')}>
+          Still have questions? Ask us on a free call →
+        </a>
       </div>
     </section>
   );

@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react';
 import gsap from 'gsap';
 import { BRAND } from '../../data/homeData';
-import { Button } from '../common/Button';
 
 const NEED_OPTIONS = [
   'Web3, Blockchain & Smart Contracts',
@@ -13,26 +12,46 @@ const NEED_OPTIONS = [
   'Not sure yet',
 ];
 
-export function CtaSection() {
+export function CtaSection({ selectedTrack }) {
   const [activeTab, setActiveTab] = useState('msg');
   const [submitted, setSubmitted] = useState(false);
+  const [prevTrack, setPrevTrack] = useState(selectedTrack);
   const [form, setForm] = useState({
     name: '',
     phone: '',
     email: '',
     biz: '',
-    need: NEED_OPTIONS[0],
+    need: selectedTrack && NEED_OPTIONS.includes(selectedTrack) ? selectedTrack : NEED_OPTIONS[0],
     note: '',
     company: '',
   });
   const [errors, setErrors] = useState({});
   const formRef = useRef(null);
 
+  if (selectedTrack !== prevTrack) {
+    setPrevTrack(selectedTrack);
+    if (selectedTrack && NEED_OPTIONS.includes(selectedTrack)) {
+      setForm((prev) => ({ ...prev, need: selectedTrack }));
+      setSubmitted(false);
+    }
+  }
+
+  const validateField = (name, value) => {
+    if (name === 'name') return !value.trim() ? 'Please enter your name' : '';
+    if (name === 'email') {
+      return !value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())
+        ? 'Please enter a valid email'
+        : '';
+    }
+    return '';
+  };
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
-    if (errors[name]) {
-      setErrors((prev) => ({ ...prev, [name]: false }));
+    if (name === 'name' || name === 'email') {
+      const err = validateField(name, value);
+      setErrors((prev) => ({ ...prev, [name]: err }));
     }
   };
 
@@ -40,13 +59,12 @@ export function CtaSection() {
     e.preventDefault();
     if (form.company) return;
 
-    const nextErrors = {};
-    if (!form.name.trim()) nextErrors.name = true;
-    if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
-      nextErrors.email = true;
-    }
+    const nextErrors = {
+      name: validateField('name', form.name),
+      email: validateField('email', form.email),
+    };
 
-    if (Object.keys(nextErrors).length > 0) {
+    if (nextErrors.name || nextErrors.email) {
       setErrors(nextErrors);
       if (formRef.current) {
         gsap.fromTo(formRef.current, { x: -8 }, { x: 0, duration: 0.5, ease: 'elastic.out(1,.3)' });
@@ -58,55 +76,22 @@ export function CtaSection() {
   };
 
   return (
-    <section id="book">
-      <div className="bgv">
+    <section className="cta" id="book">
+      <div className="cta-bgv" aria-hidden="true">
         <video muted playsInline loop autoPlay preload="none" src={BRAND.heroVideo} />
+        <div className="cta-bgv-fade" />
       </div>
-      {BRAND.astroImage && (
-        <img className="bastro" src={BRAND.astroImage} alt="" loading="lazy" decoding="async" />
-      )}
+      <div className="wrap" style={{ position: 'relative', zIndex: 2 }}>
+        <h2 className="rv">
+          Let&apos;s get your <em>idea built.</em>
+        </h2>
+        <p className="rv d1">
+          Book a free 20-minute strategy call. We&apos;ll go through your idea and tell you
+          exactly how we would build it.
+        </p>
 
-      <div className="wrap bookg">
-        <div className="rise">
-          <span className="kick">Free strategy call</span>
-          <h2>
-            Let&apos;s get your
-            <br />
-            <em className="g">idea built.</em>
-          </h2>
-          <p className="lede" style={{ color: '#33404f' }}>
-            Pick a time. In 20 minutes we&apos;ll go through your idea and tell you exactly how we
-            would build it.
-          </p>
-          <ul>
-            <li>Free, no obligation</li>
-            <li>Fixed prices, no long-term contracts</li>
-            <li>You own everything we build</li>
-          </ul>
-          <p className="callline">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path
-                d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinejoin="round"
-              />
-            </svg>
-            <span>
-              Call or text <a href={`tel:${BRAND.phoneRaw}`}>{BRAND.phone}</a> ·{' '}
-              <a href={`tel:${BRAND.phoneAltRaw}`}>{BRAND.phoneAlt}</a>
-            </span>
-          </p>
-          <p style={{ fontWeight: 600 }}>
-            Or email{' '}
-            <a href={`mailto:${BRAND.email}`} style={{ color: 'var(--bl)' }}>
-              {BRAND.email}
-            </a>
-          </p>
-        </div>
-
-        <div className="leadbox rise">
-          <div className="ltabs" role="tablist">
+        <div className="ghlform rv d2">
+          <div className="lform-tabs" role="tablist">
             <button
               type="button"
               role="tab"
@@ -125,90 +110,125 @@ export function CtaSection() {
             </button>
           </div>
 
-          <div className="lpane">
-            {!submitted ? (
-              <form className="lform" ref={formRef} onSubmit={handleSubmit} noValidate>
+          {!submitted ? (
+            <form ref={formRef} onSubmit={handleSubmit} noValidate>
+              <div className="lform-grid">
                 <label>
-                  Your name
+                  Your name *
                   <input
                     name="name"
                     value={form.name}
                     onChange={handleChange}
                     className={errors.name ? 'field-err' : ''}
+                    placeholder="John Doe"
                     required
                   />
+                  {errors.name && <span className="lform-err">{errors.name}</span>}
                 </label>
+
                 <label>
                   Phone
-                  <input name="phone" type="tel" value={form.phone} onChange={handleChange} />
+                  <input
+                    name="phone"
+                    type="tel"
+                    value={form.phone}
+                    onChange={handleChange}
+                    placeholder="+91 98765 43210"
+                  />
                 </label>
+
                 <label>
-                  Email
+                  Email *
                   <input
                     name="email"
                     type="email"
                     value={form.email}
                     onChange={handleChange}
                     className={errors.email ? 'field-err' : ''}
+                    placeholder="you@company.com"
                     required
                   />
+                  {errors.email && <span className="lform-err">{errors.email}</span>}
                 </label>
+
                 <label>
-                  Business name
+                  Company / Project
                   <input
                     name="biz"
-                    placeholder="Optional"
                     value={form.biz}
                     onChange={handleChange}
+                    placeholder="Your brand or platform"
                   />
                 </label>
+
                 <label className="full">
-                  What do you need?
+                  What are we building?
                   <select name="need" value={form.need} onChange={handleChange}>
-                    {NEED_OPTIONS.map((option) => (
-                      <option key={option} value={option}>
-                        {option}
+                    {NEED_OPTIONS.map((opt) => (
+                      <option key={opt} value={opt}>
+                        {opt}
                       </option>
                     ))}
                   </select>
                 </label>
+
                 <label className="full">
-                  Anything we should know?
+                  Project details
                   <textarea
                     name="note"
-                    placeholder={
-                      activeTab === 'call'
-                        ? 'Preferred time slot, your goals, your timeline'
-                        : 'Optional: your goals, your area, your timeline'
-                    }
+                    rows={3}
                     value={form.note}
                     onChange={handleChange}
+                    placeholder="Tell us about your timeline, features, or goals..."
                   />
                 </label>
-                <div className="hp" aria-hidden="true">
-                  <input
-                    name="company"
-                    tabIndex={-1}
-                    autoComplete="off"
-                    value={form.company}
-                    onChange={handleChange}
-                  />
-                </div>
-                <Button variant="cy" type="submit">
-                  {activeTab === 'call' ? 'Request a call' : 'Send it'}
-                </Button>
-                <p className="fine">
-                  A real person replies within one business day. Prefer to talk? Call or text{' '}
-                  <a href={`tel:${BRAND.phoneRaw}`}>{BRAND.phone}</a> or{' '}
-                  <a href={`tel:${BRAND.phoneAltRaw}`}>{BRAND.phoneAlt}</a>.
-                </p>
-              </form>
-            ) : (
-              <div className="fmsg ok" role="status" aria-live="polite">
-                <strong>Thanks, we got it.</strong> We&apos;ll reply within one business day.
+
+                <input
+                  type="text"
+                  name="company"
+                  value={form.company}
+                  onChange={handleChange}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  style={{ display: 'none' }}
+                  aria-hidden="true"
+                />
               </div>
-            )}
-          </div>
+
+              <div className="lform-actions">
+                <button className="btn cy" type="submit">
+                  {activeTab === 'call' ? 'Request Strategy Call →' : 'Send Project Inquiry →'}
+                </button>
+                <div className="lform-direct">
+                  Call/Text <a href={`tel:${BRAND.phoneRaw}`}>{BRAND.phone}</a> ·{' '}
+                  <a href={`tel:${BRAND.phoneAltRaw}`}>{BRAND.phoneAlt}</a> ·{' '}
+                  <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
+                </div>
+              </div>
+            </form>
+          ) : (
+            <div className="lform-ok">
+              <h3>Request received — thank you!</h3>
+              <p>
+                We&apos;ve got your inquiry for <strong>{form.need}</strong>. Our engineering lead
+                will reach out within 24 hours, or call us directly at{' '}
+                <a href={`tel:${BRAND.phoneRaw}`} style={{ color: 'var(--cy)' }}>
+                  {BRAND.phone}
+                </a>
+                .
+              </p>
+              <button
+                type="button"
+                className="btn out"
+                onClick={() => {
+                  setSubmitted(false);
+                  setForm((prev) => ({ ...prev, note: '' }));
+                }}
+              >
+                Send another inquiry
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </section>

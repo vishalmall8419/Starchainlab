@@ -1,107 +1,72 @@
 import { useEffect, useRef } from 'react';
-import { BRAND, FILM_CHAPTERS } from '../../data/homeData';
 
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const seg = (p, a, b) => clamp((p - a) / (b - a));
-
-export function FilmSection() {
-  const filmRef = useRef(null);
-  const stageRef = useRef(null);
-  const videoRef = useRef(null);
-  const whiteoutRef = useRef(null);
-  const capRefs = useRef([]);
-  const progRefs = useRef([]);
+export function FilmSection({ onNavigate, onOpenVsl }) {
+  const vslRef = useRef(null);
 
   useEffect(() => {
-    const film = filmRef.current;
-    const stage = stageRef.current;
-    const video = videoRef.current;
-    const wo = whiteoutRef.current;
-    if (!film || !stage || !video || !wo) return undefined;
+    const v = vslRef.current;
+    if (!v || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
-    let rafId = 0;
-
-    const frame = () => {
-      rafId = requestAnimationFrame(frame);
-      const vh = window.innerHeight;
-      const r = film.getBoundingClientRect();
-      const p = clamp(-r.top / Math.max(1, film.offsetHeight - vh));
-
-      stage.style.visibility = r.top > 2 ? 'hidden' : 'visible';
-
-      if (r.top < vh * 1.5 && r.bottom > 0 && video.paused) {
-        video.play().catch(() => {});
-      }
-
-      if (r.top < vh && r.bottom > 0) {
-        video.style.transform = `scale(${1 + p * 0.18})`;
-
-        FILM_CHAPTERS.forEach((chapter, idx) => {
-          const el = capRefs.current[idx];
-          const bar = progRefs.current[idx];
-          const [a, b] = chapter.span;
-          const w = Math.min(0.02, (b - a) / 4);
-          const o = Math.min(seg(p, a, a + w), 1 - seg(p, b - w, b));
-          if (el) {
-            el.style.opacity = o;
-            el.style.transform = `translateY(${(1 - o) * 16}px)`;
-          }
-          if (bar) {
-            bar.classList.toggle('on', p >= a && p <= b);
-          }
-        });
-
-        wo.style.opacity = Math.max(1 - seg(p, 0, 0.025), seg(p, 0.955, 0.995));
-      }
+    let q = 0;
+    const f = () => {
+      q = 0;
+      const top = v.getBoundingClientRect().top;
+      const h = v.offsetHeight;
+      const start = window.innerHeight;
+      const end = Math.max(80, (window.innerHeight - h) / 2);
+      const p = Math.min(1, Math.max(0, (start - top) / Math.max(1, start - end)));
+      v.style.setProperty('--grow', (0.2 + 0.8 * p).toFixed(3));
     };
 
-    rafId = requestAnimationFrame(frame);
+    const onScroll = () => {
+      if (!q) q = requestAnimationFrame(f);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', f);
+    f();
+
     return () => {
-      cancelAnimationFrame(rafId);
+      cancelAnimationFrame(q);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', f);
     };
   }, []);
 
   return (
-    <section id="film" ref={filmRef} aria-label="How StarchainLab builds and scales">
-      <div className="stage" ref={stageRef}>
-        <video
-          ref={videoRef}
-          src={BRAND.filmVideo}
-          poster={BRAND.heroPoster}
-          muted
-          playsInline
-          loop
-          preload="metadata"
-          aria-hidden="true"
-        />
-        <div className="film-tint" />
-
-        {FILM_CHAPTERS.map((chapter, idx) => (
-          <div
-            key={chapter.k}
-            className={`cap${chapter.align === 'right' ? ' r' : ''}`}
-            ref={(el) => {
-              capRefs.current[idx] = el;
-            }}
-          >
-            <small>{chapter.k}</small>
-            <h3>{chapter.title}</h3>
-            <p>{chapter.desc}</p>
-          </div>
-        ))}
-
-        <div className="fprog" id="fprog">
-          {FILM_CHAPTERS.map((chapter, idx) => (
-            <i
-              key={chapter.k}
-              ref={(el) => {
-                progRefs.current[idx] = el;
-              }}
-            />
-          ))}
+    <section className="pad light vslsec" id="video">
+      <div className="wrap">
+        <div className="center">
+          <span className="kick rv">Watch</span>
+          <h2 className="rv d1">See how StarchainLab builds &amp; scales</h2>
+          <p className="sub rv d2" style={{ marginTop: '20px' }}>
+            Hit play for a quick look at how we engineer Web3, trading bots, MLM, ERP &amp; mobile
+            platforms that turn users into customers.
+          </p>
         </div>
 
-        <div className="whiteout" id="whiteout" ref={whiteoutRef} />
+        <button
+          className="vbig"
+          id="vslbig"
+          ref={vslRef}
+          type="button"
+          aria-label="Play StarchainLab showcase video"
+          onClick={onOpenVsl}
+        >
+          <img
+            src="/img/hero-bg.webp"
+            alt="StarchainLab platform showcase video"
+            loading="lazy"
+          />
+          <span className="vpl" />
+          <span className="vlen">2:00</span>
+        </button>
+      </div>
+
+      <div className="secta rv">
+        <a className="btn cy" href="#book" onClick={(e) => onNavigate(e, '#book')}>
+          Book a free call →
+        </a>
       </div>
     </section>
   );

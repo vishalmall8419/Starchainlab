@@ -1,50 +1,91 @@
 import { BRAND } from '../../data/homeData';
-import { BrandMark } from '../common/BrandMark';
 
 export function Footer({ onNavigate }) {
   return (
-    <footer className="llq-footer">
-      <div className="wrap">
+    <footer className="site-footer">
+      <div className="footer-bgv" aria-hidden="true">
+        <video muted playsInline loop autoPlay preload="none" src={BRAND.heroVideo} />
+        <div className="footer-bgv-fade" />
+      </div>
+
+      <div className="wrap footer-wrap">
         <div className="fg">
           <div>
-            <BrandMark name={BRAND.name} onClick={(e) => onNavigate(e, '#top')} />
-            <p style={{ maxWidth: '300px', opacity: 0.75, marginTop: '12px' }}>
+            <a
+              className="fbrand"
+              href="#hero"
+              onClick={(e) => onNavigate(e, '#hero')}
+              aria-label={BRAND.name}
+            >
+              <img src={BRAND.logo} alt={BRAND.name} loading="lazy" />
+              <span>{BRAND.name}</span>
+            </a>
+            <p className="fdesc">
               Blockchain, Web3, trading bots, MLM, CRM/ERP/POS, e-commerce, mobile apps, gaming,
               and digital marketing engineered to scale.
             </p>
           </div>
+
           <div>
             <h4>Services</h4>
-            <a href="#what" onClick={(e) => onNavigate(e, '#what')}>Blockchain, Web3 &amp; Smart Contracts</a>
-            <a href="#what" onClick={(e) => onNavigate(e, '#what')}>Trading Sites &amp; Algo Bots</a>
-            <a href="#what" onClick={(e) => onNavigate(e, '#what')}>MLM, CRM, ERP &amp; POS</a>
-            <a href="#what" onClick={(e) => onNavigate(e, '#what')}>Crypto Wallets &amp; Apps</a>
-            <a href="#what" onClick={(e) => onNavigate(e, '#what')}>E-Commerce, Gaming &amp; Marketing</a>
+            <a href="#what" onClick={(e) => onNavigate(e, '#what')}>
+              Blockchain, Web3 &amp; Smart Contracts
+            </a>
+            <a href="#what" onClick={(e) => onNavigate(e, '#what')}>
+              Trading Sites &amp; Algo Bots
+            </a>
+            <a href="#what" onClick={(e) => onNavigate(e, '#what')}>
+              MLM, CRM, ERP &amp; POS
+            </a>
+            <a href="#what" onClick={(e) => onNavigate(e, '#what')}>
+              Crypto Wallets &amp; Apps
+            </a>
+            <a href="#what" onClick={(e) => onNavigate(e, '#what')}>
+              E-Commerce, Gaming &amp; Marketing
+            </a>
           </div>
+
           <div>
             <h4>Company</h4>
-            <a href="#work" onClick={(e) => onNavigate(e, '#work')}>Work</a>
-            <a href="#results" onClick={(e) => onNavigate(e, '#results')}>Results</a>
-            <a href="#reviews" onClick={(e) => onNavigate(e, '#reviews')}>Reviews</a>
-            <a href="#faq" onClick={(e) => onNavigate(e, '#faq')}>FAQ</a>
+            <a href="/about" onClick={(e) => onNavigate(e, '/about')}>
+              About
+            </a>
+            <a href="/marketing" onClick={(e) => onNavigate(e, '/marketing')}>
+              Marketing
+            </a>
+            <a href="#work" onClick={(e) => onNavigate(e, '#work')}>
+              Work
+            </a>
+            <a href="#results" onClick={(e) => onNavigate(e, '#results')}>
+              Results
+            </a>
+            <a href="#reviews" onClick={(e) => onNavigate(e, '#reviews')}>
+              Reviews
+            </a>
+            <a href="#faq" onClick={(e) => onNavigate(e, '#faq')}>
+              FAQ
+            </a>
           </div>
+
           <div>
             <h4>Get in touch</h4>
             <a href={`tel:${BRAND.phoneRaw}`}>Call or text {BRAND.phone}</a>
             <a href={`tel:${BRAND.phoneAltRaw}`}>Call or text {BRAND.phoneAlt}</a>
             <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
-            <a href="#book" onClick={(e) => onNavigate(e, '#book')}>Book a free call</a>
+            <a href="#book" onClick={(e) => onNavigate(e, '#book')}>
+              Book a free call
+            </a>
           </div>
         </div>
 
         <div className="fbot">
           <span>© 2026 {BRAND.name}. All rights reserved.</span>
           <span>
-            <a href="#top" style={{ display: 'inline' }} onClick={(e) => onNavigate(e, '#top')}>
+            <a href="#hero" onClick={(e) => onNavigate(e, '#hero')}>
               Privacy
             </a>{' '}
-            / {' '}
-            <a href="#top" style={{ display: 'inline' }} onClick={(e) => onNavigate(e, '#top')}>
+            /{' '}
+            <a href="#hero" onClick={(e) => onNavigate(e, '#hero')}>
               Terms
             </a>
           </span>

@@ -1,275 +1,206 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import Lenis from 'lenis';
+import { useCallback, useEffect, useState } from 'react';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
 import { StickyMobileBar } from '../components/layout/StickyMobileBar';
-import { CustomCursor } from '../components/common/CustomCursor';
 import { HeroSection } from '../components/home/HeroSection';
 import { FilmSection } from '../components/home/FilmSection';
 import { ShowcaseSection } from '../components/home/ShowcaseSection';
-import { ServicesSection } from '../components/home/ServicesSection';
-import { WorkSection } from '../components/home/WorkSection';
-import { ProofSection } from '../components/home/ProofSection';
-import { ReviewsSection } from '../components/home/ReviewsSection';
+import { RealitySection } from '../components/home/RealitySection';
 import { HowItWorksSection } from '../components/home/HowItWorksSection';
+import { WorkSection } from '../components/home/WorkSection';
+import { ReviewsSection } from '../components/home/ReviewsSection';
+import { ServicesSection } from '../components/home/ServicesSection';
+import { IndustrySection } from '../components/home/IndustrySection';
+import { ProofSection } from '../components/home/ProofSection';
+import { PromiseSection } from '../components/home/PromiseSection';
+import { PricingSection } from '../components/home/PricingSection';
 import { FaqSection } from '../components/home/FaqSection';
 import { CtaSection } from '../components/home/CtaSection';
 
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-
-export function HomePage() {
-  const [heroReady, setHeroReady] = useState(false);
+export function HomePage({ onNavigateRoute }) {
   const [navSolid, setNavSolid] = useState(false);
-  const [navHidden, setNavHidden] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
   const [dockVisible, setDockVisible] = useState(false);
+  const [lightbox, setLightbox] = useState(null);
+  const [selectedTrack, setSelectedTrack] = useState('');
 
-  const lenisRef = useRef(null);
-  const menuOpenRef = useRef(false);
-
-  useEffect(() => {
-    menuOpenRef.current = menuOpen;
-  }, [menuOpen]);
-
-  const handleHeroReady = useCallback(() => {
-    setHeroReady(true);
-  }, []);
-
-  const handleNavigate = useCallback((e, targetSelector) => {
-    if (!targetSelector || targetSelector.length < 2 || !targetSelector.startsWith('#')) return;
-    const targetEl = document.querySelector(targetSelector);
-    if (!targetEl) return;
-    e.preventDefault();
-    setMenuOpen(false);
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(targetEl, { offset: -10, duration: 1.5 });
-    } else {
+  const handleNavigate = useCallback(
+    (e, targetSelector) => {
+      if (!targetSelector) return;
+      if (targetSelector === '/about' || targetSelector === '/marketing') {
+        e.preventDefault();
+        onNavigateRoute?.(targetSelector);
+        return;
+      }
+      if (targetSelector.length < 2 || !targetSelector.startsWith('#')) return;
+      const targetEl = document.querySelector(targetSelector);
+      if (!targetEl) return;
+      e.preventDefault();
       targetEl.scrollIntoView({ behavior: 'smooth' });
-    }
+    },
+    [onNavigateRoute]
+  );
+
+  const openVsl = useCallback(() => {
+    setLightbox({ type: 'video', src: '/video/showcase-full.mp4', poster: '/img/hero-bg.webp' });
+  }, []);
+
+  const openWork = useCallback((item) => {
+    if (!item) return;
+    setLightbox({
+      type: 'work',
+      src: item.src,
+      label: item.label || 'Platform Preview',
+      tag: item.tag || 'StarchainLab Build',
+    });
+  }, []);
+
+  const closeLightbox = useCallback(() => {
+    setLightbox(null);
   }, []);
 
   useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: !reduce,
-    });
-    lenisRef.current = lenis;
-
-    const rafTick = (t) => lenis.raf(t * 1000);
-    gsap.ticker.add(rafTick);
-    gsap.ticker.lagSmoothing(0);
-
-    let lastY = 0;
-    const onLenisScroll = ({ scroll }) => {
-      setNavSolid(scroll > 60);
-      setNavHidden(scroll > lastY && scroll > 400 && !menuOpenRef.current);
-      lastY = scroll;
+    const revealVisible = () => {
+      const vh = window.innerHeight;
+      document.querySelectorAll('.rv:not(.in)').forEach((el) => {
+        if (el.getBoundingClientRect().top < vh * 0.98) {
+          el.classList.add('in');
+        }
+      });
     };
-    lenis.on('scroll', onLenisScroll);
 
-    // IntersectionObservers for .rise, .rv, #deal, #chat, and count-up
+    const onScroll = () => {
+      setNavSolid(window.scrollY > 10);
+      setDockVisible(window.scrollY > 600);
+      revealVisible();
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
     const io = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in');
-            io.unobserve(entry.target);
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
           }
         });
       },
-      { rootMargin: '0px 0px 80px 0px', threshold: 0.01 }
+      { rootMargin: '0px 0px 40px 0px', threshold: 0.01 }
     );
-    document.querySelectorAll('.rise, .rv').forEach((el) => io.observe(el));
+    document.querySelectorAll('.rv').forEach((el) => io.observe(el));
 
-    const dealEl = document.getElementById('deal');
-    let dealObs;
-    if (dealEl) {
-      dealObs = new IntersectionObserver(
-        (entries, obs) => {
-          if (entries[0].isIntersecting) {
-            dealEl.classList.add('in');
-            obs.disconnect();
-          }
-        },
-        { rootMargin: '0px 0px 100px 0px', threshold: 0.05 }
-      );
-      dealObs.observe(dealEl);
-    }
-
-    const chatEl = document.getElementById('chat');
-    let chatObs;
-    if (chatEl) {
-      const chatMsgs = [...chatEl.querySelectorAll('.m')];
-      let chatOn = false;
-      chatObs = new IntersectionObserver(
-        (entries, obs) => {
-          if (entries[0].isIntersecting && !chatOn) {
-            chatOn = true;
-            chatMsgs
-              .filter((m) => m.offsetParent !== null)
-              .forEach((m, i) => setTimeout(() => m.classList.add('in'), 150 + i * 700));
-            obs.disconnect();
-          }
-        },
-        { threshold: 0.4 }
-      );
-      chatObs.observe(chatEl);
-    }
-
-    const countObs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          countObs.unobserve(entry.target);
-          const el = entry.target;
-          const end = +el.dataset.count;
+    const cio = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          obs.unobserve(e.target);
+          const el = e.target;
+          const to = Number(el.dataset.count || 0);
           const suf = el.dataset.suf || '';
-          const t0 = performance.now();
-          const step = (now) => {
-            const k = clamp((now - t0) / 1600);
-            const v = Math.round(end * (1 - Math.pow(1 - k, 3)));
-            el.textContent = v.toLocaleString() + suf;
-            if (k < 1) requestAnimationFrame(step);
+          let t0 = null;
+          const f = (t) => {
+            if (t0 === null) t0 = t;
+            const k = Math.min(1, (t - t0) / 1400);
+            const v = 1 - Math.pow(1 - k, 3);
+            el.textContent = `${Math.round(to * v).toLocaleString('en-US')}${suf}`;
+            if (k < 1) requestAnimationFrame(f);
           };
-          requestAnimationFrame(step);
+          requestAnimationFrame(f);
         });
       },
       { threshold: 0.6 }
     );
-    document.querySelectorAll('[data-count]').forEach((el) => countObs.observe(el));
+    document.querySelectorAll('[data-count]').forEach((el) => cio.observe(el));
 
-    // Legacy LinQ scroll-frame loop for stack, horizontal work, process, and dock
-    const svcs = [...document.querySelectorAll('.stack .svc')];
-    const work = document.getElementById('work');
-    const track = document.getElementById('track');
-    const wbar = document.getElementById('wbar');
-    const wks = [...document.querySelectorAll('.wk')];
-    const proc = document.getElementById('process');
-    const sl = [...document.querySelectorAll('#slist li')];
-    const sv = [...document.querySelectorAll('#sviz img')];
-    const sbar = document.getElementById('sbar');
-    const film = document.getElementById('film');
-    const book = document.getElementById('book');
-    let scur = 0;
-    let rafId = 0;
-
-    const prog = (el) => {
-      if (!el) return 0;
-      return clamp(-el.getBoundingClientRect().top / Math.max(1, el.offsetHeight - window.innerHeight));
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setLightbox(null);
     };
-
-    const frame = () => {
-      rafId = requestAnimationFrame(frame);
-      const vh = window.innerHeight;
-
-      // Guaranteed reveal fallback for .rise, .rv, and #deal
-      document.querySelectorAll('.rise:not(.in), .rv:not(.in)').forEach((el) => {
-        if (el.getBoundingClientRect().top < vh * 0.96) {
-          el.classList.add('in');
-        }
-      });
-      if (dealEl && !dealEl.classList.contains('in') && dealEl.getBoundingClientRect().top < vh * 0.96) {
-        dealEl.classList.add('in');
-      }
-
-      // Stack scale & brightness
-      svcs.forEach((s, i) => {
-        const nx = svcs[i + 1];
-        if (!nx) return;
-        const k = clamp(1 - (nx.getBoundingClientRect().top - s.getBoundingClientRect().top) / s.offsetHeight);
-        s.style.transform = `scale(${1 - k * 0.06})`;
-        s.style.filter = `brightness(${1 - k * 0.25})`;
-      });
-
-      // Horizontal work + 3D perspective cards
-      if (work && track && wbar) {
-        const wr = work.getBoundingClientRect();
-        if (wr.top < vh && wr.bottom > 0) {
-          const wp = prog(work);
-          const max = Math.max(0, track.scrollWidth - window.innerWidth);
-          track.style.transform = `translateX(${-wp * max}px)`;
-          wbar.style.width = `${wp * 100}%`;
-          const isMobile = window.innerWidth <= 760;
-          wks.forEach((w) => {
-            if (isMobile) {
-              w.style.transform = 'none';
-              return;
-            }
-            const b = w.getBoundingClientRect();
-            const c = (b.left + b.width / 2) / window.innerWidth - 0.5;
-            w.style.transform = `rotateY(${-c * 22}deg) translateZ(${-Math.abs(c) * 120}px)`;
-          });
-        }
-      }
-
-      // Process steps & images
-      if (proc && sbar) {
-        const pr = proc.getBoundingClientRect();
-        if (pr.top < vh && pr.bottom > 0) {
-          const pp = prog(proc);
-          const i = Math.min(3, Math.floor(pp * 4 * 0.9999));
-          sbar.style.width = `${pp * 100}%`;
-          if (i !== scur) {
-            scur = i;
-            sl.forEach((l, k) => l.classList.toggle('on', k === i));
-            sv.forEach((m, k) => m.classList.toggle('on', k === i));
-          }
-        }
-      }
-
-      // Dock visibility
-      if (film && book) {
-        const bk = book.getBoundingClientRect();
-        const shouldShow =
-          window.scrollY > film.offsetTop + film.offsetHeight * 0.5 && !(bk.top < vh && bk.bottom > 0);
-        setDockVisible(shouldShow);
-      }
-    };
-
-    rafId = requestAnimationFrame(frame);
+    window.addEventListener('keydown', onKeyDown);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('keydown', onKeyDown);
       io.disconnect();
-      dealObs?.disconnect();
-      chatObs?.disconnect();
-      countObs.disconnect();
-      gsap.ticker.remove(rafTick);
-      lenis.destroy();
+      cio.disconnect();
     };
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = lightbox ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [lightbox]);
+
   return (
     <>
-      <CustomCursor />
-      <Navbar
-        isPre={!heroReady}
-        isSolid={navSolid}
-        isHidden={navHidden}
-        isMenuOpen={menuOpen}
-        onToggleMenu={() => setMenuOpen((prev) => !prev)}
-        onCloseMenu={() => setMenuOpen(false)}
-        onNavigate={handleNavigate}
-      />
+      <Navbar isSolid={navSolid} onNavigate={handleNavigate} />
 
       <main id="top">
-        <HeroSection onNavigate={handleNavigate} onReady={handleHeroReady} />
-        <FilmSection />
+        <HeroSection onNavigate={handleNavigate} onOpenVsl={openVsl} onOpenWork={openWork} />
+        <FilmSection onNavigate={handleNavigate} onOpenVsl={openVsl} />
         <ShowcaseSection onNavigate={handleNavigate} />
+        <RealitySection onNavigate={handleNavigate} />
+        <HowItWorksSection onNavigate={handleNavigate} />
+        <WorkSection onNavigate={handleNavigate} onOpenWork={openWork} />
+        <ReviewsSection onNavigate={handleNavigate} />
         <ServicesSection onNavigate={handleNavigate} />
-        <WorkSection onNavigate={handleNavigate} />
-        <ProofSection />
-        <ReviewsSection />
-        <HowItWorksSection />
-        <FaqSection />
-        <CtaSection />
+        <IndustrySection onNavigate={handleNavigate} />
+        <ProofSection onNavigate={handleNavigate} />
+        <PromiseSection onNavigate={handleNavigate} />
+        <PricingSection onSelectTrack={setSelectedTrack} onNavigate={handleNavigate} />
+        <FaqSection onNavigate={handleNavigate} />
+        <CtaSection selectedTrack={selectedTrack} />
       </main>
 
       <Footer onNavigate={handleNavigate} />
       <StickyMobileBar isVisible={dockVisible} onNavigate={handleNavigate} />
+
+      <div
+        className={`lb${lightbox ? ' on' : ''}`}
+        id="lb"
+        role="dialog"
+        aria-modal="true"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) closeLightbox();
+        }}
+      >
+        <button className="x" id="lbx" type="button" aria-label="Close" onClick={closeLightbox}>
+          ✕
+        </button>
+        <div className="box" id="lbbox">
+          {lightbox?.type === 'video' && (
+            <video src={lightbox.src} poster={lightbox.poster} controls autoPlay playsInline />
+          )}
+          {lightbox?.type === 'work' && (
+            <div className="sv">
+              <div className="svbar">
+                <span className="dots">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <b>{lightbox.label}</b>
+                <span className="u">{lightbox.tag}</span>
+              </div>
+              <div className="sv-shot">
+                <img src={lightbox.src} alt={lightbox.label} />
+                <p>Custom engineered by StarchainLab with 100% source code ownership.</p>
+                <a
+                  className="btn cy"
+                  href="#book"
+                  onClick={(e) => {
+                    closeLightbox();
+                    handleNavigate(e, '#book');
+                  }}
+                >
+                  Build something like this →
+                </a>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
     </>
   );
 }

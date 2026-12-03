@@ -10,7 +10,7 @@ export const BRAND = {
   heroVideo: '/video/hero-tech.mp4',
   filmVideo: '/video/film-starchain.mp4',
   heroPoster: '/img/hero-bg.webp',
-  astroImage: '/img/starchain-hero-3d.webp',
+  astroImage: '/img/astro-cut.webp',
 };
 
 export const NAV_DROPDOWN_ITEMS = [
