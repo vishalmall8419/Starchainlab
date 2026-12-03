@@ -6,8 +6,7 @@ export const MARKETIEZ_BRAND = {
   phoneRaw: '+918827269597',
   email: 'info@marketiez.com',
   location: 'Bhopal · Pan-India',
-  heroVideo: '/marketing-assets/video/ai.mp4',
-  heroPoster: '/marketing-assets/img/hero-ai.webp',
+  heroPoster: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=80',
 };
 
 export const MARKETIEZ_PAINS = [
@@ -57,8 +56,8 @@ export const MARKETIEZ_BEST_SYSTEMS = [
     title: 'Viral Reels Engine',
     dark: true,
     mediaType: 'video',
-    poster: '/marketing-assets/img/store/autoreel.webp',
-    video: '/marketing-assets/video/ai.mp4',
+    poster: '/marketing-assets/reels/Dea2DsVpVSs.jpg',
+    video: '/marketing-assets/reels/Dea2DsVpVSs.mp4',
     desc: 'End-to-end Instagram Reels & short-form video production — from viral hooks and scripting to dynamic editing, captions, and brand storytelling.',
     bullets: [
       'Scroll-stopping hooks tailored to your niche & audience',
@@ -72,8 +71,8 @@ export const MARKETIEZ_BEST_SYSTEMS = [
     title: 'Brand & Social Presence',
     dark: false,
     mediaType: 'shots',
-    backImg: '/marketing-assets/img/store/brand-voice-extractor.webp',
-    frontImg: '/marketing-assets/img/store/brand-kit-builder.webp',
+    backImg: 'https://images.unsplash.com/photo-1492724441997-5dc865305da7?auto=format&fit=crop&w=1000&q=80',
+    frontImg: 'https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=1000&q=80',
     desc: 'Make your brand look unmistakable, memorable, and trusted at first glance across Instagram, LinkedIn, and your website.',
     bullets: [
       'Cohesive visual identity, grid design & typography',
@@ -87,8 +86,8 @@ export const MARKETIEZ_BEST_SYSTEMS = [
     title: 'Meta & Google Ads',
     dark: true,
     mediaType: 'shots',
-    backImg: '/marketing-assets/img/store/competitor-ad-spy.webp',
-    frontImg: '/marketing-assets/img/store/ads-machine.webp',
+    backImg: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80',
+    frontImg: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80',
     desc: 'Full-funnel Meta (Instagram/Facebook) and Google Search campaigns built around real enquiries, qualified calls, and measurable ROAS.',
     bullets: [
       'Competitor ad research & winning creative angles',
@@ -102,8 +101,8 @@ export const MARKETIEZ_BEST_SYSTEMS = [
     title: 'Content & Calendar OS',
     dark: false,
     mediaType: 'shots',
-    backImg: '/marketing-assets/img/store/content-calendar.webp',
-    frontImg: '/marketing-assets/img/store/ghl-content-engine.webp',
+    backImg: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1000&q=80',
+    frontImg: 'https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=1000&q=80',
     desc: 'Never wonder what to post next. We plan, design, write, and schedule a full month of reels, carousels, and stories on autopilot.',
     bullets: [
       '30-day structured content calendar with approval flow',
@@ -117,8 +116,8 @@ export const MARKETIEZ_BEST_SYSTEMS = [
     title: 'Marketiez Growth OS',
     dark: true,
     mediaType: 'shots',
-    backImg: '/marketing-assets/img/store/ghl-lead-desk.webp',
-    frontImg: '/marketing-assets/img/store/agencyos.webp',
+    backImg: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1000&q=80',
+    frontImg: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1000&q=80',
     desc: 'Our complete all-in-one growth engine combining Reels production, Meta & Google Ads, SEO, and CRM lead follow-up under one roof.',
     bullets: [
       'Dedicated creative, media buying & strategy pod',
@@ -278,9 +277,9 @@ export const MARKETIEZ_PACKS = [
     title: 'Lead Generation Pack',
     desc: 'Fill your sales pipeline with high-intent local and B2B leads every week.',
     thumbs: [
-      '/marketing-assets/img/store/local-lead-builder.webp',
-      '/marketing-assets/img/store/competitor-dossier.webp',
-      '/marketing-assets/img/store/ghl-lead-desk.webp',
+      'https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1000&q=80',
     ],
     items: [
       'Meta Lead Forms',
@@ -296,9 +295,9 @@ export const MARKETIEZ_PACKS = [
     title: 'SEO & Google Maps Pack',
     desc: 'Rank at the top when high-intent customers search for your service nearby.',
     thumbs: [
-      '/marketing-assets/img/store/gbp-optimizer.webp',
-      '/marketing-assets/img/store/gbp-post-writer.webp',
-      '/marketing-assets/img/store/review-miner.webp',
+      'https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80',
     ],
     items: [
       'Google Business Profile',
@@ -314,9 +313,9 @@ export const MARKETIEZ_PACKS = [
     title: 'Paid Ads & Creative Pack',
     desc: 'Data-backed Meta and Google Search campaigns engineered for lower CPL and higher ROAS.',
     thumbs: [
-      '/marketing-assets/img/store/competitor-ad-spy.webp',
-      '/marketing-assets/img/store/google-ads-spy.webp',
-      '/marketing-assets/img/store/ads-account-audit.webp',
+      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1000&q=80',
     ],
     items: [
       'Competitor Ad Spy',
@@ -331,10 +330,10 @@ export const MARKETIEZ_PACKS = [
     title: 'Social Content & Reels Pack',
     desc: 'Plan, script, shoot, and publish a full month of scroll-stopping content.',
     thumbs: [
-      '/marketing-assets/img/store/content-calendar.webp',
-      '/marketing-assets/img/store/caption-writer.webp',
-      '/marketing-assets/img/store/hook-writer.webp',
-      '/marketing-assets/img/store/carousel-builder.webp',
+      'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80',
     ],
     items: [
       'Content Calendar',
@@ -350,8 +349,8 @@ export const MARKETIEZ_PACKS = [
     title: 'Brand & Design Pack',
     desc: 'Make every reel, ad creative, and touchpoint look unmistakably premium.',
     thumbs: [
-      '/marketing-assets/img/store/brand-voice-extractor.webp',
-      '/marketing-assets/img/store/brand-kit-builder.webp',
+      'https://images.unsplash.com/photo-1492724441997-5dc865305da7?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=1000&q=80',
     ],
     items: [
       'Brand Identity',
@@ -366,9 +365,9 @@ export const MARKETIEZ_PACKS = [
     title: 'Video & Viral Reels Desk',
     desc: 'Dedicated short-form video desk for founders, creators, and D2C brands.',
     thumbs: [
-      '/marketing-assets/img/store/multicam-cut.webp',
-      '/marketing-assets/img/store/clip-finder.webp',
-      '/marketing-assets/img/store/reel-qa-checker.webp',
+      'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=80',
     ],
     items: [
       'Scripting & Hooks',
@@ -429,32 +428,32 @@ export const MARKETIEZ_FAQS = [
 
 export const MARKETIEZ_SERVICES_TILES = [
   {
-    img: '/marketing-assets/img/ring/kairostime.webp',
+    img: 'https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=1000&q=80',
     title: 'Websites & Funnels',
     desc: 'Custom high-converting pages that turn clicks into calls',
   },
   {
-    img: '/marketing-assets/img/svc-tv.webp',
+    img: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1000&q=80',
     title: 'Reels & Video Studio',
     desc: 'Scroll-stopping short-form video built for reach & trust',
   },
   {
-    img: '/marketing-assets/img/hero-ads.webp',
+    img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80',
     title: 'Meta & Google Ads',
     desc: 'Performance campaigns that drive booked enquiries',
   },
   {
-    img: '/marketing-assets/img/hero-seo.webp',
+    img: 'https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=1000&q=80',
     title: 'SEO & Google Maps',
     desc: 'Show up first when local buyers search for your service',
   },
   {
-    img: '/marketing-assets/img/hero-social.webp',
+    img: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1000&q=80',
     title: 'Social Media Management',
     desc: 'We plan, design, edit, and post your content every week',
   },
   {
-    img: '/marketing-assets/img/hero-core.webp',
+    img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80',
     title: 'Lead CRM & Automation',
     desc: 'Instant follow-up so no enquiry slips through the cracks',
   },

@@ -136,16 +136,11 @@ export function MarketingPage({ onNavigate }) {
         {/* Hero */}
         <section className="mkt-svh" aria-label="Marketiez Hero">
           <div className="bg">
-            <video
-              muted
-              playsInline
-              loop
-              autoPlay
-              preload="metadata"
-              poster={MARKETIEZ_BRAND.heroPoster}
-            >
-              <source src={MARKETIEZ_BRAND.heroVideo} type="video/mp4" />
-            </video>
+            <img
+              src={MARKETIEZ_BRAND.heroPoster}
+              alt=""
+              className="mkt-hero-bg-img"
+            />
           </div>
           <div className="wrap">
             <div className="cp">
