@@ -75,45 +75,28 @@ export function CtaSection({ selectedTrack }) {
     setSubmitted(true);
   };
 
-  const labelCls = 'flex flex-col gap-1.5 text-[13.5px] font-semibold text-[#cfd8e2]';
-  const inputCls =
-    'w-full rounded-[6px] border border-white/16 bg-[#0B1626] px-3.5 py-3 text-[15px] text-white outline-none transition-colors duration-200 focus:border-[var(--cy)]';
-
   return (
-    <section className="relative overflow-hidden bg-[#020609] py-[90px] text-center text-white" id="book">
-      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
-        <video
-          className="h-full w-full object-cover opacity-[0.28]"
-          muted
-          playsInline
-          loop
-          autoPlay
-          preload="none"
-          src={BRAND.heroVideo}
-        />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,6,9,0.85)_0%,rgba(2,6,9,0.7)_50%,rgba(2,6,9,0.94)_100%)]" />
+    <section className="cta" id="book">
+      <div className="cta-bgv" aria-hidden="true">
+        <video muted playsInline loop autoPlay preload="none" src={BRAND.heroVideo} />
+        <div className="cta-bgv-fade" />
       </div>
-      <div className="relative z-[2] mx-auto w-[min(1300px,100%-40px)] max-[620px]:w-[calc(100%-32px)]">
-        <h2 className="rv text-[clamp(42px,6vw,84px)]">
-          Let&apos;s get your <em className="not-italic text-[#00D5E8]">idea built.</em>
+      <div className="wrap" style={{ position: 'relative', zIndex: 2 }}>
+        <h2 className="rv">
+          Let&apos;s get your <em>idea built.</em>
         </h2>
-        <p className="rv d1 mx-auto mt-[18px] mb-[30px] max-w-[52ch] text-[clamp(17px,1.5vw,20px)] font-medium text-[#d5dde6]">
+        <p className="rv d1">
           Book a free 20-minute strategy call. We&apos;ll go through your idea and tell you
           exactly how we would build it.
         </p>
 
-        <div className="rv d2 mx-auto max-w-[820px] overflow-hidden rounded-[10px] border border-[rgba(0,213,232,0.32)] bg-[#06111C] p-8 max-[640px]:p-5 text-left shadow-[0_30px_90px_-40px_rgba(0,213,232,0.7)]">
-          <div className="mb-6 flex gap-2 border-b border-[var(--line)] pb-4" role="tablist">
+        <div className="ghlform rv d2">
+          <div className="lform-tabs" role="tablist">
             <button
               type="button"
               role="tab"
               aria-selected={activeTab === 'msg'}
               onClick={() => setActiveTab('msg')}
-              className={`rounded-[6px] px-[18px] py-2.5 text-[14.5px] font-semibold transition-[background,color] duration-200 ${
-                activeTab === 'msg'
-                  ? 'bg-[var(--cta-grad)] text-[#02121c]'
-                  : 'bg-white/4 text-[var(--mut)]'
-              }`}
             >
               Send us a message
             </button>
@@ -122,11 +105,6 @@ export function CtaSection({ selectedTrack }) {
               role="tab"
               aria-selected={activeTab === 'call'}
               onClick={() => setActiveTab('call')}
-              className={`rounded-[6px] px-[18px] py-2.5 text-[14.5px] font-semibold transition-[background,color] duration-200 ${
-                activeTab === 'call'
-                  ? 'bg-[var(--cta-grad)] text-[#02121c]'
-                  : 'bg-white/4 text-[var(--mut)]'
-              }`}
             >
               Book a call
             </button>
@@ -134,60 +112,58 @@ export function CtaSection({ selectedTrack }) {
 
           {!submitted ? (
             <form ref={formRef} onSubmit={handleSubmit} noValidate>
-              <div className="grid grid-cols-2 max-[640px]:grid-cols-1 gap-4">
-                <label className={labelCls}>
+              <div className="lform-grid">
+                <label>
                   Your name *
                   <input
                     name="name"
                     value={form.name}
                     onChange={handleChange}
-                    className={`${inputCls}${errors.name ? ' !border-[#ff5b69]' : ''}`}
+                    className={errors.name ? 'field-err' : ''}
                     placeholder="John Doe"
                     required
                   />
-                  {errors.name && <span className="text-[12px] font-medium text-[#ff6b78]">{errors.name}</span>}
+                  {errors.name && <span className="lform-err">{errors.name}</span>}
                 </label>
 
-                <label className={labelCls}>
+                <label>
                   Phone
                   <input
                     name="phone"
                     type="tel"
                     value={form.phone}
                     onChange={handleChange}
-                    className={inputCls}
                     placeholder="+91 98765 43210"
                   />
                 </label>
 
-                <label className={labelCls}>
+                <label>
                   Email *
                   <input
                     name="email"
                     type="email"
                     value={form.email}
                     onChange={handleChange}
-                    className={`${inputCls}${errors.email ? ' !border-[#ff5b69]' : ''}`}
+                    className={errors.email ? 'field-err' : ''}
                     placeholder="you@company.com"
                     required
                   />
-                  {errors.email && <span className="text-[12px] font-medium text-[#ff6b78]">{errors.email}</span>}
+                  {errors.email && <span className="lform-err">{errors.email}</span>}
                 </label>
 
-                <label className={labelCls}>
+                <label>
                   Company / Project
                   <input
                     name="biz"
                     value={form.biz}
                     onChange={handleChange}
-                    className={inputCls}
                     placeholder="Your brand or platform"
                   />
                 </label>
 
-                <label className={`${labelCls} col-span-full`}>
+                <label className="full">
                   What are we building?
-                  <select className={inputCls} name="need" value={form.need} onChange={handleChange}>
+                  <select name="need" value={form.need} onChange={handleChange}>
                     {NEED_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
                         {opt}
@@ -196,14 +172,13 @@ export function CtaSection({ selectedTrack }) {
                   </select>
                 </label>
 
-                <label className={`${labelCls} col-span-full`}>
+                <label className="full">
                   Project details
                   <textarea
                     name="note"
                     rows={3}
                     value={form.note}
                     onChange={handleChange}
-                    className={inputCls}
                     placeholder="Tell us about your timeline, features, or goals..."
                   />
                 </label>
@@ -215,39 +190,36 @@ export function CtaSection({ selectedTrack }) {
                   onChange={handleChange}
                   tabIndex={-1}
                   autoComplete="off"
-                  className="hidden"
+                  style={{ display: 'none' }}
                   aria-hidden="true"
                 />
               </div>
 
-              <div className="mt-[22px] flex flex-wrap items-center justify-between gap-4">
-                <button
-                  className="inline-flex items-center justify-center gap-2 min-h-[54px] px-[26px] rounded-[4px] font-semibold text-[16px] whitespace-nowrap bg-[var(--cy)] text-[#02121c] transition-[transform,background,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-[var(--gl)] hover:shadow-[0_10px_30px_-10px_rgba(0,213,232,0.7)]"
-                  type="submit"
-                >
+              <div className="lform-actions">
+                <button className="btn cy" type="submit">
                   {activeTab === 'call' ? 'Request Strategy Call →' : 'Send Project Inquiry →'}
                 </button>
-                <div className="text-[14px] text-[var(--mut)]">
-                  Call/Text <a className="font-semibold text-[var(--cy)]" href={`tel:${BRAND.phoneRaw}`}>{BRAND.phone}</a> ·{' '}
-                  <a className="font-semibold text-[var(--cy)]" href={`tel:${BRAND.phoneAltRaw}`}>{BRAND.phoneAlt}</a> ·{' '}
-                  <a className="font-semibold text-[var(--cy)]" href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
+                <div className="lform-direct">
+                  Call/Text <a href={`tel:${BRAND.phoneRaw}`}>{BRAND.phone}</a> ·{' '}
+                  <a href={`tel:${BRAND.phoneAltRaw}`}>{BRAND.phoneAlt}</a> ·{' '}
+                  <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
                 </div>
               </div>
             </form>
           ) : (
-            <div className="px-4 py-[30px] text-center">
-              <h3 className="mb-2.5 text-[26px]">Request received — thank you!</h3>
-              <p className="mx-auto mb-5 max-w-[52ch] text-[clamp(17px,1.5vw,20px)] font-medium text-[#d5dde6]">
+            <div className="lform-ok">
+              <h3>Request received — thank you!</h3>
+              <p>
                 We&apos;ve got your inquiry for <strong>{form.need}</strong>. Our engineering lead
                 will reach out within 24 hours, or call us directly at{' '}
-                <a href={`tel:${BRAND.phoneRaw}`} className="text-[var(--cy)]">
+                <a href={`tel:${BRAND.phoneRaw}`} style={{ color: 'var(--cy)' }}>
                   {BRAND.phone}
                 </a>
                 .
               </p>
               <button
                 type="button"
-                className="inline-flex items-center justify-center gap-2 min-h-[54px] px-[26px] rounded-[4px] font-semibold text-[16px] whitespace-nowrap border-[1.5px] border-white/80 transition-[background,color] duration-200 hover:bg-white hover:text-[var(--ink)]"
+                className="btn out"
                 onClick={() => {
                   setSubmitted(false);
                   setForm((prev) => ({ ...prev, note: '' }));

@@ -12,20 +12,20 @@ export const ALGO_BRAND = {
 
 export const ALGO_HERO_CARDS = [
   {
-    title: 'Custom Market Bots',
-    sub: 'Nifty, Equity, Crypto & Forex algos!',
+    title: 'Create your own',
+    sub: 'easy and with price action!',
     img: '/algo-assets/card-1.svg',
     tint: 'cool',
   },
   {
-    title: 'Multi-Broker Execution',
-    sub: 'Zerodha, Dhan, Angel One & Binance!',
+    title: 'Use One Click Solutions',
+    sub: 'connecting to your fav broker!',
     img: '/algo-assets/card-2.svg',
     tint: 'warm',
   },
   {
-    title: 'White-Label Algo SaaS',
-    sub: 'Launch your own branded algo platform!',
+    title: 'Sell your strategies',
+    sub: 'help others and make profit!',
     img: '/algo-assets/card-3.jpg',
     tint: 'blush',
   },
