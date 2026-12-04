@@ -1,13 +1,13 @@
-import { BRAND } from '../../data/homeData';
+import { BRAND } from "../../data/homeData";
 
 export function Navbar({ isSolid, onNavigate }) {
   return (
-    <header className={`nav${isSolid ? ' sh' : ''}`} id="nav">
+    <header className={`nav${isSolid ? " sh" : ""}`} id="nav">
       <div className="wrap in">
         <a
           className="nl logo-left"
           href="#hero"
-          onClick={(e) => onNavigate(e, '#hero')}
+          onClick={(e) => onNavigate(e, "#hero")}
           aria-label={`${BRAND.name} home`}
         >
           <img className="lw" src={BRAND.logo} alt={BRAND.name} />
@@ -15,7 +15,7 @@ export function Navbar({ isSolid, onNavigate }) {
         <a
           className="logo"
           href="#hero"
-          onClick={(e) => onNavigate(e, '#hero')}
+          onClick={(e) => onNavigate(e, "#hero")}
           aria-label={BRAND.name}
         >
           <span className="logo-text">{BRAND.name}</span>
@@ -24,11 +24,15 @@ export function Navbar({ isSolid, onNavigate }) {
           <a
             className="nav-about-link"
             href="/about"
-            onClick={(e) => onNavigate(e, '/about')}
+            onClick={(e) => onNavigate(e, "/about")}
           >
             About
           </a>
-          <a className="btn cy" href="#book" onClick={(e) => onNavigate(e, '#book')}>
+          <a
+            className="btn cy"
+            href="#book"
+            onClick={(e) => onNavigate(e, "#book")}
+          >
             Book a Free Call
           </a>
         </div>

@@ -1,0 +1,893 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap');
+
+/* Scoped StarchainLab /mlm styles matching Teamzy HTML theme & imagery */
+.mlm-page {
+  --tmz-pink: #ff5481;
+  --tmz-pink-dark: #ff1754;
+  --tmz-purple: #7355ff;
+  --tmz-indigo: #45435a;
+  --tmz-teal: #26d6b0;
+  --tmz-cream: #f7f6f4;
+  --tmz-text: #555555;
+  --tmz-dark: #222222;
+  --tmz-footer: #202020;
+  --tmz-border: #e6e6e6;
+  background: #ffffff;
+  color: var(--tmz-text);
+  font-family: 'Roboto', sans-serif;
+  overflow-x: clip;
+  line-height: 1.65;
+}
+
+.mlm-page h1,
+.mlm-page h2,
+.mlm-page h3,
+.mlm-page h4 {
+  font-family: 'Roboto', sans-serif;
+  color: var(--tmz-dark);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: -0.015em;
+  line-height: 1.18;
+}
+
+.mlm-wrap {
+  width: min(1140px, 100% - 36px);
+  margin: 0 auto;
+}
+
+/* Buttons matching Teamzy pink/teal style */
+.mlm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 28px;
+  border-radius: 6px;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.mlm-btn-pink {
+  background: var(--tmz-pink);
+  color: #ffffff;
+  box-shadow: 0 10px 24px -8px rgba(255, 84, 129, 0.55);
+}
+
+.mlm-btn-pink:hover {
+  background: var(--tmz-pink-dark);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.mlm-btn-outline {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.mlm-btn-outline:hover {
+  background: #ffffff;
+  color: var(--tmz-dark);
+}
+
+.mlm-btn-purple {
+  background: var(--tmz-purple);
+  color: #ffffff;
+  box-shadow: 0 10px 24px -8px rgba(115, 85, 255, 0.5);
+}
+
+.mlm-btn-purple:hover {
+  background: #5c3ee8;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Navbar: Transparent at top -> smooth animated black on scroll */
+.mlm-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid transparent;
+  transition: background 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    backdrop-filter 0.35s ease;
+}
+
+.mlm-nav.sh {
+  background: rgba(20, 20, 24, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+}
+
+.mlm-nav-in {
+  height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.mlm-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.mlm-logo-img {
+  height: 32px;
+  width: auto;
+  display: block;
+  filter: brightness(0) invert(1);
+}
+
+.mlm-brand-text {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.mlm-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.mlm-nav-links a {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.mlm-nav-links a:hover {
+  color: var(--tmz-pink);
+}
+
+.mlm-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Hero (exact Teamzy hero bg + dark overlay + 4 bottom cards) */
+.mlm-hero {
+  position: relative;
+  min-height: 620px;
+  padding: 136px 0 84px;
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  text-align: center;
+}
+
+.mlm-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(34, 32, 48, 0.72) 0%, rgba(28, 26, 42, 0.64) 100%);
+}
+
+.mlm-hero .mlm-wrap {
+  position: relative;
+  z-index: 2;
+}
+
+.mlm-crumb {
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 14px;
+}
+
+.mlm-crumb a {
+  color: var(--tmz-teal);
+  text-decoration: none;
+}
+
+.mlm-hero h1 {
+  color: #ffffff;
+  font-size: clamp(36px, 4.8vw, 58px);
+  font-weight: 900;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.mlm-hero .sub {
+  font-size: clamp(16.5px, 1.5vw, 20px);
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 680px;
+  margin: 18px auto 0;
+  font-weight: 400;
+}
+
+.mlm-hero .ctas {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.mlm-pillars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 52px;
+  text-align: left;
+}
+
+.mlm-pillar {
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--tmz-text);
+  border-radius: 10px;
+  padding: 24px 20px;
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s ease;
+}
+
+.mlm-pillar:hover {
+  transform: translateY(-4px);
+}
+
+.mlm-pillar-ico {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 84, 129, 0.14);
+  color: var(--tmz-pink);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.mlm-pillar h3 {
+  font-size: 18px;
+  color: var(--tmz-dark);
+  margin-bottom: 8px;
+}
+
+.mlm-pillar p {
+  font-size: 14px;
+  color: var(--tmz-text);
+  line-height: 1.5;
+}
+
+/* Counter Strip ("150+ Networks and Counting!") */
+.mlm-counter-band {
+  background: var(--tmz-cream);
+  padding: 28px 0;
+  text-align: center;
+  border-bottom: 1px solid var(--tmz-border);
+}
+
+.mlm-counter-band h2 {
+  font-size: clamp(24px, 2.8vw, 34px);
+  color: var(--tmz-indigo);
+}
+
+/* Trust Section */
+.mlm-trust-sec {
+  background: #ffffff;
+  padding: clamp(56px, 7vw, 90px) 0;
+}
+
+.mlm-trust-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+
+.mlm-trust-img img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+}
+
+.mlm-trust-sec h2 {
+  font-size: clamp(28px, 3.2vw, 40px);
+  color: var(--tmz-dark);
+}
+
+.mlm-trust-sec p {
+  margin-top: 14px;
+  font-size: 16px;
+}
+
+.mlm-trust-list {
+  list-style: none;
+  margin: 20px 0 26px;
+  display: grid;
+  gap: 10px;
+}
+
+.mlm-trust-list li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-weight: 500;
+  color: var(--tmz-dark);
+}
+
+.mlm-trust-list li::before {
+  content: '✓';
+  color: var(--tmz-teal);
+  font-weight: 900;
+}
+
+/* Feel Confident Banner */
+.mlm-feel-band {
+  position: relative;
+  padding: clamp(64px, 8vw, 100px) 0;
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  text-align: center;
+}
+
+.mlm-feel-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(69, 67, 90, 0.82);
+}
+
+.mlm-feel-band .mlm-wrap {
+  position: relative;
+  z-index: 2;
+}
+
+.mlm-feel-band h2 {
+  color: #ffffff;
+  font-size: clamp(32px, 4.2vw, 52px);
+}
+
+.mlm-rotating-word {
+  color: var(--tmz-teal);
+  border-bottom: 3px solid var(--tmz-pink);
+  padding: 0 6px;
+}
+
+.mlm-feel-sub {
+  margin-top: 16px;
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Features Spotlight (Teamzy alternating white/cream rows) */
+.mlm-spotlight-sec {
+  background: var(--tmz-cream);
+  padding: clamp(64px, 8vw, 96px) 0;
+}
+
+.mlm-sec-head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 48px;
+}
+
+.mlm-sec-head h2 {
+  font-size: clamp(30px, 3.6vw, 44px);
+}
+
+.mlm-sec-head p {
+  margin-top: 12px;
+  font-size: 16.5px;
+}
+
+.mlm-spot-list {
+  display: grid;
+  gap: 44px;
+}
+
+.mlm-spot-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 54px);
+  align-items: center;
+  background: #ffffff;
+  padding: clamp(24px, 3.5vw, 42px);
+  border-radius: 12px;
+  border: 1px solid var(--tmz-border);
+  box-shadow: 0 14px 36px -22px rgba(0, 0, 0, 0.18);
+}
+
+.mlm-spot-row:nth-child(even) .mlm-spot-media {
+  order: 2;
+}
+
+.mlm-spot-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
+.mlm-spot-body h3 {
+  font-size: clamp(22px, 2.4vw, 30px);
+  color: var(--tmz-dark);
+}
+
+.mlm-spot-body p {
+  margin-top: 14px;
+  font-size: 15.5px;
+}
+
+/* Manage Like a Boss Banner */
+.mlm-boss-band {
+  position: relative;
+  padding: clamp(58px, 7vw, 88px) 0;
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  text-align: center;
+}
+
+.mlm-boss-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(115, 85, 255, 0.84);
+}
+
+.mlm-boss-band .mlm-wrap {
+  position: relative;
+  z-index: 2;
+}
+
+.mlm-boss-band h2 {
+  color: #ffffff;
+  font-size: clamp(30px, 4vw, 48px);
+}
+
+.mlm-boss-band p {
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 640px;
+  margin: 14px auto 26px;
+  font-size: 17px;
+}
+
+/* How Does It Work (3 columns with Teamzy video/photo cards) */
+.mlm-how-sec {
+  background: #ffffff;
+  padding: clamp(64px, 8vw, 96px) 0;
+}
+
+.mlm-how-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.mlm-how-card {
+  background: var(--tmz-cream);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--tmz-border);
+  transition: transform 0.25s ease;
+}
+
+.mlm-how-card:hover {
+  transform: translateY(-4px);
+}
+
+.mlm-how-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+.mlm-how-body {
+  padding: 22px;
+}
+
+.mlm-how-step {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tmz-pink);
+  margin-bottom: 8px;
+}
+
+.mlm-how-body h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.mlm-how-body p {
+  font-size: 14.5px;
+}
+
+/* Testimonials + Supported Models */
+.mlm-testi-sec {
+  background: var(--tmz-cream);
+  padding: clamp(64px, 8vw, 96px) 0;
+}
+
+.mlm-testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.mlm-testi-card {
+  background: #ffffff;
+  border: 1px solid var(--tmz-border);
+  border-radius: 10px;
+  padding: 26px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.mlm-testi-card p {
+  font-size: 15px;
+  font-style: italic;
+}
+
+.mlm-testi-author strong {
+  display: block;
+  color: var(--tmz-dark);
+  font-size: 15px;
+}
+
+.mlm-testi-author span {
+  font-size: 13px;
+  color: var(--tmz-pink);
+  font-weight: 500;
+}
+
+.mlm-badges-wrap {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.mlm-badges-wrap h3 {
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+
+.mlm-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.mlm-badges span {
+  background: #ffffff;
+  border: 1px solid var(--tmz-border);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--tmz-indigo);
+}
+
+/* Simple Pricing Card (Teamzy signature pricing card) */
+.mlm-pricing-sec {
+  background: #ffffff;
+  padding: clamp(64px, 8vw, 96px) 0;
+}
+
+.mlm-pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.mlm-price-card {
+  background: #ffffff;
+  border: 1px solid var(--tmz-border);
+  border-radius: 12px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  box-shadow: 0 12px 32px -22px rgba(0, 0, 0, 0.2);
+}
+
+.mlm-price-card.hot {
+  border: 2px solid var(--tmz-pink);
+  box-shadow: 0 22px 48px -22px rgba(255, 84, 129, 0.35);
+}
+
+.mlm-price-tag {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--tmz-pink);
+}
+
+.mlm-price-card h3 {
+  font-size: 26px;
+  margin-top: 10px;
+}
+
+.mlm-price-card p {
+  margin: 12px 0 24px;
+  font-size: 14.5px;
+  flex: 1;
+}
+
+/* Latest from Blog / Playbooks */
+.mlm-blog-sec {
+  background: var(--tmz-cream);
+  padding: clamp(64px, 8vw, 96px) 0;
+}
+
+.mlm-blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.mlm-blog-card {
+  background: #ffffff;
+  border: 1px solid var(--tmz-border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.25s ease;
+}
+
+.mlm-blog-card:hover {
+  transform: translateY(-4px);
+}
+
+.mlm-blog-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+.mlm-blog-body {
+  padding: 20px;
+}
+
+.mlm-blog-body h3 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.mlm-blog-body p {
+  font-size: 14px;
+}
+
+/* Final CTA & Demo Form */
+.mlm-cta-sec {
+  position: relative;
+  padding: clamp(68px, 8vw, 108px) 0;
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+}
+
+.mlm-cta-sec::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(34, 32, 48, 0.84);
+}
+
+.mlm-cta-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+
+.mlm-cta-sec h2 {
+  color: #ffffff;
+  font-size: clamp(32px, 4vw, 48px);
+}
+
+.mlm-cta-sec .mlm-cta-copy p {
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 14px;
+  font-size: 16.5px;
+}
+
+.mlm-form-card {
+  background: #ffffff;
+  color: var(--tmz-dark);
+  border-radius: 12px;
+  padding: clamp(22px, 3vw, 32px);
+  box-shadow: 0 30px 70px -24px rgba(0, 0, 0, 0.55);
+}
+
+.mlm-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.mlm-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tmz-text);
+}
+
+.mlm-form label.full {
+  grid-column: 1 / -1;
+}
+
+.mlm-form input,
+.mlm-form select,
+.mlm-form textarea {
+  width: 100%;
+  min-height: 46px;
+  border: 1.5px solid var(--tmz-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 15px;
+  color: var(--tmz-dark);
+  background: #ffffff;
+}
+
+.mlm-form textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.mlm-form input:focus,
+.mlm-form select:focus,
+.mlm-form textarea:focus {
+  outline: none;
+  border-color: var(--tmz-pink);
+}
+
+.mlm-form .mlm-btn {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.mlm-form-ok {
+  background: #e9fbf3;
+  border: 1px solid #9be3c2;
+  color: #0b3b2a;
+  border-radius: 10px;
+  padding: 18px;
+  font-size: 15.5px;
+}
+
+/* Footer */
+.mlm-footer {
+  background: var(--tmz-footer);
+  color: #ffffff;
+  padding: clamp(52px, 6vw, 80px) 0 30px;
+}
+
+.mlm-fg {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: 30px;
+}
+
+.mlm-fg h4 {
+  color: var(--tmz-pink);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.mlm-fg a {
+  display: block;
+  color: #cbd5e1;
+  font-size: 14px;
+  margin-bottom: 9px;
+  text-decoration: none;
+}
+
+.mlm-fg a:hover {
+  color: var(--tmz-pink);
+}
+
+.mlm-fbot {
+  margin-top: 38px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.mlm-rise {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.mlm-rise.in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 1040px) {
+  .mlm-pillars,
+  .mlm-how-grid,
+  .mlm-testi-grid,
+  .mlm-pricing-grid,
+  .mlm-blog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mlm-trust-grid,
+  .mlm-spot-row,
+  .mlm-cta-grid {
+    grid-template-columns: 1fr;
+  }
+  .mlm-spot-row:nth-child(even) .mlm-spot-media {
+    order: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .mlm-nav-links {
+    display: none;
+  }
+  .mlm-pillars,
+  .mlm-how-grid,
+  .mlm-testi-grid,
+  .mlm-pricing-grid,
+  .mlm-blog-grid,
+  .mlm-form {
+    grid-template-columns: 1fr;
+  }
+  .mlm-fg {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+  .mlm-fg > div:first-child,
+  .mlm-fg > div:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mlm-rise {
+    transition-duration: 0.01s !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

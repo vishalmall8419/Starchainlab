@@ -26,7 +26,14 @@ export function HomePage({ onNavigateRoute }) {
   const handleNavigate = useCallback(
     (e, targetSelector) => {
       if (!targetSelector) return;
-      if (targetSelector === '/about' || targetSelector === '/marketing') {
+      if (
+        targetSelector === '/about' ||
+        targetSelector === '/marketing' ||
+        targetSelector === '/crm' ||
+        targetSelector === '/mlm' ||
+        targetSelector === '/smart-contract' ||
+        targetSelector === '/algo-bot'
+      ) {
         e.preventDefault();
         onNavigateRoute?.(targetSelector);
         return;

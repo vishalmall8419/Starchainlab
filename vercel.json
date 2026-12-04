@@ -7,6 +7,22 @@
     {
       "source": "/marketing",
       "destination": "/index.html"
+    },
+    {
+      "source": "/crm",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/mlm",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/smart-contract",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/algo-bot",
+      "destination": "/index.html"
     }
   ],
   "headers": [

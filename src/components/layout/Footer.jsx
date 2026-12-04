@@ -53,6 +53,18 @@ export function Footer({ onNavigate }) {
             <a href="/marketing" onClick={(e) => onNavigate(e, '/marketing')}>
               Marketing
             </a>
+            <a href="/crm" onClick={(e) => onNavigate(e, '/crm')}>
+              CRM
+            </a>
+            <a href="/mlm" onClick={(e) => onNavigate(e, '/mlm')}>
+              MLM
+            </a>
+            <a href="/smart-contract" onClick={(e) => onNavigate(e, '/smart-contract')}>
+              Smart Contracts
+            </a>
+            <a href="/algo-bot" onClick={(e) => onNavigate(e, '/algo-bot')}>
+              Algo-Bot
+            </a>
             <a href="#work" onClick={(e) => onNavigate(e, '#work')}>
               Work
             </a>

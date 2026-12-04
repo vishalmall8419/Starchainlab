@@ -7,11 +7,27 @@ const AboutPage = lazy(() =>
 const MarketingPage = lazy(() =>
   import('./pages/MarketingPage').then((m) => ({ default: m.MarketingPage }))
 );
+const CrmPage = lazy(() =>
+  import('./pages/CrmPage').then((m) => ({ default: m.CrmPage }))
+);
+const MlmPage = lazy(() =>
+  import('./pages/MlmPage').then((m) => ({ default: m.MlmPage }))
+);
+const SmartContractPage = lazy(() =>
+  import('./pages/SmartContractPage').then((m) => ({ default: m.SmartContractPage }))
+);
+const AlgoBotPage = lazy(() =>
+  import('./pages/AlgoBotPage').then((m) => ({ default: m.AlgoBotPage }))
+);
 
 function getRoute() {
   const path = window.location.pathname.replace(/\/+$/, '');
   if (path === '/about') return '/about';
   if (path === '/marketing') return '/marketing';
+  if (path === '/crm') return '/crm';
+  if (path === '/mlm') return '/mlm';
+  if (path === '/smart-contract') return '/smart-contract';
+  if (path === '/algo-bot') return '/algo-bot';
   return '/';
 }
 
@@ -26,7 +42,14 @@ function App() {
 
   const handleRouteNavigate = useCallback((e, target) => {
     if (!target) return;
-    if (target === '/about' || target === '/marketing') {
+    if (
+      target === '/about' ||
+      target === '/marketing' ||
+      target === '/crm' ||
+      target === '/mlm' ||
+      target === '/smart-contract' ||
+      target === '/algo-bot'
+    ) {
       e.preventDefault();
       window.history.pushState({}, '', target);
       setRoute(target);
@@ -58,6 +81,38 @@ function App() {
     return (
       <Suspense fallback={null}>
         <MarketingPage onNavigate={handleRouteNavigate} />
+      </Suspense>
+    );
+  }
+
+  if (route === '/crm') {
+    return (
+      <Suspense fallback={null}>
+        <CrmPage onNavigate={handleRouteNavigate} />
+      </Suspense>
+    );
+  }
+
+  if (route === '/mlm') {
+    return (
+      <Suspense fallback={null}>
+        <MlmPage onNavigate={handleRouteNavigate} />
+      </Suspense>
+    );
+  }
+
+  if (route === '/smart-contract') {
+    return (
+      <Suspense fallback={null}>
+        <SmartContractPage onNavigate={handleRouteNavigate} />
+      </Suspense>
+    );
+  }
+
+  if (route === '/algo-bot') {
+    return (
+      <Suspense fallback={null}>
+        <AlgoBotPage onNavigate={handleRouteNavigate} />
       </Suspense>
     );
   }
