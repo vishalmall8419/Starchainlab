@@ -23,6 +23,10 @@
     {
       "source": "/algo-bot",
       "destination": "/index.html"
+    },
+    {
+      "source": "/gaming",
+      "destination": "/index.html"
     }
   ],
   "headers": [
