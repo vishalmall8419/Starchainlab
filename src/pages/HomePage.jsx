@@ -32,7 +32,8 @@ export function HomePage({ onNavigateRoute }) {
         targetSelector === '/crm' ||
         targetSelector === '/mlm' ||
         targetSelector === '/smart-contract' ||
-        targetSelector === '/algo-bot'
+        targetSelector === '/algo-bot' ||
+        targetSelector === '/gaming'
       ) {
         e.preventDefault();
         onNavigateRoute?.(targetSelector);
@@ -164,7 +165,9 @@ export function HomePage({ onNavigateRoute }) {
       <StickyMobileBar isVisible={dockVisible} onNavigate={handleNavigate} />
 
       <div
-        className={`lb${lightbox ? ' on' : ''}`}
+        className={`fixed inset-0 z-[90] ${
+          lightbox ? 'grid' : 'hidden'
+        } place-items-center bg-black/88 p-5`}
         id="lb"
         role="dialog"
         aria-modal="true"
@@ -172,29 +175,50 @@ export function HomePage({ onNavigateRoute }) {
           if (e.target === e.currentTarget) closeLightbox();
         }}
       >
-        <button className="x" id="lbx" type="button" aria-label="Close" onClick={closeLightbox}>
+        <button
+          className="fixed top-[18px] right-[18px] z-[92] grid h-12 w-12 place-items-center rounded-full bg-white/14 text-[22px] text-white"
+          id="lbx"
+          type="button"
+          aria-label="Close"
+          onClick={closeLightbox}
+        >
           ✕
         </button>
-        <div className="box" id="lbbox">
+        <div className="w-[min(960px,100%)]" id="lbbox">
           {lightbox?.type === 'video' && (
-            <video src={lightbox.src} poster={lightbox.poster} controls autoPlay playsInline />
+            <video
+              className="w-full rounded-[10px] bg-black"
+              src={lightbox.src}
+              poster={lightbox.poster}
+              controls
+              autoPlay
+              playsInline
+            />
           )}
           {lightbox?.type === 'work' && (
-            <div className="sv">
-              <div className="svbar">
-                <span className="dots">
-                  <i />
-                  <i />
-                  <i />
+            <div className="overflow-hidden rounded-[14px] border border-white/15 bg-[#0B0F14]">
+              <div className="flex items-center gap-3.5 bg-[#111a24] px-3.5 py-2.5 text-[14px] text-white">
+                <span className="flex gap-1.5">
+                  <i className="h-2.5 w-2.5 rounded-full bg-white/25" />
+                  <i className="h-2.5 w-2.5 rounded-full bg-white/25" />
+                  <i className="h-2.5 w-2.5 rounded-full bg-white/25" />
                 </span>
                 <b>{lightbox.label}</b>
-                <span className="u">{lightbox.tag}</span>
+                <span className="flex-1 truncate rounded-[6px] bg-white/6 px-2.5 py-1 text-[13px] text-[#9fb0c3]">
+                  {lightbox.tag}
+                </span>
               </div>
-              <div className="sv-shot">
-                <img src={lightbox.src} alt={lightbox.label} />
-                <p>Custom engineered by StarchainLab with 100% source code ownership.</p>
+              <div className="pb-7 text-center text-[#d5dde6]">
+                <img
+                  className="mb-[18px] block max-h-[62vh] w-full object-cover"
+                  src={lightbox.src}
+                  alt={lightbox.label}
+                />
+                <p className="mx-auto mb-[18px] max-w-[52ch] px-[18px]">
+                  Custom engineered by StarchainLab with 100% source code ownership.
+                </p>
                 <a
-                  className="btn cy"
+                  className="inline-flex items-center justify-center gap-2 min-h-[54px] px-[26px] rounded-[4px] font-semibold text-[16px] whitespace-nowrap bg-[var(--cta-grad)] text-[#02121c] border-0 shadow-[0_10px_30px_-12px_rgba(0,213,232,0.75)] transition-[transform,filter] duration-200 hover:brightness-[1.07] hover:-translate-y-0.5"
                   href="#book"
                   onClick={(e) => {
                     closeLightbox();

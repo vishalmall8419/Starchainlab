@@ -29,39 +29,38 @@ const WEB_NODES = ['Web3', 'Algo Bots', 'Wallets', 'MLM', 'CRM/ERP', 'POS', 'App
 
 export function ShowcaseSection({ onNavigate }) {
   return (
-    <section className="pad webx" id="showcase">
-      <div className="wrap webgrid">
+    <section className="relative bg-black py-[clamp(80px,9vw,120px)]" id="showcase">
+      <div className="mx-auto grid w-[min(1300px,100%-40px)] max-[620px]:w-[calc(100%-32px)] grid-cols-2 max-[1080px]:grid-cols-1 items-center gap-[60px]">
         <div>
-          <span className="kick rv">What We Provide</span>
+          <span className="rv mb-3.5 block text-[16px] font-medium text-[var(--cy)]">What We Provide</span>
           <h2 className="rv d1">Full-stack digital ecosystems, built end to end.</h2>
-          <p className="sub rv d2" style={{ marginTop: '20px' }}>
+          <p className="rv d2 mt-5 max-w-[66ch] text-[17px] text-[#d5dde6]">
             Whether you are launching a Web3 protocol, an algorithmic trading desk, a custom MLM
             network, enterprise CRM/ERP/POS software, or a real-time mobile gaming platform —
             StarchainLab engineers every layer in-house.
           </p>
-          <ul className="strands">
+          <ul className="mt-[30px] grid list-none grid-cols-2 max-[620px]:grid-cols-1 gap-x-[26px] gap-y-[14px]">
             {SYSTEM_STRANDS.map((item, idx) => (
               <li
                 key={item.title}
-                className={`rv${idx % 3 === 1 ? ' d1' : idx % 3 === 2 ? ' d2' : ''}`}
+                className={`rv${idx % 3 === 1 ? ' d1' : idx % 3 === 2 ? ' d2' : ''} border-l-2 border-[var(--cy)] pl-3.5`}
               >
-                <b>{item.title}</b>
-                <span>{item.desc}</span>
+                <b className="block text-[16px] font-bold">{item.title}</b>
+                <span className="text-[14.5px] leading-[1.5] text-[#c4ced8]">{item.desc}</span>
               </li>
             ))}
           </ul>
           <a
-            className="btn cy rv"
+            className="rv mt-[30px] inline-flex items-center justify-center gap-2 min-h-[54px] px-[26px] rounded-[4px] font-semibold text-[16px] whitespace-nowrap bg-[var(--cta-grad)] text-[#02121c] border-0 shadow-[0_10px_30px_-12px_rgba(0,213,232,0.75)] transition-[transform,filter] duration-200 hover:brightness-[1.07] hover:-translate-y-0.5"
             href="#book"
             onClick={(e) => onNavigate(e, '#book')}
-            style={{ marginTop: '30px' }}
           >
             Discuss your project
           </a>
         </div>
 
-        <div className="webviz rv d1" aria-hidden="true">
-          <svg viewBox="0 0 520 520" id="websvg">
+        <div className="rv d1" aria-hidden="true">
+          <svg className="mx-auto block h-auto w-full max-w-[560px]" viewBox="0 0 520 520" id="websvg">
             <defs>
               <radialGradient id="wg">
                 <stop offset="0" stopColor="#00D5E8" stopOpacity=".35" />

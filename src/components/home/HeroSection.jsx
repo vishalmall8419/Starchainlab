@@ -185,19 +185,40 @@ export function HeroSection({ onNavigate, onOpenVsl, onOpenWork }) {
 
   return (
     <>
-      <section className="hero" id="hero" ref={heroRef}>
-        <div className="hbgimg" aria-hidden="true">
-          <img className="moonbig" src="/re-assets/hero/moon-big.webp" alt="" />
+      <section
+        className="relative h-[100vh] h-[100svh] max-[760px]:!h-auto p-0 overflow-hidden bg-[radial-gradient(60%_50%_at_50%_0%,#DDF3FB,transparent_70%),linear-gradient(180deg,#F7FAFC,#EAF3FA)] text-[#0B0F14]"
+        id="hero"
+        ref={heroRef}
+      >
+        <div
+          className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(135deg,rgba(6,17,28,0.035)_0_2px,transparent_2px_26px)] [mask-image:linear-gradient(90deg,transparent_40%,#000)] [-webkit-mask-image:linear-gradient(90deg,transparent_40%,#000)]"
+          aria-hidden="true"
+        />
+        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+          <img
+            className="absolute left-1/2 top-[12%] max-[760px]:top-[200px] w-[min(62vw,1100px)] max-[760px]:w-[150vw] h-auto max-w-none -translate-x-1/2 opacity-60"
+            src="/re-assets/hero/moon-big.webp"
+            alt=""
+          />
         </div>
-        <div className="hastro" ref={astroRef} aria-hidden="true">
-          <img src="/re-assets/hero/astro-cut.webp" alt="" fetchPriority="high" />
+        <div className="pointer-events-none absolute inset-0 z-[3] overflow-hidden" ref={astroRef} aria-hidden="true">
+          <img
+            className="absolute left-1/2 -top-[1%] max-[760px]:top-[90px] h-[104%] max-[760px]:h-auto w-auto max-[760px]:w-[200%] max-w-none [transform:translateX(-50%)_translateY(calc(var(--fall,0)*62vh))_rotate(calc(var(--fall,0)*9deg))] opacity-[calc(1-var(--fall,0)*var(--fall,0))] will-change-transform"
+            src="/re-assets/hero/astro-cut.webp"
+            alt=""
+            fetchPriority="high"
+          />
         </div>
-        <div className="hfade" ref={fadeRef} aria-hidden="true" />
+        <div
+          className="pointer-events-none absolute inset-0 z-[4] bg-[linear-gradient(0deg,rgba(244,248,252,0.97)_0,rgba(244,248,252,0.95)_var(--fadeA,50%),rgba(244,248,252,0)_var(--fadeB,62%))]"
+          ref={fadeRef}
+          aria-hidden="true"
+        />
 
-        <div className="ring" id="ring" aria-hidden="true">
+        <div className="pointer-events-none absolute inset-0 z-[2] max-[760px]:translate-y-5" id="ring" aria-hidden="true">
           {RING_IMAGES.map((item, idx) => (
             <figure
-              className="rk"
+              className="pointer-events-auto absolute left-0 top-0 m-0 w-[var(--cw,160px)] cursor-pointer overflow-hidden rounded-[14px] border border-[#e3e8ee] bg-[#0b1626] shadow-[0_20px_40px_-22px_rgba(6,17,28,0.45)] transition-[opacity,border-color,box-shadow] duration-200 will-change-transform hover:border-[var(--cy)] hover:shadow-[0_0_0_2px_#00D5E8,0_24px_50px_-18px_rgba(0,213,232,0.55)]"
               key={`${item.src}-${idx}`}
               ref={(el) => {
                 cardRefs.current[idx] = el;
@@ -213,54 +234,76 @@ export function HeroSection({ onNavigate, onOpenVsl, onOpenWork }) {
                 }
               }}
             >
-              <img src={item.src} alt="" />
+              <img className="aspect-[3/2] w-full object-cover object-top" src={item.src} alt="" />
             </figure>
           ))}
         </div>
 
-        <div className="hcore" id="hcore" ref={coreRef}>
-          <span className="pill rv">
-            <span className="avs">
-              <i>W3</i>
-              <i>AI</i>
-              <i>+</i>
+        <div
+          className="pointer-events-none absolute max-[760px]:!relative left-1/2 max-[760px]:!left-auto bottom-[9vh] max-[760px]:!bottom-auto z-[5] flex w-max max-w-[calc(100%-40px)] -translate-x-1/2 max-[760px]:!translate-x-0 max-[760px]:mx-auto max-[760px]:pt-[320px] max-[760px]:pb-10 flex-col items-center text-center [&>*]:pointer-events-auto"
+          id="hcore"
+          ref={coreRef}
+        >
+          <span className="rv max-[760px]:!absolute max-[760px]:top-[74px] max-[760px]:left-1/2 max-[760px]:-translate-x-1/2 max-[760px]:z-[6] inline-flex items-center gap-[9px] max-[620px]:gap-1.5 rounded-full border border-white/75 bg-[linear-gradient(135deg,rgba(255,255,255,0.62),rgba(255,255,255,0.22))] py-1 pr-3.5 pl-[5px] max-[620px]:py-1 max-[620px]:pr-2.5 max-[620px]:pl-1 text-[13px] max-[620px]:text-[11px] max-[620px]:leading-[1.25] font-semibold text-[#0B0F14] max-[620px]:max-w-[calc(100vw-28px)] max-[760px]:whitespace-nowrap shadow-[inset_0_1px_0_rgba(255,255,255,0.9),inset_0_-1px_0_rgba(255,255,255,0.25),0_8px_26px_-12px_rgba(6,17,28,0.28)] backdrop-blur-[14px] backdrop-saturate-[160%]">
+            <span className="flex flex-none">
+              <i className="grid h-6 w-6 max-[620px]:h-5 max-[620px]:w-5 place-items-center rounded-full border-2 border-white/85 bg-[#00D5E8] text-[9px] max-[620px]:text-[8px] font-bold not-italic leading-none text-[#02121c]">
+                W3
+              </i>
+              <i className="-ml-[5px] grid h-6 w-6 max-[620px]:h-5 max-[620px]:w-5 place-items-center rounded-full border-2 border-white/85 bg-[#39F4FF] text-[9px] max-[620px]:text-[8px] font-bold not-italic leading-none text-[#02121c]">
+                AI
+              </i>
+              <i className="-ml-[5px] grid h-6 w-6 max-[620px]:h-5 max-[620px]:w-5 place-items-center rounded-full border-2 border-white/85 bg-[#7fb6ff] text-[9px] max-[620px]:text-[8px] font-bold not-italic leading-none text-[#02121c]">
+                +
+              </i>
             </span>
             Custom Web3, software &amp; apps for growing businesses
           </span>
-          <h1 className="rv d1">
-            Platforms that <br className="dk" />
-            <br className="mb" />
-            lead <em>the market.</em>
+          <h1 className="rv d1 mx-auto mt-3.5 mb-3 max-[760px]:!mt-0 inline-block max-w-none whitespace-nowrap text-[var(--hs,56px)] max-[760px]:!text-[min(12.2vw,56px)] leading-[0.98] max-[760px]:!leading-none text-[#0B0F14]">
+            Platforms that <br className="max-[760px]:hidden" />
+            <br className="hidden max-[760px]:inline" />
+            lead <em className="not-italic text-[#0077FF]">the market.</em>
           </h1>
-          <p className="sub rv d2">
+          <p className="rv d2 mx-auto mb-5 max-w-[var(--sw,62ch)] text-[15px] text-[#3d4a57]">
             People judge your brand in seconds. We engineer Web3, trading bots, MLM, ERP &amp;
             mobile apps that make you the obvious choice and turn users into customers.
           </p>
-          <div className="ctas rv d3">
-            <a className="btn cy" href="#book" onClick={(e) => onNavigate(e, '#book')}>
+          <div className="rv d3 mt-2 inline-flex flex-nowrap max-[760px]:flex-wrap justify-center gap-2.5">
+            <a
+              className="max-[760px]:flex-[1_1_100%] inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-[4px] font-semibold text-[15px] whitespace-nowrap bg-[var(--cta-grad)] text-[#02121c] border-0 shadow-[0_10px_30px_-12px_rgba(0,213,232,0.75)] transition-[transform,filter] duration-200 hover:brightness-[1.07] hover:-translate-y-0.5"
+              href="#book"
+              onClick={(e) => onNavigate(e, '#book')}
+            >
               Book a Free Strategy Call
             </a>
             <button
-              className="btn hplay"
+              className="max-[760px]:flex-[1_1_100%] inline-flex items-center justify-center gap-2.5 min-h-[46px] px-5 rounded-[4px] font-semibold text-[15px] whitespace-nowrap border-[1.5px] border-[#0B0F14] bg-transparent text-[#0B0F14] opacity-95 transition-[transform,background] duration-200 hover:bg-[rgba(127,127,127,0.12)]"
               id="hvsl"
               type="button"
               aria-label="Watch our video"
               onClick={onOpenVsl}
             >
-              <span className="pi" />
+              <span className="relative h-[26px] w-[26px] flex-none rounded-full bg-[var(--cta-grad)] after:content-[''] after:absolute after:left-[10px] after:top-[7px] after:border-l-[9px] after:border-l-[#02121c] after:border-y-[6px] after:border-y-transparent" />
               Watch 2:00
             </button>
-            <a className="btn out" href="#results" onClick={(e) => onNavigate(e, '#results')}>
+            <a
+              className="max-[760px]:flex-[1_1_100%] inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-[4px] font-semibold text-[15px] whitespace-nowrap border-[1.5px] border-[#0B0F14] text-[#0B0F14] transition-[background,color] duration-200 hover:bg-[#0B0F14] hover:text-white"
+              href="#results"
+              onClick={(e) => onNavigate(e, '#results')}
+            >
               See Client Results
             </a>
           </div>
         </div>
       </section>
 
-      <div className="strip" aria-label="Capabilities">
-        <div className="tr">
+      <div className="overflow-hidden border-b border-[#111] bg-black py-11" aria-label="Capabilities">
+        <div className="flex w-max items-center gap-[70px] max-[620px]:gap-[44px] [animation:slide_34s_linear_infinite]">
           {[...STRIP_ITEMS, ...STRIP_ITEMS].map((item, idx) => (
-            <span key={`${item}-${idx}`} aria-hidden={idx >= STRIP_ITEMS.length ? 'true' : undefined}>
+            <span
+              className="flex items-center gap-[70px] max-[620px]:gap-[44px] whitespace-nowrap font-[family-name:var(--d)] text-[30px] max-[620px]:text-[24px] uppercase text-[#5b6876] after:content-[''] after:h-[10px] after:w-[10px] after:rotate-45 after:bg-[var(--cy)]"
+              key={`${item}-${idx}`}
+              aria-hidden={idx >= STRIP_ITEMS.length ? 'true' : undefined}
+            >
               {item}
             </span>
           ))}
