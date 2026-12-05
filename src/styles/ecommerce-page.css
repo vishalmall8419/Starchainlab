@@ -1,0 +1,1323 @@
+.ec-agntix-root {
+  background-color: #ffffff;
+  color: #0e0f11;
+  min-height: 100vh;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Exact Agntix Light-Mode Text Colors */
+.ec-agntix-root .studio-hero-info,
+.ec-agntix-root .studio-hero-info a,
+.ec-agntix-root .studio-hero-info span,
+.ec-agntix-root .studio-hero-banner-text,
+.ec-agntix-root .studio-hero-banner-text span,
+.ec-agntix-root .tp-section-subtitle-clash:not(.color-red),
+.ec-agntix-root .studio-about-content p,
+.ec-agntix-root .studio-step-item span,
+.ec-agntix-root .studio-step-item .studio-step-title,
+.ec-agntix-root .studio-step-item p,
+.ec-agntix-root .studio-project-number span,
+.ec-agntix-root .studio-project-number i,
+.ec-agntix-root .studio-project-title-sm,
+.ec-agntix-root .studio-project-title-sm a,
+.ec-agntix-root .tp-award-box-left .tp-award-text,
+.ec-agntix-root .tp-award-box-right .tp-award-icon,
+.ec-agntix-root .studio-award-content p,
+.ec-agntix-root .studio-award-item span,
+.ec-agntix-root .design-testimonial-author h4,
+.ec-agntix-root .design-testimonial-review h4,
+.ec-agntix-root .design-testimonial-text p,
+.ec-agntix-root .studio-team-title-sm a {
+  color: #0e0f11 !important;
+}
+
+.ec-agntix-root .studio-project-content > span,
+.ec-agntix-root .tp-award-box-left .tp-award-year {
+  color: rgba(0, 0, 0, 0.6) !important;
+}
+
+.ec-agntix-root .design-testimonial-author span {
+  color: #2e2d2d !important;
+}
+
+.ec-agntix-root .studio-team-title-box p {
+  color: rgba(0, 0, 0, 0.8) !important;
+}
+
+.ec-agntix-root .studio-hero-title,
+.ec-agntix-root .tp-section-title-clash,
+.ec-agntix-root .tp-section-subtitle-clash.color-red {
+  color: #ff4851 !important;
+}
+
+.ec-agntix-root .tp-btn-red-border {
+  color: #ff4851 !important;
+  border-color: #ff4851 !important;
+}
+
+.ec-agntix-root .tp-btn-red-border:hover {
+  color: #ffffff !important;
+  background-color: #ff4851 !important;
+}
+
+.ec-agntix-root .tp-header-5-bar span {
+  background-color: #0e0f11 !important;
+}
+
+/* Dark sections preserve light text */
+.ec-agntix-root .studio-showcase-area.black-bg {
+  background-color: #141414 !important;
+  color: #ffffff !important;
+}
+
+.ec-agntix-root .tp-footer-area,
+.ec-agntix-root .tp-copyright-area {
+  background-color: #1b1b1d !important;
+  color: #ffffff !important;
+}
+
+.ec-agntix-root .tp-footer-widget-title,
+.ec-agntix-root .tp-footer-widget-title-sm,
+.ec-agntix-root .tp-footer-widget-menu ul li a,
+.ec-agntix-root .tp-footer-widget-info a,
+.ec-agntix-root .tp-footer-widget-social a,
+.ec-agntix-root .tp-copyright-left,
+.ec-agntix-root .tp-copyright-left span,
+.ec-agntix-root .tp-copyright-right a {
+  color: #ffffff !important;
+}
+
+.ec-agntix-root .tp-footer-widget-menu ul li a:hover,
+.ec-agntix-root .tp-footer-widget-info a:hover,
+.ec-agntix-root .tp-copyright-right a:hover {
+  color: #ff4851 !important;
+}
+
+.ec-agntix-root .tp-copyright-big-text {
+  color: #ff4851 !important;
+  font-size: clamp(34px, 10.2vw, 170px) !important;
+  line-height: 0.92 !important;
+  white-space: nowrap;
+}
+
+/* Spacious Agntix-style Hero + full-width "StarchainLab" */
+.ec-agntix-root .studio-hero-area {
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+}
+
+.ec-agntix-root .studio-hero-bg {
+  padding-top: clamp(140px, 18vh, 250px) !important;
+  padding-bottom: clamp(40px, 6vh, 80px) !important;
+}
+
+.ec-agntix-root .studio-hero-info {
+  padding-bottom: clamp(90px, 16vh, 210px) !important;
+}
+
+.ec-agntix-root .studio-hero-title {
+  font-size: clamp(40px, 11.4vw, 196px) !important;
+  line-height: 0.9 !important;
+  white-space: nowrap;
+  max-width: 100%;
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+}
+
+/* Hero mouse-trail image setup */
+.ec-agntix-root .studio-hero-area .content {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.ec-agntix-root .studio-hero-area .content__img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 220px;
+  aspect-ratio: 4 / 5;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.ec-agntix-root .studio-hero-area .content__img-inner {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Step DNA 4-col responsive grid */
+.ec-agntix-root .studio-step-slider-active .swiper-wrapper {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+}
+
+@media (max-width: 1199px) {
+  .ec-agntix-root .studio-step-slider-active .swiper-wrapper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .ec-agntix-root .studio-step-slider-active .swiper-wrapper {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* Testimonials auto-scrolling marquee track */
+.ec-agntix-root .design-testimonial-active {
+  overflow: hidden;
+}
+
+.ec-agntix-root .design-testimonial-active .swiper-wrapper {
+  display: flex;
+  gap: 30px;
+  width: max-content;
+  animation: ec-testimonial-scroll 34s linear infinite;
+}
+
+.ec-agntix-root .design-testimonial-active:hover .swiper-wrapper {
+  animation-play-state: paused;
+}
+
+.ec-agntix-root .design-testimonial-active .swiper-slide {
+  flex: 0 0 420px;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  display: flex;
+}
+
+/* Light-mode testimonial card (template default is dark) */
+.ec-agntix-root .design-testimonial-item {
+  width: 100%;
+  height: 100%;
+  background: #f5f5f6 !important;
+  border: 1px solid rgba(14, 15, 17, 0.08);
+  border-radius: 20px !important;
+  padding: 40px 36px !important;
+  transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
+}
+
+.ec-agntix-root .design-testimonial-item:hover {
+  background: #ffffff !important;
+  border-color: rgba(255, 72, 81, 0.35);
+  transform: translateY(-6px);
+}
+
+.ec-agntix-root .design-testimonial-review h4 {
+  color: #0e0f11 !important;
+}
+
+.ec-agntix-root .design-testimonial-text p {
+  color: rgba(14, 15, 17, 0.85) !important;
+}
+
+@keyframes ec-testimonial-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 575px) {
+  .ec-agntix-root .design-testimonial-active .swiper-slide {
+    flex: 0 0 300px;
+  }
+  .ec-agntix-root .design-testimonial-item {
+    padding: 28px 24px !important;
+  }
+}
+
+/* Brand marquee */
+.ec-agntix-root .des-brand-moving-top .des-brand-item {
+  animation: ec-marquee-left 28s linear infinite;
+  width: max-content;
+}
+
+.ec-agntix-root .des-brand-moving-bottom .des-brand-item {
+  animation: ec-marquee-right 28s linear infinite;
+  width: max-content;
+}
+
+@keyframes ec-marquee-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-35%);
+  }
+}
+
+@keyframes ec-marquee-right {
+  0% {
+    transform: translateX(-35%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* Exact Agntix Expertise Row Hover + 360x360 Floating Preview */
+.ec-agntix-root .hover-reveal-item {
+  position: relative;
+  overflow: visible;
+}
+
+.ec-agntix-root .hover-reveal-item::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 0;
+  background-color: #ff4851;
+  transition: height 0.3s ease-in-out;
+  z-index: 1;
+}
+
+.ec-agntix-root .hover-reveal-item:hover::after {
+  height: 100%;
+}
+
+.ec-agntix-root .hover-reveal-item .tp-award-box-left,
+.ec-agntix-root .hover-reveal-item .tp-award-box-right {
+  transition: transform 0.35s ease;
+}
+
+.ec-agntix-root .hover-reveal-item:hover .tp-award-box-left {
+  transform: translateX(40px);
+}
+
+.ec-agntix-root .hover-reveal-item:hover .tp-award-box-right {
+  transform: translateX(-40px);
+}
+
+.ec-agntix-root .hover-reveal-item:hover .tp-award-year,
+.ec-agntix-root .hover-reveal-item:hover .tp-award-text,
+.ec-agntix-root .hover-reveal-item:hover .tp-award-icon {
+  color: #ffffff !important;
+}
+
+.ec-agntix-root .hover-reveal-item .studio-service-reveal-img {
+  pointer-events: none;
+  width: 340px;
+  height: 340px;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.4);
+  transition: opacity 0.3s ease, transform 0.35s ease;
+  z-index: 10;
+}
+
+.ec-agntix-root .hover-reveal-item:hover .studio-service-reveal-img {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Sticky Team Title on Desktop */
+@media (min-width: 1024px) {
+  .ec-agntix-root .studio-team-title-box {
+    position: sticky;
+    top: 120px;
+    z-index: 2;
+  }
+}
+
+/* Offcanvas: closed by default, full-screen fixed overlay when opened */
+.ec-agntix-root .tp-offcanvas-2-area {
+  position: fixed !important;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 9999;
+  background-color: #ffffff;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  overflow-y: auto;
+  transition: opacity 0.45s ease, visibility 0s linear 0.45s;
+}
+
+.ec-agntix-root .tp-offcanvas-2-area.opened {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.45s ease, visibility 0s linear 0s;
+}
+
+.ec-agntix-root .tp-offcanvas-2-area .tp-offcanvas-2-wrapper {
+  min-height: 100%;
+}
+
+.ec-agntix-root .tp-offcanvas-menu ul li a {
+  color: #0e0f11 !important;
+  opacity: 1 !important;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.ec-agntix-root .tp-offcanvas-menu ul li a:hover {
+  color: #ff4851 !important;
+  transform: translateX(8px);
+}
+
+.ec-agntix-root .tp-offcanvas-2-close-btn {
+  color: #0e0f11 !important;
+}
+
+.ec-agntix-root .tp-offcanvas-2-right-info {
+  padding: 60px;
+  color: #0e0f11;
+}
+
+.ec-agntix-root .tp-offcanvas-2-right-info h4 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ff4851;
+  margin-bottom: 14px;
+}
+
+.ec-agntix-root .tp-offcanvas-2-right-info a,
+.ec-agntix-root .tp-offcanvas-2-right-info p {
+  display: block;
+  font-size: 20px;
+  font-weight: 600;
+  color: #0e0f11;
+  margin-bottom: 10px;
+  text-decoration: none;
+}
+
+.ec-agntix-root .tp-offcanvas-2-right-info a:hover {
+  color: #ff4851;
+}
+
+/* Mobile & Tablet Responsiveness */
+@media (max-width: 991px) {
+  .ec-agntix-root .studio-about-area {
+    padding-top: 90px !important;
+    padding-bottom: 70px !important;
+  }
+  .ec-agntix-root .studio-step-area {
+    padding-top: 60px !important;
+    padding-bottom: 90px !important;
+  }
+  .ec-agntix-root .studio-showcase-area,
+  .ec-agntix-root .studio-service-area,
+  .ec-agntix-root .des-brand-area,
+  .ec-agntix-root .studio-award-area,
+  .ec-agntix-root .design-testimonial-area {
+    margin-bottom: 0 !important;
+    padding-bottom: 90px !important;
+  }
+  .ec-agntix-root .studio-project-content-wrap {
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .ec-agntix-root .studio-hero-area {
+    padding-bottom: 36px !important;
+  }
+  .ec-agntix-root .studio-hero-info {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+  .ec-agntix-root .studio-hero-banner-text {
+    flex-wrap: wrap;
+    justify-content: center !important;
+    gap: 6px 12px;
+    text-align: center;
+  }
+  .ec-agntix-root .studio-project-number i {
+    display: none;
+  }
+  .ec-agntix-root .studio-project-item {
+    margin-bottom: 48px !important;
+  }
+  .ec-agntix-root .studio-team-thumb-wrap.mt-160 {
+    margin-top: 0 !important;
+  }
+  .ec-agntix-root .studio-team-thumb.mb-120 {
+    margin-bottom: 44px !important;
+  }
+  .ec-agntix-root .hover-reveal-item:hover .tp-award-box-left {
+    transform: translateX(12px);
+  }
+  .ec-agntix-root .hover-reveal-item:hover .tp-award-box-right {
+    transform: translateX(-12px);
+  }
+  .ec-agntix-root .hover-reveal-item .studio-service-reveal-img {
+    display: none;
+  }
+  .ec-agntix-root .tp-footer-area {
+    padding-top: 70px !important;
+  }
+}
+
+/* =========================================================
+   Agntix Creative-Agency Animation Layer
+   ========================================================= */
+
+/* Hide animated elements until GSAP sets their start state (prevents flash) */
+.ec-agntix-root.ec-anim-pending .tp-header-5-box,
+.ec-agntix-root.ec-anim-pending .studio-hero-info,
+.ec-agntix-root.ec-anim-pending .studio-hero-title,
+.ec-agntix-root.ec-anim-pending .studio-hero-banner-text,
+.ec-agntix-root.ec-anim-pending .tp-text-revel-anim,
+.ec-agntix-root.ec-anim-pending .tp_text_anim p,
+.ec-agntix-root.ec-anim-pending .tp_fade_anim,
+.ec-agntix-root.ec-anim-pending .tp-copyright-big-text {
+  visibility: hidden;
+}
+
+/* Banner clip reveal + parallax image */
+.ec-agntix-root .studio-hero-banner {
+  overflow: hidden;
+  will-change: clip-path;
+}
+.ec-agntix-root .studio-hero-banner img {
+  display: block;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* Project thumbnails: clip reveal */
+.ec-agntix-root .studio-project-thumb {
+  overflow: hidden;
+  border-radius: 6px;
+  will-change: clip-path;
+}
+.ec-agntix-root .studio-project-thumb img {
+  display: block;
+  transform-origin: center center;
+}
+
+/* Arrow lines draw from the left */
+.ec-agntix-root .tp-section-subtitle-clash i,
+.ec-agntix-root .studio-project-number i {
+  display: inline-block;
+}
+
+/* Team cards rotate/float on scroll */
+.ec-agntix-root .studio-team-thumb {
+  will-change: transform;
+}
+
+/* Expertise preview follows cursor (GSAP drives left/top) */
+.ec-agntix-root .hover-reveal-item .studio-service-reveal-img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+
+/* Magic cursor */
+.ec-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: #ff4851;
+  pointer-events: none;
+  z-index: 10000;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.35s ease, height 0.35s ease, opacity 0.3s ease, background-color 0.3s ease;
+}
+.ec-cursor.is-visible { opacity: 1; }
+.ec-cursor.is-link {
+  width: 46px;
+  height: 46px;
+  background-color: rgba(255, 72, 81, 0.18);
+}
+.ec-cursor.is-view {
+  width: 96px;
+  height: 96px;
+  background-color: #ff4851;
+}
+.ec-cursor-label {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.25s ease, transform 0.3s ease;
+}
+.ec-cursor.is-view .ec-cursor-label {
+  opacity: 1;
+  transform: scale(1);
+}
+.ec-agntix-root [data-cursor] { cursor: none; }
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .ec-cursor { display: none; }
+}
+
+/* Expertise rows: guaranteed visible baseline + row styling
+   (GSAP inline styles still drive the reveal animation) */
+.ec-agntix-root .tp-award-item-wrap > a {
+  display: block;
+  text-decoration: none;
+}
+.ec-agntix-root .tp-award-item {
+  display: block;
+  opacity: 1;
+  visibility: visible;
+  padding: 34px 0;
+  border-bottom: 1px solid rgba(14, 15, 17, 0.12);
+}
+.ec-agntix-root .tp-award-item-wrap > a:first-child .tp-award-item {
+  border-top: 1px solid rgba(14, 15, 17, 0.12);
+}
+.ec-agntix-root .tp-award-box-left,
+.ec-agntix-root .tp-award-box-right {
+  position: relative;
+  z-index: 3;
+}
+.ec-agntix-root .tp-award-box-left {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+.ec-agntix-root .tp-award-box-left .tp-award-text {
+  font-size: clamp(22px, 2.6vw, 44px);
+  font-weight: 500;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.ec-agntix-root .tp-award-box-left .tp-award-year {
+  font-size: 16px;
+}
+.ec-agntix-root .tp-award-box-right .tp-award-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+}
+@media (max-width: 767px) {
+  .ec-agntix-root .tp-award-item {
+    padding: 22px 0;
+  }
+  .ec-agntix-root .tp-a.ec-agntix-root {
+  background-color: #ffffff;
+  color: #0e0f11;
+  min-height: 100vh;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Exact Agntix Light-Mode Text Colors */
+.ec-agntix-root .studio-hero-info,
+.ec-agntix-root .studio-hero-info a,
+.ec-agntix-root .studio-hero-info span,
+.ec-agntix-root .studio-hero-banner-text,
+.ec-agntix-root .studio-hero-banner-text span,
+.ec-agntix-root .tp-section-subtitle-clash:not(.color-red),
+.ec-agntix-root .studio-about-content p,
+.ec-agntix-root .studio-step-item span,
+.ec-agntix-root .studio-step-item .studio-step-title,
+.ec-agntix-root .studio-step-item p,
+.ec-agntix-root .studio-project-number span,
+.ec-agntix-root .studio-project-number i,
+.ec-agntix-root .studio-project-title-sm,
+.ec-agntix-root .studio-project-title-sm a,
+.ec-agntix-root .tp-award-box-left .tp-award-text,
+.ec-agntix-root .tp-award-box-right .tp-award-icon,
+.ec-agntix-root .studio-award-content p,
+.ec-agntix-root .studio-award-item span,
+.ec-agntix-root .design-testimonial-author h4,
+.ec-agntix-root .design-testimonial-review h4,
+.ec-agntix-root .design-testimonial-text p,
+.ec-agntix-root .studio-team-title-sm a {
+  color: #0e0f11 !important;
+}
+
+.ec-agntix-root .studio-project-content > span,
+.ec-agntix-root .tp-award-box-left .tp-award-year {
+  color: rgba(0, 0, 0, 0.6) !important;
+}
+
+.ec-agntix-root .design-testimonial-author span {
+  color: #2e2d2d !important;
+}
+
+.ec-agntix-root .studio-team-title-box p {
+  color: rgba(0, 0, 0, 0.8) !important;
+}
+
+.ec-agntix-root .studio-hero-title,
+.ec-agntix-root .tp-section-title-clash,
+.ec-agntix-root .tp-section-subtitle-clash.color-red {
+  color: #ff4851 !important;
+}
+
+.ec-agntix-root .tp-btn-red-border {
+  color: #ff4851 !important;
+  border-color: #ff4851 !important;
+}
+
+.ec-agntix-root .tp-btn-red-border:hover {
+  color: #ffffff !important;
+  background-color: #ff4851 !important;
+}
+
+.ec-agntix-root .tp-header-5-bar span {
+  background-color: #0e0f11 !important;
+}
+
+/* Dark sections preserve light text */
+.ec-agntix-root .studio-showcase-area.black-bg {
+  background-color: #141414 !important;
+  color: #ffffff !important;
+}
+
+.ec-agntix-root .tp-footer-area,
+.ec-agntix-root .tp-copyright-area {
+  background-color: #1b1b1d !important;
+  color: #ffffff !important;
+}
+
+.ec-agntix-root .tp-footer-widget-title,
+.ec-agntix-root .tp-footer-widget-title-sm,
+.ec-agntix-root .tp-footer-widget-menu ul li a,
+.ec-agntix-root .tp-footer-widget-info a,
+.ec-agntix-root .tp-footer-widget-social a,
+.ec-agntix-root .tp-copyright-left,
+.ec-agntix-root .tp-copyright-left span,
+.ec-agntix-root .tp-copyright-right a {
+  color: #ffffff !important;
+}
+
+.ec-agntix-root .tp-footer-widget-menu ul li a:hover,
+.ec-agntix-root .tp-footer-widget-info a:hover,
+.ec-agntix-root .tp-copyright-right a:hover {
+  color: #ff4851 !important;
+}
+
+.ec-agntix-root .tp-copyright-big-text {
+  color: #ff4851 !important;
+  font-size: clamp(34px, 10.2vw, 170px) !important;
+  line-height: 0.92 !important;
+  white-space: nowrap;
+}
+
+/* Spacious Agntix-style Hero + full-width "StarchainLab" */
+.ec-agntix-root .studio-hero-area {
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+}
+
+.ec-agntix-root .studio-hero-bg {
+  padding-top: clamp(140px, 18vh, 250px) !important;
+  padding-bottom: clamp(40px, 6vh, 80px) !important;
+}
+
+.ec-agntix-root .studio-hero-info {
+  padding-bottom: clamp(90px, 16vh, 210px) !important;
+}
+
+.ec-agntix-root .studio-hero-title {
+  font-size: clamp(40px, 11.4vw, 196px) !important;
+  line-height: 0.9 !important;
+  white-space: nowrap;
+  max-width: 100%;
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+}
+
+/* Hero mouse-trail image setup */
+.ec-agntix-root .studio-hero-area .content {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.ec-agntix-root .studio-hero-area .content__img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 220px;
+  aspect-ratio: 4 / 5;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.ec-agntix-root .studio-hero-area .content__img-inner {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Step DNA 4-col responsive grid */
+.ec-agntix-root .studio-step-slider-active .swiper-wrapper {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+}
+
+@media (max-width: 1199px) {
+  .ec-agntix-root .studio-step-slider-active .swiper-wrapper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .ec-agntix-root .studio-step-slider-active .swiper-wrapper {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* Testimonials auto-scrolling marquee track */
+.ec-agntix-root .design-testimonial-active {
+  overflow: hidden;
+}
+
+.ec-agntix-root .design-testimonial-active .swiper-wrapper {
+  display: flex;
+  gap: 30px;
+  width: max-content;
+  animation: ec-testimonial-scroll 34s linear infinite;
+}
+
+.ec-agntix-root .design-testimonial-active:hover .swiper-wrapper {
+  animation-play-state: paused;
+}
+
+.ec-agntix-root .design-testimonial-active .swiper-slide {
+  flex: 0 0 420px;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  display: flex;
+}
+
+/* Light-mode testimonial card (template default is dark) */
+.ec-agntix-root .design-testimonial-item {
+  width: 100%;
+  height: 100%;
+  background: #f5f5f6 !important;
+  border: 1px solid rgba(14, 15, 17, 0.08);
+  border-radius: 20px !important;
+  padding: 40px 36px !important;
+  transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
+}
+
+.ec-agntix-root .design-testimonial-item:hover {
+  background: #ffffff !important;
+  border-color: rgba(255, 72, 81, 0.35);
+  transform: translateY(-6px);
+}
+
+.ec-agntix-root .design-testimonial-review h4 {
+  color: #0e0f11 !important;
+}
+
+.ec-agntix-root .design-testimonial-text p {
+  color: rgba(14, 15, 17, 0.85) !important;
+}
+
+@keyframes ec-testimonial-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 575px) {
+  .ec-agntix-root .design-testimonial-active .swiper-slide {
+    flex: 0 0 300px;
+  }
+  .ec-agntix-root .design-testimonial-item {
+    padding: 28px 24px !important;
+  }
+}
+
+/* Brand marquee */
+.ec-agntix-root .des-brand-moving-top .des-brand-item {
+  animation: ec-marquee-left 28s linear infinite;
+  width: max-content;
+}
+
+.ec-agntix-root .des-brand-moving-bottom .des-brand-item {
+  animation: ec-marquee-right 28s linear infinite;
+  width: max-content;
+}
+
+@keyframes ec-marquee-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-35%);
+  }
+}
+
+@keyframes ec-marquee-right {
+  0% {
+    transform: translateX(-35%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* Exact Agntix Expertise Row Hover + 360x360 Floating Preview */
+.ec-agntix-root .hover-reveal-item {
+  position: relative;
+  overflow: visible;
+}
+
+.ec-agntix-root .hover-reveal-item::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 0;
+  background-color: #ff4851;
+  transition: height 0.3s ease-in-out;
+  z-index: 1;
+}
+
+.ec-agntix-root .hover-reveal-item:hover::after {
+  height: 100%;
+}
+
+.ec-agntix-root .hover-reveal-item .tp-award-box-left,
+.ec-agntix-root .hover-reveal-item .tp-award-box-right {
+  transition: transform 0.35s ease;
+}
+
+.ec-agntix-root .hover-reveal-item:hover .tp-award-box-left {
+  transform: translateX(40px);
+}
+
+.ec-agntix-root .hover-reveal-item:hover .tp-award-box-right {
+  transform: translateX(-40px);
+}
+
+.ec-agntix-root .hover-reveal-item:hover .tp-award-year,
+.ec-agntix-root .hover-reveal-item:hover .tp-award-text,
+.ec-agntix-root .hover-reveal-item:hover .tp-award-icon {
+  color: #ffffff !important;
+}
+
+.ec-agntix-root .hover-reveal-item .studio-service-reveal-img {
+  pointer-events: none;
+  width: 340px;
+  height: 340px;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.4);
+  transition: opacity 0.3s ease, transform 0.35s ease;
+  z-index: 10;
+}
+
+.ec-agntix-root .hover-reveal-item:hover .studio-service-reveal-img {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Sticky Team Title on Desktop */
+@media (min-width: 1024px) {
+  .ec-agntix-root .studio-team-title-box {
+    position: sticky;
+    top: 120px;
+    z-index: 2;
+  }
+}
+
+/* Offcanvas: closed by default, full-screen fixed overlay when opened */
+.ec-agntix-root .tp-offcanvas-2-area {
+  position: fixed !important;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 9999;
+  background-color: #ffffff;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  overflow-y: auto;
+  transition: opacity 0.45s ease, visibility 0s linear 0.45s;
+}
+
+.ec-agntix-root .tp-offcanvas-2-area.opened {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.45s ease, visibility 0s linear 0s;
+}
+
+.ec-agntix-root .tp-offcanvas-2-area .tp-offcanvas-2-wrapper {
+  min-height: 100%;
+}
+
+.ec-agntix-root .tp-offcanvas-menu ul li a {
+  color: #0e0f11 !important;
+  opacity: 1 !important;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.ec-agntix-root .tp-offcanvas-menu ul li a:hover {
+  color: #ff4851 !important;
+  transform: translateX(8px);
+}
+
+.ec-agntix-root .tp-offcanvas-2-close-btn {
+  color: #0e0f11 !important;
+}
+
+.ec-agntix-root .tp-offcanvas-2-right-info {
+  padding: 60px;
+  color: #0e0f11;
+}
+
+.ec-agntix-root .tp-offcanvas-2-right-info h4 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ff4851;
+  margin-bottom: 14px;
+}
+
+.ec-agntix-root .tp-offcanvas-2-right-info a,
+.ec-agntix-root .tp-offcanvas-2-right-info p {
+  display: block;
+  font-size: 20px;
+  font-weight: 600;
+  color: #0e0f11;
+  margin-bottom: 10px;
+  text-decoration: none;
+}
+
+.ec-agntix-root .tp-offcanvas-2-right-info a:hover {
+  color: #ff4851;
+}
+
+/* Mobile & Tablet Responsiveness */
+@media (max-width: 991px) {
+  .ec-agntix-root .studio-about-area {
+    padding-top: 90px !important;
+    padding-bottom: 70px !important;
+  }
+  .ec-agntix-root .studio-step-area {
+    padding-top: 60px !important;
+    padding-bottom: 90px !important;
+  }
+  .ec-agntix-root .studio-showcase-area,
+  .ec-agntix-root .studio-service-area,
+  .ec-agntix-root .des-brand-area,
+  .ec-agntix-root .studio-award-area,
+  .ec-agntix-root .design-testimonial-area {
+    margin-bottom: 0 !important;
+    padding-bottom: 90px !important;
+  }
+  .ec-agntix-root .studio-project-content-wrap {
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .ec-agntix-root .studio-hero-area {
+    padding-bottom: 36px !important;
+  }
+  .ec-agntix-root .studio-hero-info {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+  .ec-agntix-root .studio-hero-banner-text {
+    flex-wrap: wrap;
+    justify-content: center !important;
+    gap: 6px 12px;
+    text-align: center;
+  }
+  .ec-agntix-root .studio-project-number i {
+    display: none;
+  }
+  .ec-agntix-root .studio-project-item {
+    margin-bottom: 48px !important;
+  }
+  .ec-agntix-root .studio-team-thumb-wrap.mt-160 {
+    margin-top: 0 !important;
+  }
+  .ec-agntix-root .studio-team-thumb.mb-120 {
+    margin-bottom: 44px !important;
+  }
+  .ec-agntix-root .hover-reveal-item:hover .tp-award-box-left {
+    transform: translateX(12px);
+  }
+  .ec-agntix-root .hover-reveal-item:hover .tp-award-box-right {
+    transform: translateX(-12px);
+  }
+  .ec-agntix-root .hover-reveal-item .studio-service-reveal-img {
+    display: none;
+  }
+  .ec-agntix-root .tp-footer-area {
+    padding-top: 70px !important;
+  }
+}
+
+/* =========================================================
+   Agntix Creative-Agency Animation Layer
+   ========================================================= */
+
+/* Hide animated elements until GSAP sets their start state (prevents flash) */
+.ec-agntix-root.ec-anim-pending .tp-header-5-box,
+.ec-agntix-root.ec-anim-pending .studio-hero-info,
+.ec-agntix-root.ec-anim-pending .studio-hero-title,
+.ec-agntix-root.ec-anim-pending .studio-hero-banner-text,
+.ec-agntix-root.ec-anim-pending .tp-text-revel-anim,
+.ec-agntix-root.ec-anim-pending .tp_text_anim p,
+.ec-agntix-root.ec-anim-pending .tp_fade_anim,
+.ec-agntix-root.ec-anim-pending .tp-copyright-big-text {
+  visibility: hidden;
+}
+
+/* Banner clip reveal + parallax image */
+.ec-agntix-root .studio-hero-banner {
+  overflow: hidden;
+  will-change: clip-path;
+}
+.ec-agntix-root .studio-hero-banner img {
+  display: block;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* Project thumbnails: clip reveal */
+.ec-agntix-root .studio-project-thumb {
+  overflow: hidden;
+  border-radius: 6px;
+  will-change: clip-path;
+}
+.ec-agntix-root .studio-project-thumb img {
+  display: block;
+  transform-origin: center center;
+}
+
+/* Arrow lines draw from the left */
+.ec-agntix-root .tp-section-subtitle-clash i,
+.ec-agntix-root .studio-project-number i {
+  display: inline-block;
+}
+
+/* Team cards rotate/float on scroll */
+.ec-agntix-root .studio-team-thumb {
+  will-change: transform;
+}
+
+/* Expertise preview follows cursor (GSAP drives left/top) */
+.ec-agntix-root .hover-reveal-item .studio-service-reveal-img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+
+/* Magic cursor */
+.ec-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: #ff4851;
+  pointer-events: none;
+  z-index: 10000;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.35s ease, height 0.35s ease, opacity 0.3s ease, background-color 0.3s ease;
+}
+.ec-cursor.is-visible { opacity: 1; }
+.ec-cursor.is-link {
+  width: 46px;
+  height: 46px;
+  background-color: rgba(255, 72, 81, 0.18);
+}
+.ec-cursor.is-view {
+  width: 96px;
+  height: 96px;
+  background-color: #ff4851;
+}
+.ec-cursor-label {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.25s ease, transform 0.3s ease;
+}
+.ec-cursor.is-view .ec-cursor-label {
+  opacity: 1;
+  transform: scale(1);
+}
+.ec-agntix-root [data-cursor] { cursor: none; }
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .ec-cursor { display: none; }
+}
+
+/* Expertise rows: guaranteed visible baseline + row styling
+   (GSAP inline styles still drive the reveal animation) */
+.ec-agntix-root .tp-award-item-wrap > a {
+  display: block;
+  text-decoration: none;
+}
+.ec-agntix-root .tp-award-item {
+  display: block;
+  opacity: 1;
+  visibility: visible;
+  padding: 34px 0;
+  border-bottom: 1px solid rgba(14, 15, 17, 0.12);
+}
+.ec-agntix-root .tp-award-item-wrap > a:first-child .tp-award-item {
+  border-top: 1px solid rgba(14, 15, 17, 0.12);
+}
+.ec-agntix-root .tp-award-box-left,
+.ec-agntix-root .tp-award-box-right {
+  position: relative;
+  z-index: 3;
+}
+.ec-agntix-root .tp-award-box-left {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+.ec-agntix-root .tp-award-box-left .tp-award-text {
+  font-size: clamp(22px, 2.6vw, 44px);
+  font-weight: 500;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.ec-agntix-root .tp-award-box-left .tp-award-year {
+  font-size: 16px;
+}
+.ec-agntix-root .tp-award-box-right .tp-award-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+}
+@media (max-width: 767px) {
+  .ec-agntix-root .tp-award-item {
+    padding: 22px 0;
+  }
+  .ec-agntix-root .tp-award-box-left {
+    gap: 18px;
+  }
+  .ec-agntix-root .tp-award-box-right {
+    margin-top: 12px;
+  }
+}
+
+/* Award icons: template PNGs are cream/white (made for dark bg) — make them dark on white */
+.ec-agntix-root .studio-award-icon img {
+  filter: brightness(0);
+  opacity: 0.85;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.ec-agntix-root .studio-award-item:hover .studio-award-icon img {
+  opacity: 1;
+  transform: translateY(-4px);
+}
+
+/* DNA steps: keep 4 cards inside the viewport (template slider styles assume Swiper JS) */
+.ec-agntix-root .studio-step-wrap {
+  padding: 0 clamp(16px, 3vw, 60px);
+  overflow: hidden;
+}
+.ec-agntix-root .studio-step-slider-active {
+  overflow: visible;
+}
+.ec-agntix-root .studio-step-slider-active .swiper-wrapper {
+  transform: none !important;
+  width: 100% !important;
+}
+.ec-agntix-root .studio-step-slider-active .swiper-slide {
+  width: auto !important;
+  margin: 0 !important;
+  height: auto;
+}
+.ec-agntix-root .studio-step-item {
+  height: 100%;
+  padding: clamp(36px, 4vw, 70px) clamp(22px, 2.4vw, 40px) !important;
+  border-radius: 18px;
+}
+.ec-agntix-root .studio-step-item .studio-step-title {
+  font-size: clamp(22px, 1.9vw, 34px) !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.15 !important;
+  white-space: normal !important;
+  word-spacing: normal !important;
+  margin: 28px 0 22px;
+}
+.ec-agntix-root .studio-step-item .studio-step-title span {
+  display: inline;
+}
+.ec-agntix-root .studio-step-item p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+}
+ward-box-left {
+    gap: 18px;
+  }
+  .ec-agntix-root .tp-award-box-right {
+    margin-top: 12px;
+  }
+}
+
+/* Award icons: template PNGs are cream/white (made for dark bg) — make them dark on white */
+.ec-agntix-root .studio-award-icon img {
+  filter: brightness(0);
+  opacity: 0.85;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.ec-agntix-root .studio-award-item:hover .studio-award-icon img {
+  opacity: 1;
+  transform: translateY(-4px);
+}

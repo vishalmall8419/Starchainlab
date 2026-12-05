@@ -68,6 +68,9 @@ export function Footer({ onNavigate }) {
             <a href="/gaming" onClick={(e) => onNavigate(e, '/gaming')}>
               Gaming
             </a>
+            <a href="/e-commerce" onClick={(e) => onNavigate(e, '/e-commerce')}>
+              E-Commerce
+            </a>
             <a href="#work" onClick={(e) => onNavigate(e, '#work')}>
               Work
             </a>

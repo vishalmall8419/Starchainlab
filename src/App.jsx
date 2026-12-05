@@ -22,6 +22,9 @@ const AlgoBotPage = lazy(() =>
 const GamingPage = lazy(() =>
   import('./pages/GamingPage').then((m) => ({ default: m.GamingPage }))
 );
+const EcommercePage = lazy(() =>
+  import('./pages/EcommercePage').then((m) => ({ default: m.EcommercePage }))
+);
 
 function getRoute() {
   const path = window.location.pathname.replace(/\/+$/, '');
@@ -32,6 +35,7 @@ function getRoute() {
   if (path === '/smart-contract') return '/smart-contract';
   if (path === '/algo-bot') return '/algo-bot';
   if (path === '/gaming') return '/gaming';
+  if (path === '/e-commerce') return '/e-commerce';
   return '/';
 }
 
@@ -53,7 +57,8 @@ function App() {
       target === '/mlm' ||
       target === '/smart-contract' ||
       target === '/algo-bot' ||
-      target === '/gaming'
+      target === '/gaming' ||
+      target === '/e-commerce'
     ) {
       e.preventDefault();
       window.history.pushState({}, '', target);
@@ -126,6 +131,14 @@ function App() {
     return (
       <Suspense fallback={null}>
         <GamingPage onNavigate={handleRouteNavigate} />
+      </Suspense>
+    );
+  }
+
+  if (route === '/e-commerce') {
+    return (
+      <Suspense fallback={null}>
+        <EcommercePage onNavigate={handleRouteNavigate} />
       </Suspense>
     );
   }

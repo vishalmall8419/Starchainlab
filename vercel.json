@@ -27,6 +27,10 @@
     {
       "source": "/gaming",
       "destination": "/index.html"
+    },
+    {
+      "source": "/e-commerce",
+      "destination": "/index.html"
     }
   ],
   "headers": [

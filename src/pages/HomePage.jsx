@@ -33,7 +33,8 @@ export function HomePage({ onNavigateRoute }) {
         targetSelector === '/mlm' ||
         targetSelector === '/smart-contract' ||
         targetSelector === '/algo-bot' ||
-        targetSelector === '/gaming'
+        targetSelector === '/gaming' ||
+        targetSelector === '/e-commerce'
       ) {
         e.preventDefault();
         onNavigateRoute?.(targetSelector);
