@@ -202,6 +202,21 @@
 }
 
 /* Hero Section */
+.gm-hero-pocket {
+  position: relative;
+  width: 100%;
+  padding-top: 68px;
+  height: clamp(920px, 100vh, 1080px);
+  background: #101114;
+  overflow: hidden;
+}
+
+.gm-pocket-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
 .gm-hero {
   position: relative;
   overflow: hidden;
