@@ -1,1283 +1,1723 @@
 import { useEffect, useRef, useState } from 'react';
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import Lenis from 'lenis';
+import { motion, AnimatePresence } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { initEcommerceAnimations, initMagicCursor } from './ecommerceAnimations';
+import { SplitText } from 'gsap/SplitText';
 import '../styles/ecommerce-page.css';
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, SplitText);
 
-const AGNTIX_CSS_FILES = [
-  '/agntix/_next/static/chunks/b5bb3db5a82320c2.css',
-  '/agntix/_next/static/chunks/296b11194d15ffd6.css',
-  '/agntix/_next/static/chunks/528fc8df933fd07c.css',
-  '/agntix/_next/static/chunks/d97dde31d07d053c.css',
-];
-
-const AGNTIX_BODY_CLASSES = [
-  'tp-magic-cursor',
-  'inter_7db5d568-module__bYszna__variable',
-  'besley_5922fc2a-module__yjd7_W__variable',
-  'space_grotesk_fda1581d-module__XRjTfa__variable',
-  'playfair_display_9334921f-module__ipJndG__variable',
-  'satisfy_f309ba80-module__2NfX6W__variable',
-  'teko_7b77c0ed-module__GqLOmq__variable',
-  'phudu_763a161a-module__NrgXHG__variable',
-  'poppins_837b773c-module__2PwXsq__variable',
-  'onest_981270ba-module__OOlgpW__variable',
-];
-
-const HERO_TRAIL_IMAGES = [
-  'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=600&q=80',
-];
-
-const DNA_STEPS = [
-  {
-    num: '001',
-    title: 'Custom Storefronts',
-    desc: 'We engineer bespoke e-commerce websites from scratch — fast, mobile-first storefronts tailored to your brand identity and product catalog.',
-  },
-  {
-    num: '002',
-    title: 'Conversion-\nFirst UX',
-    desc: 'Every product page, smart filter, cart drawer, and one-click checkout flow is crafted to turn first-time visitors into repeat buyers.',
-  },
-  {
-    num: '003',
-    title: 'Multi-Vendor Scale',
-    desc: 'Launch full marketplaces with vendor onboarding, automated split commissions, SKU management, and real-time order tracking.',
-  },
-  {
-    num: '004',
-    title: 'Data-Driven Insights',
-    desc: 'Built-in analytics, Razorpay/Stripe/UPI & COD integrations, and live inventory sync so every business decision is backed by real data.',
-  },
-];
-
-const RECENT_PROJECTS = [
+const CLIENTS = [
   {
     num: '01',
-    title: 'Multi-Vendor Marketplace',
-    category: 'Marketplace Platform',
-    img: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1400&q=80',
+    name: 'Velora D2C',
+    stat: '+38% CHECKOUT CONVERSION',
+    variant: 'bold',
+    altName: 'Brightpath',
+    altStat: '1.1S MEDIAN STOREFRONT LCP',
+    altVariant: 'bold',
   },
   {
     num: '02',
-    title: 'D2C Fashion Store',
-    category: 'Enterprise Storefront',
-    img: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80',
+    name: 'Kinetix Mart',
+    stat: '99.98% FLASH-SALE UPTIME',
+    variant: 'spaced',
+    altName: 'MONOLITH',
+    altStat: '48K+ DAILY ORDERS',
+    altVariant: 'spaced',
   },
   {
     num: '03',
-    title: 'Headless Commerce UI',
-    category: 'Design Framework',
-    img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
+    name: 'Aurelia',
+    stat: '3.2X FASTER MOBILE CART',
+    variant: 'italic',
+    altName: 'Pulse',
+    altStat: '+44% REPEAT BUYERS',
+    altVariant: 'italic',
   },
   {
     num: '04',
-    title: 'Mobile Shopping App',
-    category: 'Native Commerce',
-    img: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1200&q=80',
+    name: 'Zentro',
+    stat: '48K+ DAILY ORDERS',
+    variant: 'condensed',
+    altName: 'Vantage',
+    altStat: 'ZERO INVENTORY DRIFT',
+    altVariant: 'italic',
+  },
+  {
+    num: '05',
+    name: 'KITEWIRE',
+    stat: '0.4% FAILED UPI CHECKOUTS',
+    variant: 'spaced',
+    altName: 'CAREHUB',
+    altStat: '99.95% CHECKOUT SLA',
+    altVariant: 'spaced',
+  },
+  {
+    num: '06',
+    name: 'WAYFARE',
+    stat: '3.4X ROAS ATTRIBUTION',
+    variant: 'wide',
+    altName: 'Northpine',
+    altStat: '+41% AOV LIFT',
+    altVariant: 'bold',
+  },
+  {
+    num: '07',
+    name: 'OAKLINE',
+    stat: '+22% REPEAT ORDERS',
+    variant: 'wide',
+    altName: 'Halcyon',
+    altStat: '1.2S GLOBAL EDGE TTFB',
+    altVariant: 'bold',
+  },
+  {
+    num: '08',
+    name: 'Ledgerly',
+    stat: 'ZERO RECONCILIATION LAG',
+    variant: 'bold',
+    altName: 'Stockroom',
+    altStat: '14 WAREHOUSES SYNCED',
+    altVariant: 'bold',
   },
 ];
 
-const SHOWCASE_COL_1 = [
-  'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=80',
-  'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=80',
-  'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=80',
-  'https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=1000&q=80',
-];
-
-const SHOWCASE_COL_2 = [
-  'https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1200&q=80',
-  'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1000&q=80',
-  'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=1000&q=80',
-  'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=1000&q=80',
-  'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1400&q=80',
-];
-
-const SHOWCASE_COL_3 = [
-  'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80',
-  'https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1200&q=80',
-  'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
-  'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=80',
-];
-
-const EXPERTISE_ITEMS = [
+const SERVICES = [
   {
     num: '01',
-    title: 'custom storefronts',
-    img: 'https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1200&q=80',
+    title: 'Custom Storefronts',
+    layer: '01 · STOREFRONT LAYER',
+    desc: 'Fast, bespoke React & Next.js e-commerce storefronts built from scratch — zero template bloat, instant search, and mobile-first product discovery.',
+    metric: '12 ms',
+    metricLabel: 'MEDIAN SERVER RESPONSE',
+    stack: ['[ NEXT.JS ]', '[ REACT ]', '[ TYPESCRIPT ]', '[ EDGE CDN ]'],
   },
   {
     num: '02',
-    title: 'UI / ux store design',
-    img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
+    title: 'Mobile Shopping Apps',
+    layer: '02 · NATIVE COMMERCE',
+    desc: 'Native-feel iOS and Android shopping apps synced in real time with your web catalog, push notifications, wishlist, and one-tap UPI checkout.',
+    metric: '4.8★',
+    metricLabel: 'AVERAGE STORE RATING',
+    stack: ['[ REACT NATIVE ]', '[ SWIFT ]', '[ KOTLIN ]', '[ FIREBASE ]'],
   },
   {
     num: '03',
     title: 'Multi-Vendor Marketplaces',
-    img: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1400&q=80',
+    layer: '03 · MARKETPLACE ENGINE',
+    desc: 'Complete seller onboarding, vendor portals, automated split commissions, dispute workflows, and unified customer carts across hundreds of sellers.',
+    metric: '10K+',
+    metricLabel: 'CONCURRENT VENDORS',
+    stack: ['[ NODE.JS ]', '[ POSTGRESQL ]', '[ REDIS ]', '[ STRIPE CONNECT ]'],
   },
   {
     num: '04',
     title: 'Checkout & Payments',
-    img: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1200&q=80',
+    layer: '04 · PAYMENTS LAYER',
+    desc: 'Razorpay, Stripe, PhonePe, UPI autopay, COD verification, and multi-currency wallets engineered for maximum checkout completion.',
+    metric: '+31%',
+    metricLabel: 'CHECKOUT LIFT AFTER REDESIGN',
+    stack: ['[ RAZORPAY ]', '[ STRIPE ]', '[ UPI INTENT ]', '[ WEBHOOKS ]'],
   },
   {
     num: '05',
-    title: 'Mobile Shopping Apps',
-    img: 'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1000&q=80',
+    title: 'ERP & Inventory Sync',
+    layer: '05 · OPERATIONS LAYER',
+    desc: 'Real-time warehouse stock locking, POS integration, automated GST invoicing, and Shiprocket/Delhivery shipping label generation.',
+    metric: '99.98%',
+    metricLabel: 'STOCK ACCURACY ACROSS BRANCHES',
+    stack: ['[ GRAPHQL ]', '[ ELASTICSEARCH ]', '[ DOCKER ]', '[ AWS ]'],
   },
   {
     num: '06',
-    title: 'ERP & Inventory Sync',
-    img: 'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=1000&q=80',
+    title: 'Dedicated Commerce Squad',
+    layer: '06 · EMBEDDED TEAM',
+    desc: 'Senior full-stack commerce engineers, a conversion UX designer, and a product lead joining your roadmap with weekly production releases.',
+    metric: '2 wk',
+    metricLabel: 'TO FIRST LIVE RELEASE',
+    stack: ['[ CI/CD ]', '[ FIGMA ]', '[ WEEKLY SPRINTS ]', '[ 100% IP ]'],
   },
 ];
 
-const TESTIMONIALS = [
+const WORK_CASES = [
   {
-    name: 'Andrew Gross',
-    role: 'CEO & Co-Founder',
-    quote: '"StarchainLab rebuilt our entire D2C storefront and doubled our mobile checkout conversion in weeks."',
+    num: '01',
+    name: 'WAYFARE STORE',
+    tag: 'D2C · HEADLESS WEB',
+    title: 'A custom booking & travel gear storefront that lifts conversions 38%.',
+    metric: '+38%',
+    metricNote: 'CHECKOUT CONVERSION',
+    img: '/ec-assets/images/f1K8uX0R20TR08SVHFRVMcUYynQ.webp',
   },
   {
-    name: 'Matthew Blake',
-    role: 'Chief Executive Officer',
-    quote: '"Their speed, custom cart architecture, and swift execution truly impressed us on this store launch."',
+    num: '02',
+    name: 'PULSE MARKET',
+    tag: 'MULTI-VENDOR · APP',
+    title: 'Real-time flash-sale marketplace handling 50,000+ concurrent shoppers.',
+    metric: '99.98%',
+    metricNote: 'PEAK SALE UPTIME',
+    img: '/ec-assets/images/tFksPGLA6Z6dGlupDc0DuRBxG8.webp',
   },
   {
-    name: 'Jonathan Cross',
-    role: 'Founder & Chief Executive',
-    quote: '"From vendor dashboards to UPI & Razorpay payouts, everything came together seamlessly."',
+    num: '03',
+    name: 'LEDGERLY B2B',
+    tag: 'WHOLESALE · ERP SYNC',
+    title: 'B2B wholesale ordering portal with tiered GST pricing and net-30 billing.',
+    metric: '3.2x',
+    metricNote: 'FASTER REORDERS',
+    img: '/ec-assets/images/ttEI0xj8oO9R62yUVgqNYC5iI.webp',
   },
   {
-    name: 'Benjamin Hayes',
-    role: 'CEO & Head of Innovation',
-    quote: '"I was blown away by how fast our multi-vendor marketplace scaled under peak sale traffic."',
+    num: '04',
+    name: 'CAREHUB PHARMA',
+    tag: 'SUBSCRIPTION · MOBILE',
+    title: 'Refill-automated health commerce app with prescription verification.',
+    metric: '+44%',
+    metricNote: 'SUBSCRIPTION RETENTION',
+    img: '/ec-assets/images/r5DWwmgFNES10VnTX6UQQJmYXI4.webp',
   },
   {
-    name: 'William Tate',
-    role: 'Managing Partner & CEO',
-    quote: '"I was amazed by their engineering efficiency and clean source code ownership from day one."',
-  },
-];
-
-const TEAM_MEMBERS = [
-  {
-    name: 'Andrew',
-    role: 'Commerce Architect',
-    img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80',
-    colCls: 'mt-160',
-    thumbCls: 'studio-team-thumb-1',
+    num: '05',
+    name: 'STOCKROOM POS',
+    tag: 'OMNICHANNEL · INVENTORY',
+    title: 'Unified online storefront + multi-warehouse POS inventory sync engine.',
+    metric: '12 ms',
+    metricNote: 'STOCK LOOKUP LATENCY',
+    img: '/ec-assets/images/BoGoAYgmf8bUZ7Zolz2V2As4eo.webp',
   },
   {
-    name: 'Sophia',
-    role: 'UI/UX Lead',
-    img: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80',
-    colCls: 'text-xl-end',
-    thumbCls: 'studio-team-thumb-3',
-  },
-  {
-    name: 'Emma',
-    role: 'Frontend Engineer',
-    img: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80',
-    colCls: 'mt-160',
-    thumbCls: 'studio-team-thumb-2',
-  },
-  {
-    name: 'James',
-    role: 'Backend & Payments',
-    img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80',
-    colCls: 'text-xl-end',
-    thumbCls: 'studio-team-thumb-4',
-  },
-  {
-    name: 'Oliver',
-    role: 'Mobile App Lead',
-    img: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80',
-    colCls: 'mt-160',
-    thumbCls: 'studio-team-thumb-1',
-  },
-  {
-    name: 'Charlotte',
-    role: 'Growth & CRO',
-    img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80',
-    colCls: 'text-xl-end',
-    thumbCls: 'studio-team-thumb-3',
+    num: '06',
+    name: 'NORTHPINE',
+    tag: 'FASHION · D2C',
+    title: 'Editorial apparel storefront with size intelligence and instant UPI.',
+    metric: '1.1s',
+    metricNote: 'MEDIAN PAGE LOAD',
+    img: '/ec-assets/images/9DDp7JI38TEcKgViPAxfTjU.webp',
   },
 ];
 
-const BRAND_LOGOS = [
-  { src: '/agntix/_next/icon-1.png', w: 146, h: 77, alt: 'Brand 1' },
-  { src: '/agntix/_next/icon-2.png', w: 91, h: 48, alt: 'Brand 2' },
-  { src: '/agntix/_next/icon-3.png', w: 73, h: 75, alt: 'Brand 3' },
-  { src: '/agntix/_next/icon-4.png', w: 76, h: 62, alt: 'Brand 4' },
-  { src: '/agntix/_next/icon-5.png', w: 97, h: 45, alt: 'Brand 5' },
-  { src: '/agntix/_next/icon-1.png', w: 146, h: 77, alt: 'Brand 1' },
-  { src: '/agntix/_next/icon-2.png', w: 91, h: 48, alt: 'Brand 2' },
+const PROCESS_STAGES = [
+  {
+    num: '01',
+    title: 'Discover',
+    weeks: 'WEEK 1–2',
+    tickets: [
+      { id: 'DI-11', text: 'Catalog, SKU & checkout funnel audit' },
+      { id: 'DI-14', text: 'Payment gateway & shipping API mapping' },
+    ],
+  },
+  {
+    num: '02',
+    title: 'Design',
+    weeks: 'WEEK 2–3',
+    tickets: [
+      { id: 'DE-21', text: 'High-converting PDP, cart drawer & mobile UI' },
+      { id: 'DE-24', text: 'Interactive Figma prototype & design system' },
+    ],
+  },
+  {
+    num: '03',
+    title: 'Build',
+    weeks: 'WEEK 3–7',
+    tickets: [
+      { id: 'BU-31', text: 'Storefront, admin panel & vendor payouts' },
+      { id: 'BU-36', text: 'Razorpay/Stripe/UPI + Shiprocket integration' },
+    ],
+  },
+  {
+    num: '04',
+    title: 'Ship',
+    weeks: 'WEEK 8',
+    tickets: [
+      { id: 'SH-41', text: 'Load testing, SEO schema & zero-downtime launch' },
+      { id: 'SH-44', text: '100% source code & cloud handover' },
+    ],
+  },
 ];
 
-const ArrowLine = ({ width = 102, strokeWidth }) => (
-  <svg width={width} height="9" viewBox={`0 0 ${width} 9`} fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path
-      d={
-        width === 202
-          ? 'M198 8L201.5 4.5L198 1M1 4H201V5H1V4Z'
-          : 'M98 8L101.5 4.5L98 1M1 4H101V5H1V4Z'
+const TECH_STACK = [
+  { name: 'Next.js 15', cat: 'WEB', group: 'web' },
+  { name: 'React 19', cat: 'WEB', group: 'web' },
+  { name: 'TypeScript', cat: 'WEB', group: 'web' },
+  { name: 'Shopify Plus', cat: 'WEB', group: 'web' },
+  { name: 'MedusaJS', cat: 'WEB', group: 'web' },
+  { name: 'Algolia / Typesense', cat: 'WEB', group: 'web' },
+  { name: 'GraphQL', cat: 'WEB', group: 'web' },
+  { name: 'React Native', cat: 'MOBILE', group: 'mobile' },
+  { name: 'Swift / iOS', cat: 'MOBILE', group: 'mobile' },
+  { name: 'Kotlin / Android', cat: 'MOBILE', group: 'mobile' },
+  { name: 'Expo EAS', cat: 'MOBILE', group: 'mobile' },
+  { name: 'AI Recommendations', cat: 'AI', group: 'ai' },
+  { name: 'Smart Search NLP', cat: 'AI', group: 'ai' },
+  { name: 'Support Copilots', cat: 'AI', group: 'ai' },
+  { name: 'Dynamic Pricing', cat: 'AI', group: 'ai' },
+  { name: 'Fraud Scoring', cat: 'AI', group: 'ai' },
+  { name: 'AWS / CloudFront', cat: 'CLOUD', group: 'cloud' },
+  { name: 'PostgreSQL', cat: 'CLOUD', group: 'cloud' },
+  { name: 'Redis Cache', cat: 'CLOUD', group: 'cloud' },
+  { name: 'Docker / K8s', cat: 'CLOUD', group: 'cloud' },
+  { name: 'Razorpay / Stripe', cat: 'CLOUD', group: 'cloud' },
+  { name: 'Shiprocket API', cat: 'CLOUD', group: 'cloud' },
+  { name: 'Cloudflare WAF', cat: 'CLOUD', group: 'cloud' },
+  { name: 'GitHub Actions', cat: 'CLOUD', group: 'cloud' },
+];
+
+const TEAM = [
+  {
+    num: '01 / 04',
+    name: 'Aarav Verma',
+    role: 'Principal Commerce Architect',
+    bio: 'Led 40+ high-volume D2C & multi-vendor builds with sub-50ms edge caching.',
+    img: '/ec-assets/images/1hd9mZSCt8nMOoNQxRZ32V74pU.webp',
+  },
+  {
+    num: '02 / 04',
+    name: 'Rhea Kapoor',
+    role: 'Head of Storefront UX',
+    bio: 'Designs mobile-first product pages and frictionless one-tap checkout flows.',
+    img: '/ec-assets/images/PlQE3coLvBDlxw6eUIqFHwAQWCE.webp',
+  },
+  {
+    num: '03 / 04',
+    name: 'Kabir Nair',
+    role: 'Payments & ERP Lead',
+    bio: 'Specializes in UPI, Razorpay, Stripe Connect, GST invoicing & warehouse sync.',
+    img: '/ec-assets/images/9h7vRNPobjy0pZx5sQGYnIawg.webp',
+  },
+  {
+    num: '04 / 04',
+    name: 'Meera Joshi',
+    role: 'Mobile & Cloud Lead',
+    bio: 'Ships 99.98% uptime cloud infrastructure and native iOS/Android shopping apps.',
+    img: '/ec-assets/images/skf72xE7d0KQfEswCl1nMD4g7A.webp',
+  },
+];
+
+const REVIEWS = [
+  {
+    key: 'velora',
+    file: 'reviews/velora-d2c.md',
+    pr: '#480',
+    client: 'Velora D2C',
+    scope: 'Custom Headless Storefront + UPI Checkout',
+    status: '38% conversion lift in 90 days',
+    quote: 'StarchainLab rebuilt our entire D2C storefront from scratch. Checkout drop-offs fell immediately and we own 100% of the codebase.',
+    author: 'Rohan Malhotra, Founder at Velora D2C',
+  },
+  {
+    key: 'pulse',
+    file: 'reviews/pulse-market.md',
+    pr: '#492',
+    client: 'Kinetix Mart',
+    scope: 'Multi-Vendor Marketplace + Split Payouts',
+    status: '50K+ flash-sale shoppers · 0 downtime',
+    quote: 'During our biggest Diwali flash sale, their Redis cart locking and edge caching held up with zero lag and instant vendor settlements.',
+    author: 'Neha Sharma, COO at Kinetix Mart',
+  },
+  {
+    key: 'ledgerly',
+    file: 'reviews/stockroom-b2b.md',
+    pr: '#504',
+    client: 'Stockroom B2B',
+    scope: 'Wholesale Portal + ERP Inventory Sync',
+    status: '3.2x faster distributor reorders',
+    quote: 'Our dealers went from WhatsApp spreadsheets to self-serve bulk ordering synced live with our warehouse ERP.',
+    author: 'Vikram Patel, Director at Stockroom B2B',
+  },
+  {
+    key: 'carehub',
+    file: 'reviews/carehub-app.md',
+    pr: '#518',
+    client: 'Carehub Pharma',
+    scope: 'Web + iOS/Android Subscription Commerce',
+    status: '+44% repeat subscription retention',
+    quote: 'Weekly staging builds meant we tested every checkout flow on real devices before launch. Best engineering team we have worked with.',
+    author: 'Dr. Ananya Rao, CEO at Carehub',
+  },
+  {
+    key: 'northpine',
+    file: 'reviews/northpine-wear.md',
+    pr: '#531',
+    client: 'Northpine Wear',
+    scope: 'Custom Storefront + Shiprocket Automation',
+    status: '1.1s LCP · 100% IP owned',
+    quote: 'Moving off rigid SaaS plugins saved us lakhs in monthly fees and gave us total freedom over our brand experience.',
+    author: 'Siddharth Roy, Co-Founder at Northpine',
+  },
+];
+
+const FAQS = [
+  {
+    q: 'Do we get 100% ownership of the e-commerce source code?',
+    a: 'Yes. Every repository, database schema, admin dashboard, and mobile app build is transferred to your GitHub and cloud account with zero vendor lock-in.',
+  },
+  {
+    q: 'How fast can StarchainLab launch our online store?',
+    a: 'Custom D2C storefronts launch in 3–5 weeks; full multi-vendor marketplaces with mobile apps and ERP sync typically ship in 6–8 weeks with weekly staging demos.',
+  },
+  {
+    q: 'Which payment gateways and shipping partners do you integrate?',
+    a: 'We integrate Razorpay, Stripe, Cashfree, PhonePe/UPI Intent, PayPal, and COD verification alongside Shiprocket, Delhivery, BlueDart, and custom courier APIs.',
+  },
+  {
+    q: 'Can you migrate our existing Shopify or WooCommerce store without losing SEO?',
+    a: 'Yes. We preserve all product URLs, 301 redirects, meta tags, customer accounts, and order history while upgrading your speed and UX.',
+  },
+  {
+    q: 'Do you build multi-vendor marketplaces like Amazon or Flipkart?',
+    a: 'Yes. We build dedicated vendor dashboards, KYC onboarding, automated commission splits, wallet payouts, and unified multi-seller checkouts.',
+  },
+  {
+    q: 'Can you also build Android & iOS shopping apps synced with the website?',
+    a: 'Yes. Both apps share the same real-time catalog, inventory, cart, and order tracking backend so you manage everything from one admin panel.',
+  },
+  {
+    q: 'How is pricing structured?',
+    a: 'Fixed-scope milestones agreed after our discovery call — zero surprise invoices. You approve each milestone on staging before moving forward.',
+  },
+  {
+    q: 'Do you provide post-launch support and growth marketing?',
+    a: 'Yes. We offer 24/7 uptime monitoring, feature retainers, and full-funnel performance marketing & SEO to scale your store traffic.',
+  },
+];
+
+const INSIGHTS = [
+  {
+    tag: '01 · GUIDE',
+    meta: '6 MIN READ · DEC 2026',
+    title: 'How to cut mobile checkout drop-off by 38% with one-tap UPI',
+    desc: 'Why multi-page checkout forms kill D2C ROAS and how we structure instant cart drawers.',
+    img: '/ec-assets/images/edX3jn0b2aenyKmgrD3WDE2DZGA.webp',
+  },
+  {
+    tag: '02 · ENGINEERING',
+    meta: '8 MIN READ · NOV 2026',
+    title: 'Scaling flash sales to 50K concurrent carts with Redis stock locking',
+    desc: 'Preventing overselling and database deadlocks during high-traffic festive drops.',
+    img: '/ec-assets/images/EvMmUu2gMJFRFYpOv1RF11XyM.webp',
+  },
+  {
+    tag: '03 · PROCESS',
+    meta: '5 MIN READ · NOV 2026',
+    title: 'Custom headless commerce vs rigid SaaS plugins: total 2-year cost',
+    desc: 'Breaking down transaction fees, Core Web Vitals, and full source-code IP ownership.',
+    img: '/ec-assets/images/3F7uG5VdaW62lDQW5kTePqhHlU.webp',
+  },
+];
+
+// Deterministic GitHub-style commit grid (26 cols x 7 rows)
+const HEATMAP_CELLS = Array.from({ length: 182 }, (_, i) => {
+  const v = (i * 7 + (i % 5) * 3 + Math.floor(i / 7) * 2) % 11;
+  if (v >= 9) return 'l4';
+  if (v >= 7) return 'l3';
+  if (v >= 4) return 'l2';
+  if (v >= 2) return 'l1';
+  return '';
+});
+
+function CubeVisual({ draggable = false }) {
+  const mountRef = useRef(null);
+  const dragRef = useRef({ active: false, x: 0, y: 0, rx: 0.36, ry: -0.58 });
+
+  useEffect(() => {
+    const container = mountRef.current;
+    if (!container) return undefined;
+
+    const scene = new THREE.Scene();
+    const width = container.clientWidth || 420;
+    const height = container.clientHeight || 340;
+    const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 100);
+    camera.position.set(0, 0.15, 5.4);
+
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(width, height);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.25;
+    container.appendChild(renderer.domElement);
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
+    keyLight.position.set(-4, 5, 6);
+    scene.add(keyLight);
+
+    const orangeLight = new THREE.PointLight(0xff5a1f, 12, 16);
+    orangeLight.position.set(2.5, -1.8, 3.5);
+    scene.add(orangeLight);
+
+    const rimLight = new THREE.DirectionalLight(0xff8c5a, 1.8);
+    rimLight.position.set(4, -3, -4);
+    scene.add(rimLight);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.45));
+
+    const group = new THREE.Group();
+    scene.add(group);
+
+    const geo = new RoundedBoxGeometry(0.92, 0.92, 0.92, 5, 0.12);
+    const darkMat = new THREE.MeshPhysicalMaterial({
+      color: 0x16161a,
+      metalness: 0.45,
+      roughness: 0.16,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.08,
+    });
+    const orangeMat = new THREE.MeshPhysicalMaterial({
+      color: 0xff5a1f,
+      metalness: 0.18,
+      roughness: 0.18,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.1,
+    });
+
+    const step = 0.51;
+    const coords = [-step, step];
+    coords.forEach((x, xi) => {
+      coords.forEach((y, yi) => {
+        coords.forEach((z, zi) => {
+          const isOrange = (xi === 1 && yi === 0 && zi === 1) || (xi === 0 && yi === 1 && zi === 0);
+          const mesh = new THREE.Mesh(geo, isOrange ? orangeMat : darkMat);
+          mesh.position.set(x, y, z);
+          group.add(mesh);
+        });
+      });
+    });
+
+    let rafId = 0;
+    const animate = (t) => {
+      rafId = requestAnimationFrame(animate);
+      if (!dragRef.current.active) {
+        dragRef.current.ry += 0.0045;
       }
-      stroke="currentColor"
-      strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
+      group.rotation.x = dragRef.current.rx + Math.sin(t * 0.0012) * 0.05;
+      group.rotation.y = dragRef.current.ry;
+      renderer.render(scene, camera);
+    };
+    rafId = requestAnimationFrame(animate);
 
-const StarIcon = () => (
-  <span>
-    <svg width="18" height="17" viewBox="0 0 18 17" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path
-        d="M8.99994 0L11.0206 6.21885H17.5594L12.2694 10.0623L14.29 16.2812L8.99994 12.4377L3.70987 16.2812L5.7305 10.0623L0.44043 6.21885H6.97931L8.99994 0Z"
-        fill="#FFCF27"
-      />
-    </svg>
-  </span>
-);
+    const onResize = () => {
+      if (!container) return;
+      const w = container.clientWidth || 420;
+      const h = container.clientHeight || 340;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    };
+    window.addEventListener('resize', onResize);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', onResize);
+      geo.dispose();
+      darkMat.dispose();
+      orangeMat.dispose();
+      renderer.dispose();
+      if (renderer.domElement.parentNode === container) {
+        container.removeChild(renderer.domElement);
+      }
+    };
+  }, []);
+
+  const onPointerDown = (e) => {
+    if (!draggable) return;
+    dragRef.current.active = true;
+    dragRef.current.x = e.clientX;
+    dragRef.current.y = e.clientY;
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+  };
+
+  const onPointerMove = (e) => {
+    if (!draggable || !dragRef.current.active) return;
+    const dx = e.clientX - dragRef.current.x;
+    const dy = e.clientY - dragRef.current.y;
+    dragRef.current.x = e.clientX;
+    dragRef.current.y = e.clientY;
+    dragRef.current.rx = Math.max(-1.2, Math.min(1.2, dragRef.current.rx + dy * 0.01));
+    dragRef.current.ry += dx * 0.012;
+  };
+
+  const onPointerUp = () => {
+    dragRef.current.active = false;
+  };
+
+  return (
+    <div
+      className="ec-cf-cube-wrap"
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerUp}
+      onPointerCancel={onPointerUp}
+    >
+      <div ref={mountRef} className="ec-cf-cube-canvas" />
+      <div className="ec-cf-cube-badge">
+        <i />
+        <span>SHIPPED TO PRODUCTION</span>
+      </div>
+    </div>
+  );
+}
+
+function ClientCell({ client, step }) {
+  const [hovered, setHovered] = useState(false);
+  const activeIsAlt = step % 2 === 1;
+  const activeName = activeIsAlt ? client.altName : client.name;
+  const activeStat = activeIsAlt ? client.altStat : client.stat;
+  const activeVariant = activeIsAlt ? client.altVariant : client.variant;
+
+  return (
+    <div
+      className={`ec-cf-client${hovered ? ' is-hovered' : ''}`}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      <div className="ec-cf-client-top">
+        <span>{client.num}</span>
+      </div>
+
+      <div className="ec-cf-client-stage">
+        {!hovered ? (
+          <motion.div
+            className="ec-cf-cuboid"
+            animate={{ rotateX: step * 90 }}
+            transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="ec-cf-cuboid-face is-front">
+              <strong className={`is-${client.variant}`}>{client.name}</strong>
+            </div>
+            <div className="ec-cf-cuboid-face is-bottom">
+              <strong className={`is-${client.altVariant}`}>{client.altName}</strong>
+            </div>
+            <div className="ec-cf-cuboid-face is-back">
+              <strong className={`is-${client.variant}`}>{client.name}</strong>
+            </div>
+            <div className="ec-cf-cuboid-face is-top">
+              <strong className={`is-${client.altVariant}`}>{client.altName}</strong>
+            </div>
+          </motion.div>
+        ) : (
+          <motion.div
+            key="hover-stat"
+            className="ec-cf-client-hover"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <strong className={`is-${activeVariant}`}>{activeName}</strong>
+            <small>{activeStat}</small>
+          </motion.div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function ClientsGrid() {
+  const [steps, setSteps] = useState(() => CLIENTS.map(() => 0));
+  const cursorRef = useRef(0);
+
+  useEffect(() => {
+    const order = [4, 1, 6, 2, 7, 0, 5, 3];
+    const id = window.setInterval(() => {
+      const targetIdx = order[cursorRef.current % order.length];
+      cursorRef.current += 1;
+      setSteps((prev) => prev.map((val, i) => (i === targetIdx ? val + 1 : val)));
+    }, 1250);
+    return () => window.clearInterval(id);
+  }, []);
+
+  return (
+    <div className="ec-cf-clients-grid ec-cf-reveal">
+      {CLIENTS.map((c, idx) => (
+        <ClientCell key={c.num} client={c} step={steps[idx]} />
+      ))}
+    </div>
+  );
+}
 
 export function EcommercePage({ onNavigate }) {
   const rootRef = useRef(null);
   const lenisRef = useRef(null);
-  const trailRefs = useRef([]);
-  const lastMouseRef = useRef({ x: 0, y: 0, idx: 0, z: 1 });
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [animReady, setAnimReady] = useState(false);
+  const [navSolid, setNavSolid] = useState(false);
+  const [svcDrop, setSvcDrop] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [activeSvc, setActiveSvc] = useState(0);
+  const [activeWork, setActiveWork] = useState(0);
+  const [stackFilter, setStackFilter] = useState('all');
+  const [activeReview, setActiveReview] = useState(0);
+  const [addDesigner, setAddDesigner] = useState(false);
+  const [openFaq, setOpenFaq] = useState(0);
+  const [quoteEmail, setQuoteEmail] = useState('');
+  const [quoteSent, setQuoteSent] = useState(false);
+  const [clock, setClock] = useState('');
 
   useEffect(() => {
     window.scrollTo(0, 0);
     const prevTitle = document.title;
-    document.title = 'StarchainLab | Custom E-Commerce Websites & Marketplace Studio';
+    document.title = 'StarchainLab — E-Commerce Websites, Storefronts & Marketplaces';
 
-    let cancelled = false;
-    const linkPromises = [];
-    const injectedLinks = AGNTIX_CSS_FILES.map((href) => {
-      const link = document.createElement('link');
-      link.rel = 'stylesheet';
-      link.href = href;
-      link.dataset.agntix = '1';
-      linkPromises.push(
-        new Promise((resolve) => {
-          link.addEventListener('load', resolve, { once: true });
-          link.addEventListener('error', resolve, { once: true });
-        })
-      );
-      document.head.appendChild(link);
-      return link;
+    const updateClock = () => {
+      try {
+        const str = new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false,
+        }).format(new Date());
+        setClock(`${str} IST`);
+      } catch {
+        setClock('LIVE');
+      }
+    };
+    updateClock();
+    const clockId = window.setInterval(updateClock, 1000);
+
+    const lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.4,
     });
-
-    AGNTIX_BODY_CLASSES.forEach((cls) => document.body.classList.add(cls));
-
-    // Smooth scroll (Lenis) synced with GSAP ScrollTrigger
-    const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
     lenisRef.current = lenis;
-    lenis.on('scroll', ScrollTrigger.update);
-    const rafTick = (time) => {
+
+    const onScroll = () => setNavSolid((lenis.scroll ?? window.scrollY) > 36);
+    onScroll();
+    lenis.on('scroll', () => {
+      ScrollTrigger.update();
+      onScroll();
+    });
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const onTick = (time) => {
       lenis.raf(time * 1000);
     };
-    gsap.ticker.add(rafTick);
+    gsap.ticker.add(onTick);
     gsap.ticker.lagSmoothing(0);
 
-    const cleanupCursor = initMagicCursor(rootRef.current);
-    let cleanupAnim = () => {};
+    const ctx = gsap.context(() => {
+      const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-    // Wait for template CSS + fonts so SplitText measures correct lines
-    const fontsReady = document.fonts?.ready ?? Promise.resolve();
-    const timeout = new Promise((resolve) => setTimeout(resolve, 3000));
-    Promise.race([Promise.all([...linkPromises, fontsReady]), timeout]).then(() => {
-      if (cancelled) return;
-      cleanupAnim = initEcommerceAnimations(rootRef.current);
-      setAnimReady(true);
-      requestAnimationFrame(() => ScrollTrigger.refresh());
+      try {
+        const heroSplit = SplitText.create('.ec-cf-h1-top, .ec-cf-h1-bot', {
+          type: 'chars,lines',
+          mask: 'lines',
+        });
+        heroTl.from(heroSplit.chars, {
+          yPercent: 105,
+          opacity: 0,
+          duration: 0.72,
+          stagger: 0.022,
+          ease: 'power4.out',
+          clearProps: 'transform,opacity',
+        });
+      } catch {
+        // Fallback if SplitText cannot split
+      }
+
+      heroTl.from(
+        '.ec-cf-hero-anim',
+        {
+          y: 26,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.07,
+          clearProps: 'transform,opacity',
+        },
+        0.08
+      );
+
+      gsap.to('.ec-cf-cube-wrap', {
+        y: -48,
+        scale: 0.94,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.ec-cf-hero',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.6,
+        },
+      });
+
+      gsap.utils.toArray('.ec-cf-h2').forEach((heading) => {
+        try {
+          const split = SplitText.create(heading, { type: 'words,lines', mask: 'lines' });
+          gsap.from(split.words, {
+            yPercent: 100,
+            opacity: 0,
+            duration: 0.65,
+            stagger: 0.035,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: heading,
+              start: 'top 88%',
+              once: true,
+            },
+          });
+        } catch {
+          gsap.from(heading, {
+            y: 26,
+            opacity: 0,
+            duration: 0.65,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: { trigger: heading, start: 'top 88%', once: true },
+          });
+        }
+      });
+
+      const cardGroups = [
+        { container: '.ec-cf-clients-grid', items: '.ec-cf-client', y: 32, scale: 0.96, stagger: 0.06 },
+        { container: '.ec-cf-svc-list', items: '.ec-cf-svc-item', y: 24, scale: 0.98, stagger: 0.07 },
+        { container: '.ec-cf-thumbs', items: '.ec-cf-thumb', y: 20, scale: 0.95, stagger: 0.06 },
+        { container: '.ec-cf-kanban', items: '.ec-cf-kcol', y: 36, scale: 0.97, stagger: 0.1 },
+        { container: '.ec-cf-impact-stats', items: '.ec-cf-istat', y: 28, scale: 0.96, stagger: 0.08 },
+        { container: '.ec-cf-stack-grid', items: '.ec-cf-tool', y: 22, scale: 0.95, stagger: 0.03 },
+        { container: '.ec-cf-team-grid', items: '.ec-cf-member', y: 34, scale: 0.96, stagger: 0.1 },
+        { container: '.ec-cf-price-grid', items: '.ec-cf-tier', y: 36, scale: 0.96, stagger: 0.12 },
+        { container: '.ec-cf-faq', items: '.ec-cf-faq-item', y: 20, scale: 0.99, stagger: 0.06 },
+        { container: '.ec-cf-blog-grid', items: '.ec-cf-post', y: 34, scale: 0.96, stagger: 0.1 },
+      ];
+
+      cardGroups.forEach(({ container, items, y, scale, stagger }) => {
+        const wrap = rootRef.current?.querySelector(container);
+        const cards = wrap ? gsap.utils.toArray(items, wrap) : [];
+        if (!wrap || !cards.length) return;
+        gsap.from(cards, {
+          y,
+          scale,
+          opacity: 0,
+          duration: 0.68,
+          stagger,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: wrap,
+            start: 'top 86%',
+            once: true,
+          },
+        });
+      });
+
+      gsap.utils
+        .toArray(
+          '.ec-cf-reveal:not(.ec-cf-h2):not(.ec-cf-clients-grid):not(.ec-cf-impact-stats):not(.ec-cf-kcol):not(.ec-cf-member):not(.ec-cf-tier):not(.ec-cf-post)'
+        )
+        .forEach((el) => {
+          gsap.from(el, {
+            y: 26,
+            opacity: 0,
+            duration: 0.65,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 88%',
+              once: true,
+            },
+          });
+        });
+    }, rootRef);
+
+    document.fonts?.ready?.then(() => {
+      ScrollTrigger.refresh();
     });
 
-    const onLoad = () => ScrollTrigger.refresh();
-    window.addEventListener('load', onLoad);
-
     return () => {
-      cancelled = true;
       document.title = prevTitle;
-      window.removeEventListener('load', onLoad);
-      cleanupAnim();
-      cleanupCursor();
-      gsap.ticker.remove(rafTick);
+      window.clearInterval(clockId);
+      window.removeEventListener('scroll', onScroll);
+      gsap.ticker.remove(onTick);
+      ctx.revert();
       lenis.destroy();
       lenisRef.current = null;
-      injectedLinks.forEach((link) => link.remove());
-      AGNTIX_BODY_CLASSES.forEach((cls) => document.body.classList.remove(cls));
     };
   }, []);
 
-  // Offcanvas: lock smooth scroll + stagger menu links in
-  useEffect(() => {
-    const lenis = lenisRef.current;
-    if (menuOpen) {
-      lenis?.stop();
-      const items = rootRef.current?.querySelectorAll('.tp-offcanvas-menu li');
-      if (items?.length) {
-        gsap.fromTo(
-          items,
-          { y: 60, autoAlpha: 0 },
-          { y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.08, delay: 0.25, ease: 'power3.out' }
-        );
-      }
-    } else {
-      lenis?.start();
-    }
-    if (!menuOpen) return undefined;
-    const onKey = (e) => {
-      if (e.key === 'Escape') setMenuOpen(false);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [menuOpen]);
-
-  const handleHeroMouseMove = (e) => {
-    const heroRect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - heroRect.left;
-    const y = e.clientY - heroRect.top;
-    const last = lastMouseRef.current;
-    const dx = x - last.x;
-    const dy = y - last.y;
-    if (Math.hypot(dx, dy) < 85) return;
-
-    const imgEl = trailRefs.current[last.idx % HERO_TRAIL_IMAGES.length];
-    last.x = x;
-    last.y = y;
-    last.idx += 1;
-    last.z += 1;
-    if (!imgEl) return;
-
-    gsap.killTweensOf(imgEl);
-    gsap.set(imgEl, {
-      x: x - 110,
-      y: y - 135,
-      scale: 0.25,
-      rotation: (Math.random() - 0.5) * 14,
-      opacity: 0,
-      zIndex: last.z,
-    });
-    gsap
-      .timeline()
-      .to(imgEl, {
-        opacity: 1,
-        scale: 1,
-        x: x - 110 + dx * 0.25,
-        y: y - 135 + dy * 0.25,
-        duration: 0.35,
-        ease: 'power3.out',
-      })
-      .to(imgEl, {
-        opacity: 0,
-        scale: 0.2,
-        duration: 0.55,
-        delay: 0.18,
-        ease: 'power2.in',
-      });
-  };
-
-  // Expertise hover image follows the cursor with a soft lag
-  const handleServiceMouseMove = (e) => {
-    const img = e.currentTarget.querySelector('.studio-service-reveal-img');
-    if (!img) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    gsap.to(img, {
-      left: e.clientX - rect.left,
-      top: e.clientY - rect.top,
-      duration: 0.5,
-      ease: 'power3.out',
-      overwrite: 'auto',
-    });
-  };
-
-  const scrollToTop = () => {
-    if (lenisRef.current) lenisRef.current.scrollTo(0, { duration: 1.4 });
-    else window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const scrollToSection = (e, selector) => {
+  const scrollToSection = (e, id) => {
     e.preventDefault();
-    setMenuOpen(false);
-    const target = document.querySelector(selector);
-    if (!target) return;
-    const lenis = lenisRef.current;
-    if (lenis) {
-      lenis.start();
-      lenis.scrollTo(target, { duration: 1.4, force: true });
+    setDrawerOpen(false);
+    setSvcDrop(false);
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(id, { offset: -72, duration: 1.1 });
     } else {
-      target.scrollIntoView({ behavior: 'smooth' });
+      document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' });
     }
   };
+
+  const filteredStack =
+    stackFilter === 'all' ? TECH_STACK : TECH_STACK.filter((t) => t.group === stackFilter);
+
+  const squadPrice = addDesigner ? '₹2.8L' : '₹2.2L';
 
   return (
-    <div ref={rootRef} className={`ec-agntix-root${animReady ? '' : ' ec-anim-pending'}`}>
-      {/* Magic cursor */}
-      <div className="ec-cursor" aria-hidden="true">
-        <span className="ec-cursor-label">View</span>
-      </div>
+    <div ref={rootRef} className="ec-cf">
+      {/* Fixed Navbar */}
+      <header className={`ec-cf-nav${navSolid ? ' is-solid' : ''}`}>
+        <div className="cg-wrap ec-cf-nav-in">
+          <a href="/" onClick={(e) => onNavigate(e, '/')} className="ec-cf-brand" aria-label="StarchainLab home">
+            <img
+              src="/img/starchain-logo.webp"
+              alt="StarchainLab"
+              className="ec-cf-brand-logo"
+              decoding="async"
+            />
+          </a>
 
-      <div className="back-to-top-wrapper">
-        <button id="back_to_top" type="button" className="back-to-top-btn" onClick={scrollToTop} aria-label="Back to top">
-          <svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M11 6L6 1L1 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </button>
-      </div>
-
-      <header>
-        <div className="tp-header-5-area header-transparent pt-25 header-style-light">
-          <div className="container container-1830">
-            <div className="row align-items-center">
-              <div className="col-xl-12">
-                <div className="tp-header-5-box d-flex align-items-center justify-content-between">
-                  <div className="tp-header-5-logo">
-                    <a href="/" onClick={(e) => onNavigate(e, '/')}>
-                      <img
-                        alt="StarchainLab"
-                        src="/img/starchain-logo.webp"
-                        style={{ height: '30px', width: 'auto', filter: 'brightness(0)' }}
-                      />
-                    </a>
-                  </div>
-                  <div className="tp-header-5-menu-bar">
-                    <button
-                      type="button"
-                      className="tp-header-5-bar tp-offcanvas-open-btn"
-                      aria-label="Open menu"
-                      onClick={() => setMenuOpen(true)}
-                    >
-                      <span />
-                      <span />
-                    </button>
-                  </div>
-                  <div className="tp-header-5-button d-none d-md-block">
-                    <a className="tp-btn-red-border" href="#ec-contact" onClick={(e) => scrollToSection(e, '#ec-contact')}>
-                      Get in Touch
-                    </a>
-                  </div>
-                </div>
-              </div>
+          <nav className="ec-cf-nav-links" aria-label="E-Commerce navigation">
+            <div
+              className="ec-cf-nav-link"
+              onMouseEnter={() => setSvcDrop(true)}
+              onMouseLeave={() => setSvcDrop(false)}
+            >
+              <button
+                type="button"
+                className="ec-cf-nav-link"
+                onClick={(e) => scrollToSection(e, '#ec-services')}
+              >
+                <b>01</b> SERVICES ▾
+              </button>
+              <AnimatePresence>
+                {svcDrop && (
+                  <motion.div
+                    className="ec-cf-nav-drop"
+                    initial={{ opacity: 0, y: -8, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -8, scale: 0.98 }}
+                    transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    {SERVICES.map((s, idx) => (
+                      <a
+                        key={s.num}
+                        href="#ec-services"
+                        onClick={(e) => {
+                          setActiveSvc(idx);
+                          scrollToSection(e, '#ec-services');
+                        }}
+                      >
+                        {s.num} · {s.title}
+                      </a>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
+            <a className="ec-cf-nav-link" href="#ec-work" onClick={(e) => scrollToSection(e, '#ec-work')}>
+              <b>02</b> WORK
+            </a>
+            <a className="ec-cf-nav-link" href="#ec-process" onClick={(e) => scrollToSection(e, '#ec-process')}>
+              <b>03</b> PROCESS
+            </a>
+            <a className="ec-cf-nav-link" href="#ec-pricing" onClick={(e) => scrollToSection(e, '#ec-pricing')}>
+              <b>04</b> PRICING
+            </a>
+            <a className="ec-cf-nav-link" href="#ec-stack" onClick={(e) => scrollToSection(e, '#ec-stack')}>
+              <b>05</b> STACK
+            </a>
+            <a className="ec-cf-nav-link" href="#ec-insights" onClick={(e) => scrollToSection(e, '#ec-insights')}>
+              <b>06</b> INSIGHTS
+            </a>
+          </nav>
+
+          <div className="ec-cf-nav-right">
+            <a
+              href="#ec-start"
+              onClick={(e) => scrollToSection(e, '#ec-start')}
+              className="ec-cf-btn ec-cf-nav-cta"
+            >
+              <span>START A PROJECT</span>
+              <span className="ec-cf-btn-arr">↗</span>
+            </a>
+            <button
+              type="button"
+              className="ec-cf-menu-btn"
+              onClick={() => setDrawerOpen(true)}
+            >
+              <span className="ec-cf-grid-mark" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+                <i />
+              </span>
+              <span>MENU</span>
+            </button>
           </div>
         </div>
       </header>
 
-      {/* Offcanvas Navigation Drawer */}
-      <div className={`tp-offcanvas-2-area p-relative offcanvas-2-white-bg${menuOpen ? ' opened' : ''}`}>
-        <div className="tp-offcanvas-2-bg is-left left-box" />
-        <div className="tp-offcanvas-2-bg is-right right-box d-none d-md-block" />
-        <div className="tp-offcanvas-2-wrapper">
-          <div className="tp-offcanvas-2-left left-box">
-            <div className="tp-offcanvas-2-left-wrap d-flex justify-content-between align-items-center">
-              <div className="tp-offcanvas-2-logo">
-                <a href="/" onClick={(e) => onNavigate(e, '/')}>
-                  <img
-                    alt="StarchainLab"
-                    className="logo-2"
-                    src="/img/starchain-logo.webp"
-                    style={{ height: '30px', width: 'auto', filter: 'brightness(0)' }}
-                  />
+      {/* Mobile Drawer */}
+      <AnimatePresence>
+        {drawerOpen && (
+          <motion.div
+            className="ec-cf-drawer"
+            initial={{ opacity: 0, x: '100%' }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: '100%' }}
+            transition={{ type: 'spring', stiffness: 320, damping: 32 }}
+          >
+          <div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <img
+                src="/img/starchain-logo.webp"
+                alt="StarchainLab"
+                className="ec-cf-brand-logo"
+                decoding="async"
+              />
+              <button
+                type="button"
+                className="ec-cf-btn"
+                onClick={() => setDrawerOpen(false)}
+              >
+                CLOSE ×
+              </button>
+            </div>
+            <div className="ec-cf-drawer-links">
+              <a href="#ec-services" onClick={(e) => scrollToSection(e, '#ec-services')}>
+                <span>01</span> Services
+              </a>
+              <a href="#ec-work" onClick={(e) => scrollToSection(e, '#ec-work')}>
+                <span>02</span> Selected Work
+              </a>
+              <a href="#ec-process" onClick={(e) => scrollToSection(e, '#ec-process')}>
+                <span>03</span> Process
+              </a>
+              <a href="#ec-pricing" onClick={(e) => scrollToSection(e, '#ec-pricing')}>
+                <span>04</span> Pricing
+              </a>
+              <a href="#ec-start" onClick={(e) => scrollToSection(e, '#ec-start')}>
+                <span>05</span> Start a Project
+              </a>
+            </div>
+          </div>
+          <a
+            href="#ec-start"
+            onClick={(e) => scrollToSection(e, '#ec-start')}
+            className="ec-cf-btn is-solid"
+            style={{ justifyContent: 'center' }}
+          >
+            GET A QUOTE →
+          </a>
+        </motion.div>
+        )}
+      </AnimatePresence>
+
+      <main>
+        {/* 01 · Hero */}
+        <section className="ec-cf-hero">
+          <div className="cg-wrap">
+            <div className="ec-cf-status ec-cf-hero-anim">
+              <span>[01] E-COMMERCE DEVELOPMENT STUDIO</span>
+              <span className="ec-cf-status-live">
+                <i className="ec-cf-dot-pulse" />
+                NOW BOOKING Q4 STORES · 2 SLOTS LEFT
+              </span>
+              <span>BHOPAL · {clock}</span>
+            </div>
+
+            <div className="ec-cf-hero-stage">
+              <h1 className="ec-cf-h1-top ec-cf-hero-anim">COMMERCE</h1>
+              <div className="ec-cf-hero-anim">
+                <CubeVisual draggable />
+              </div>
+              <div className="ec-cf-h1-bot ec-cf-hero-anim">
+                THAT <em>SHIPS.</em>
+              </div>
+            </div>
+
+            <div className="ec-cf-hero-bot ec-cf-hero-anim">
+              <div>
+                <p className="ec-cf-hero-pitch">
+                  StarchainLab engineers custom e-commerce websites, headless D2C storefronts,
+                  multi-vendor marketplaces, and native shopping apps built to convert and scale.
+                </p>
+                <div className="ec-cf-ctas">
+                  <a
+                    href="#ec-start"
+                    onClick={(e) => scrollToSection(e, '#ec-start')}
+                    className="ec-cf-btn is-solid"
+                  >
+                    <span>START A PROJECT</span>
+                    <span className="ec-cf-btn-arr">↗</span>
+                  </a>
+                  <a
+                    href="#ec-work"
+                    onClick={(e) => scrollToSection(e, '#ec-work')}
+                    className="ec-cf-btn"
+                  >
+                    <span>SEE OUR WORK</span>
+                  </a>
+                </div>
+              </div>
+
+              <div className="ec-cf-kpis">
+                <div className="ec-cf-kpi">
+                  <strong>140+</strong>
+                  <span>Stores Shipped</span>
+                </div>
+                <div className="ec-cf-kpi">
+                  <strong>2 wk</strong>
+                  <span>To First Release</span>
+                </div>
+                <div className="ec-cf-kpi">
+                  <strong>4.9/5</strong>
+                  <span>Client Rating</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 02 · Clients */}
+        <section className="ec-cf-light ec-cf-sec">
+          <div className="cg-wrap">
+            <span className="ec-cf-eyebrow">[ CLIENTS ]</span>
+            <h2 className="ec-cf-h2 ec-cf-reveal">TRUSTED BY 140+ COMMERCE TEAMS</h2>
+            <ClientsGrid />
+          </div>
+        </section>
+
+        {/* 03 · The Studio */}
+        <section className="ec-cf-light ec-cf-sec" style={{ borderTop: '1px solid var(--cg-line-light)' }}>
+          <div className="cg-wrap ec-cf-studio-grid">
+            <h2 className="ec-cf-studio-big ec-cf-reveal">
+              ENGINEERS AND DESIGNERS WHO BUILD STORES BRANDS CAN BET ON.
+            </h2>
+            <div className="ec-cf-reveal">
+              <span className="ec-cf-eyebrow">[ THE STUDIO ]</span>
+              <div className="ec-cf-meta-rows">
+                <div className="ec-cf-meta-row">
+                  <span>
+                    <b>01</b> FOUNDED
+                  </span>
+                  <span>2016</span>
+                </div>
+                <div className="ec-cf-meta-row">
+                  <span>
+                    <b>02</b> HEADQUARTERS
+                  </span>
+                  <span>BHOPAL · GLOBAL</span>
+                </div>
+                <div className="ec-cf-meta-row">
+                  <span>
+                    <b>03</b> SQUAD
+                  </span>
+                  <span>38 ENGINEERS &amp; DESIGNERS</span>
+                </div>
+              </div>
+              <p style={{ color: 'var(--cg-mut)', marginBottom: '24px' }}>
+                We replace slow templates and expensive plugin stacks with clean, custom-coded
+                e-commerce platforms where you own 100% of the code, checkout, and customer data.
+              </p>
+              <a
+                href="#ec-start"
+                onClick={(e) => scrollToSection(e, '#ec-start')}
+                className="ec-cf-btn"
+              >
+                <span>ABOUT STARCHAINLAB</span>
+                <span className="ec-cf-btn-arr">↗</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* 04 · Services Explorer */}
+        <section className="ec-cf-dark ec-cf-sec" id="ec-services">
+          <div className="cg-wrap">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '16px' }}>
+              <div>
+                <span className="ec-cf-eyebrow">[ SERVICES ]</span>
+                <h2 className="ec-cf-h2 ec-cf-reveal">WHAT WE BUILD FOR COMMERCE</h2>
+              </div>
+              <span className="ec-cf-mono" style={{ color: 'var(--cg-brass)', fontSize: '13px' }}>
+                {SERVICES[activeSvc].num} / 06
+              </span>
+            </div>
+
+            <div className="ec-cf-svc-wrap">
+              <div className="ec-cf-svc-tabs">
+                {SERVICES.map((s, idx) => (
+                  <button
+                    type="button"
+                    key={s.num}
+                    onClick={() => setActiveSvc(idx)}
+                    className={`ec-cf-svc-tab${activeSvc === idx ? ' active' : ''}`}
+                  >
+                    <span className="ec-cf-svc-tab-left">
+                      <span>{s.num}</span>
+                      <strong>{s.title}</strong>
+                    </span>
+                    <span className="ec-cf-mono">→</span>
+                  </button>
+                ))}
+              </div>
+
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeSvc}
+                  className="ec-cf-svc-panel"
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -14 }}
+                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <div className="ec-cf-svc-panel-top">
+                    <span>{SERVICES[activeSvc].layer}</span>
+                    <span>STARCHAINLAB</span>
+                  </div>
+                  <h3
+                    className="ec-cf-disp"
+                    style={{ fontSize: '30px', marginTop: '20px', textTransform: 'uppercase' }}
+                  >
+                    {SERVICES[activeSvc].title}
+                  </h3>
+                  <p style={{ color: 'rgba(255,255,255,0.78)', marginTop: '10px' }}>
+                    {SERVICES[activeSvc].desc}
+                  </p>
+                  <div className="ec-cf-svc-metric">
+                    <strong>{SERVICES[activeSvc].metric}</strong>
+                    <span>{SERVICES[activeSvc].metricLabel}</span>
+                  </div>
+                  <div className="ec-cf-tags">
+                    {SERVICES[activeSvc].stack.map((t) => (
+                      <span className="ec-cf-tag" key={t}>
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                  <a
+                    href="#ec-start"
+                    onClick={(e) => scrollToSection(e, '#ec-start')}
+                    className="ec-cf-btn is-solid"
+                  >
+                    <span>EXPLORE THE SERVICE</span>
+                    <span className="ec-cf-btn-arr">↗</span>
+                  </a>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+        </section>
+
+        {/* 05 · Selected Work */}
+        <section className="ec-cf-light ec-cf-sec" id="ec-work">
+          <div className="cg-wrap">
+            <span className="ec-cf-eyebrow">[ SELECTED WORK ]</span>
+            <h2 className="ec-cf-h2 ec-cf-reveal">STORES WE SHIPPED.</h2>
+
+            <div className="ec-cf-work-grid">
+              <div className="ec-cf-thumbs">
+                {WORK_CASES.map((w, idx) => (
+                  <button
+                    type="button"
+                    key={w.num}
+                    onClick={() => setActiveWork(idx)}
+                    className={`ec-cf-thumb${activeWork === idx ? ' active' : ''}`}
+                  >
+                    <img src={w.img} alt={w.name} loading="lazy" />
+                    <span>{w.name}</span>
+                  </button>
+                ))}
+              </div>
+
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeWork}
+                  className="ec-cf-work-detail"
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -14 }}
+                  transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <div className="ec-cf-work-hero">
+                    <img src={WORK_CASES[activeWork].img} alt={WORK_CASES[activeWork].name} />
+                  </div>
+                  <div className="ec-cf-work-body">
+                    <div className="ec-cf-mono" style={{ fontSize: '11.5px', color: 'var(--cg-brass)', marginBottom: '10px' }}>
+                      {WORK_CASES[activeWork].num} / 06 · {WORK_CASES[activeWork].name} · {WORK_CASES[activeWork].tag}
+                    </div>
+                    <h3 className="ec-cf-disp" style={{ fontSize: '26px', textTransform: 'uppercase', margin: 0 }}>
+                      {WORK_CASES[activeWork].title}
+                    </h3>
+                    <div className="ec-cf-work-res">
+                      <div>
+                        <b>{WORK_CASES[activeWork].metric}</b>
+                        <div className="ec-cf-mono" style={{ fontSize: '11px', color: 'var(--cg-mut)', marginTop: '4px' }}>
+                          {WORK_CASES[activeWork].metricNote}
+                        </div>
+                      </div>
+                      <a
+                        href="#ec-start"
+                        onClick={(e) => scrollToSection(e, '#ec-start')}
+                        className="ec-cf-btn"
+                      >
+                        <span>BUILD SIMILAR</span>
+                        <span className="ec-cf-btn-arr">↗</span>
+                      </a>
+                    </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+        </section>
+
+        {/* 06 · Process 8-Week Kanban */}
+        <section className="ec-cf-light ec-cf-sec" id="ec-process" style={{ borderTop: '1px solid var(--cg-line-light)' }}>
+          <div className="cg-wrap">
+            <span className="ec-cf-eyebrow">[ PROCESS ]</span>
+            <h2 className="ec-cf-h2 ec-cf-reveal">FROM IDEA TO LAUNCH IN 8 WEEKS.</h2>
+            <div className="ec-cf-kanban">
+              {PROCESS_STAGES.map((st) => (
+                <div className="ec-cf-kcol ec-cf-reveal" key={st.num}>
+                  <div className="ec-cf-kcol-head">
+                    <span>
+                      {st.num} · {st.title}
+                    </span>
+                    <span>{st.weeks}</span>
+                  </div>
+                  {st.tickets.map((tk) => (
+                    <div className="ec-cf-kticket" key={tk.id}>
+                      <small>{tk.id}</small>
+                      <strong>{tk.text}</strong>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 07 · Impact Commit Heatmap */}
+        <section className="ec-cf-dark ec-cf-sec">
+          <div className="cg-wrap">
+            <span className="ec-cf-eyebrow">[ IMPACT ]</span>
+            <h2 className="ec-cf-h2 ec-cf-reveal">A YEAR OF SHIPPING, ONE SQUARE A DAY.</h2>
+            <div className="ec-cf-impact-stats ec-cf-reveal">
+              <div className="ec-cf-istat">
+                <b>140+</b>
+                <span>Stores &amp; Apps Live</span>
+              </div>
+              <div className="ec-cf-istat">
+                <b>99.98%</b>
+                <span>Peak Sale Uptime</span>
+              </div>
+              <div className="ec-cf-istat">
+                <b>2 weeks</b>
+                <span>First Staging Build</span>
+              </div>
+              <div className="ec-cf-istat">
+                <b>4.9/5</b>
+                <span>Founder Rating</span>
+              </div>
+            </div>
+
+            <div className="ec-cf-heatmap-box ec-cf-reveal">
+              <div
+                className="ec-cf-mono"
+                style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11.5px', marginBottom: '16px', color: 'rgba(255,255,255,0.72)' }}
+              >
+                <span>3,412 COMMITS IN THE LAST YEAR</span>
+                <span>LESS ■ ■ ■ ■ MORE</span>
+              </div>
+              <div className="ec-cf-heatmap-grid">
+                {HEATMAP_CELLS.map((lvl, idx) => (
+                  <i key={idx} className={`ec-cf-cell${lvl ? ` ${lvl}` : ''}`} />
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 08 · Tech Stack */}
+        <section className="ec-cf-light ec-cf-sec" id="ec-stack">
+          <div className="cg-wrap">
+            <span className="ec-cf-eyebrow">[ TECH STACK ]</span>
+            <h2 className="ec-cf-h2 ec-cf-reveal">THE STACK WE BUILD WITH</h2>
+            <div className="ec-cf-filter-row">
+              {[
+                ['all', 'ALL 24'],
+                ['web', 'WEB 07'],
+                ['mobile', 'MOBILE 04'],
+                ['ai', 'AI 05'],
+                ['cloud', 'CLOUD 08'],
+              ].map(([key, label]) => (
+                <button
+                  type="button"
+                  key={key}
+                  onClick={() => setStackFilter(key)}
+                  className={`ec-cf-filter-btn${stackFilter === key ? ' active' : ''}`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <motion.div layout className="ec-cf-stack-grid">
+              <AnimatePresence mode="popLayout">
+                {filteredStack.map((tool) => (
+                  <motion.div
+                    layout
+                    initial={{ opacity: 0, scale: 0.92 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.92 }}
+                    transition={{ duration: 0.22 }}
+                    className="ec-cf-tool"
+                    key={tool.name}
+                  >
+                    <strong>{tool.name}</strong>
+                    <span>{tool.cat}</span>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* 09 · The Team */}
+        <section className="ec-cf-light ec-cf-sec" style={{ borderTop: '1px solid var(--cg-line-light)' }}>
+          <div className="cg-wrap">
+            <span className="ec-cf-eyebrow">[ THE TEAM ]</span>
+            <h2 className="ec-cf-h2 ec-cf-reveal">THE PEOPLE WHO SHIP IT</h2>
+            <div className="ec-cf-team-grid">
+              {TEAM.map((m) => (
+                <article className="ec-cf-member ec-cf-reveal" key={m.name}>
+                  <div className="ec-cf-member-img">
+                    <img src={m.img} alt={m.name} loading="lazy" />
+                    <span className="ec-cf-member-idx">{m.num}</span>
+                  </div>
+                  <div className="ec-cf-member-body">
+                    <h3>{m.name}</h3>
+                    <small>{m.role}</small>
+                    <p style={{ margin: 0, fontSize: '14px', color: 'var(--cg-mut)' }}>{m.bio}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 10 · Merged PR Client Reviews */}
+        <section className="ec-cf-dark ec-cf-sec">
+          <div className="cg-wrap">
+            <span className="ec-cf-eyebrow">[ CLIENT REVIEWS ]</span>
+            <h2 className="ec-cf-h2 ec-cf-reveal">APPROVED BY THE TEAMS WE BUILD FOR</h2>
+
+            <div className="ec-cf-pr-tabs">
+              {REVIEWS.map((r, idx) => (
+                <button
+                  type="button"
+                  key={r.key}
+                  onClick={() => setActiveReview(idx)}
+                  className={`ec-cf-pr-tab${activeReview === idx ? ' active' : ''}`}
+                >
+                  {r.client}
+                </button>
+              ))}
+            </div>
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeReview}
+                className="ec-cf-pr-box"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <div className="ec-cf-pr-head">
+                  <span>
+                    {REVIEWS[activeReview].file} · {REVIEWS[activeReview].pr}
+                  </span>
+                  <span className="ec-cf-merged">● MERGED</span>
+                </div>
+                <div className="ec-cf-pr-body">
+                  <div className="ec-cf-pr-diff">
+                    + client: {REVIEWS[activeReview].client}
+                    <br />+ scope: {REVIEWS[activeReview].scope}
+                    <br />+ status: {REVIEWS[activeReview].status}
+                  </div>
+                  <blockquote className="ec-cf-pr-quote">“{REVIEWS[activeReview].quote}”</blockquote>
+                  <div
+                    className="ec-cf-mono"
+                    style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', fontSize: '12px', color: 'rgba(255,255,255,0.72)' }}
+                  >
+                    <span>{REVIEWS[activeReview].author}</span>
+                    <span style={{ color: '#4ade80' }}>✓ APPROVED THESE CHANGES</span>
+                  </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </section>
+
+        {/* 11 · Pricing */}
+        <section className="ec-cf-light ec-cf-sec" id="ec-pricing">
+          <div className="cg-wrap">
+            <span className="ec-cf-eyebrow">[ BUILD YOUR TEAM ]</span>
+            <h2 className="ec-cf-h2 ec-cf-reveal">WAYS TO WORK WITH US</h2>
+
+            <div className="ec-cf-price-grid">
+              <div className="ec-cf-tier ec-cf-reveal">
+                <div>
+                  <span className="ec-cf-eyebrow">01 · MVP STORE SPRINT</span>
+                  <div className="ec-cf-tier-price">₹1.5L</div>
+                  <p style={{ color: 'var(--cg-mut)', marginTop: '8px' }}>
+                    Fixed-scope D2C storefront launch in 3–4 weeks.
+                  </p>
+                  <ul style={{ marginTop: '18px' }}>
+                    <li>Custom mobile-first storefront UI</li>
+                    <li>Razorpay / Stripe / UPI checkout</li>
+                    <li>Admin catalog, orders &amp; Shiprocket</li>
+                    <li>100% source code ownership</li>
+                  </ul>
+                </div>
+                <a
+                  href="#ec-start"
+                  onClick={(e) => scrollToSection(e, '#ec-start')}
+                  className="ec-cf-btn"
+                  style={{ justifyContent: 'center' }}
+                >
+                  <span>BOOK MVP SPRINT</span>
+                  <span className="ec-cf-btn-arr">↗</span>
                 </a>
               </div>
-              <div className="tp-offcanvas-2-close text-end">
-                <button type="button" className="tp-offcanvas-2-close-btn" onClick={() => setMenuOpen(false)}>
-                  <span className="text">
-                    <span>close</span>
-                  </span>
-                  <span className="d-inline-block">
-                    <span>
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect width="32.621" height="1.00918" transform="matrix(0.704882 0.709325 -0.704882 0.709325 1.0061 0)" fill="currentColor" />
-                        <rect width="32.621" height="1.00918" transform="matrix(0.704882 -0.709325 0.704882 0.709325 0 23.2842)" fill="currentColor" />
-                      </svg>
+
+              <div className="ec-cf-tier featured ec-cf-reveal">
+                <div>
+                  <span className="ec-cf-eyebrow">02 · COMMERCE SQUAD · MOST CHOSEN</span>
+                  <div className="ec-cf-tier-price">{squadPrice}/mo</div>
+                  <p style={{ color: 'rgba(255,255,255,0.72)', marginTop: '8px' }}>
+                    Senior full-stack team shipping weekly features &amp; CRO.
+                  </p>
+                  <button
+                    type="button"
+                    className={`ec-cf-addon-btn${addDesigner ? ' on' : ''}`}
+                    onClick={() => setAddDesigner((v) => !v)}
+                    style={{ margin: '14px 0' }}
+                  >
+                    <span>+ ADD FULL-TIME UX DESIGNER</span>
+                    <span>{addDesigner ? 'ADDED ✓' : '+₹60K'}</span>
+                  </button>
+                  <ul>
+                    <li>2 senior full-stack commerce engineers</li>
+                    <li>Weekly staging &amp; production sprints</li>
+                    <li>Headless web + mobile app roadmap</li>
+                    <li>Direct Slack &amp; GitHub access</li>
+                  </ul>
+                </div>
+                <a
+                  href="#ec-start"
+                  onClick={(e) => scrollToSection(e, '#ec-start')}
+                  className="ec-cf-btn is-solid"
+                  style={{ justifyContent: 'center' }}
+                >
+                  <span>LAUNCH SQUAD</span>
+                  <span className="ec-cf-btn-arr">↗</span>
+                </a>
+              </div>
+
+              <div className="ec-cf-tier ec-cf-reveal">
+                <div>
+                  <span className="ec-cf-eyebrow">03 · ENTERPRISE MARKETPLACE</span>
+                  <div className="ec-cf-tier-price">Custom</div>
+                  <p style={{ color: 'var(--cg-mut)', marginTop: '8px' }}>
+                    Multi-vendor platforms, ERP sync &amp; iOS/Android apps.
+                  </p>
+                  <ul style={{ marginTop: '18px' }}>
+                    <li>Seller onboarding &amp; commission splits</li>
+                    <li>Multi-warehouse POS &amp; GST billing</li>
+                    <li>Native Android &amp; iOS shopper apps</li>
+                    <li>99.98% uptime cloud SLA</li>
+                  </ul>
+                </div>
+                <a
+                  href="#ec-start"
+                  onClick={(e) => scrollToSection(e, '#ec-start')}
+                  className="ec-cf-btn"
+                  style={{ justifyContent: 'center' }}
+                >
+                  <span>REQUEST ARCHITECTURE</span>
+                  <span className="ec-cf-btn-arr">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 12 · FAQ */}
+        <section className="ec-cf-dark ec-cf-sec">
+          <div className="cg-wrap">
+            <span className="ec-cf-eyebrow">[ FAQ ]</span>
+            <h2 className="ec-cf-h2 ec-cf-reveal">QUESTIONS, ANSWERED</h2>
+            <div className="ec-cf-faq">
+              {FAQS.map((item, idx) => (
+                <div className="ec-cf-faq-item" key={item.q}>
+                  <button
+                    type="button"
+                    className="ec-cf-faq-btn"
+                    onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
+                  >
+                    <span className="ec-cf-faq-q">
+                      <span>{String(idx + 1).padStart(2, '0')}</span>
+                      {item.q}
                     </span>
-                  </span>
-                </button>
-              </div>
-            </div>
-            <div className="tp-offcanvas-menu counter-row">
-              <nav>
-                <ul>
-                  <li>
-                    <a href="/" onClick={(e) => onNavigate(e, '/')}>Home</a>
-                  </li>
-                  <li>
-                    <a href="#ec-about" onClick={(e) => scrollToSection(e, '#ec-about')}>About E-Commerce</a>
-                  </li>
-                  <li>
-                    <a href="#ec-projects" onClick={(e) => scrollToSection(e, '#ec-projects')}>Case Studies</a>
-                  </li>
-                  <li>
-                    <a href="#ec-services" onClick={(e) => scrollToSection(e, '#ec-services')}>Expertise</a>
-                  </li>
-                  <li>
-                    <a href="#ec-contact" onClick={(e) => scrollToSection(e, '#ec-contact')}>Contact Us</a>
-                  </li>
-                </ul>
-              </nav>
-            </div>
-          </div>
-          <div className="tp-offcanvas-2-right right-box d-none d-md-flex align-items-center justify-content-between">
-            <div className="tp-offcanvas-2-right-info">
-              <h4>E-Commerce Studio</h4>
-              <a href="mailto:hello@starchainlab.com">hello@starchainlab.com</a>
-              <a href="tel:+919104379253">+91 91043 79253</a>
-              <p style={{ marginTop: '24px', fontSize: '15px', color: 'rgba(14,15,17,0.65)' }}>
-                Bhopal · Pan-India · Global Delivery
-              </p>
-              <div style={{ marginTop: '28px', display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
-                {[
-                  ['/crm', 'CRM & ERP'],
-                  ['/marketing', 'Marketing'],
-                  ['/smart-contract', 'Smart Contracts'],
-                  ['/algo-bot', 'Algo-Bot'],
-                  ['/gaming', 'Gaming'],
-                ].map(([href, label]) => (
-                  <a
-                    key={href}
-                    href={href}
-                    onClick={(e) => onNavigate(e, href)}
-                    style={{
-                      fontSize: '13.5px',
-                      padding: '8px 16px',
-                      borderRadius: '999px',
-                      border: '1px solid rgba(14,15,17,0.18)',
-                      marginBottom: 0,
-                    }}
-                  >
-                    {label}
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div id="smooth-wrapper">
-        <div id="smooth-content">
-          <main>
-            {/* Hero Section with Agntix Mouse Image Trail */}
-            <div className="studio-hero-area p-relative fix pb-80" onMouseMove={handleHeroMouseMove}>
-              <div className="content z-index-2 d-none d-md-block">
-                {HERO_TRAIL_IMAGES.map((img, i) => (
-                  <div
-                    className="content__img"
-                    key={img}
-                    ref={(el) => {
-                      trailRefs.current[i] = el;
-                    }}
-                  >
-                    <div className="content__img-inner" style={{ backgroundImage: `url(${img})` }} />
-                  </div>
-                ))}
-              </div>
-              <div className="container container-1830">
-                <div className="studio-hero-bg">
-                  <div className="row">
-                    <div className="col-xl-12">
-                      <div className="studio-hero-info z-index-5 d-flex justify-content-md-between justify-content-center align-items-center">
-                        <a href="mailto:hello@starchainlab.com">@starchainlab</a>
-                        <span>
-                          E-Commerce <br /> Studio
-                        </span>
-                        <a href="mailto:hello@starchainlab.com">hello@starchainlab.com</a>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="row">
-                    <div className="col-xl-12">
-                      <div className="studio-hero-content text-center tp-text-perspective">
-                        <h2 className="studio-hero-title">StarchainLab</h2>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Banner Section */}
-            <div className="studio-hero-banner-area">
-              <div className="studio-hero-banner mb-20">
-                <img
-                  alt="E-Commerce Platform Showcase"
-                  loading="lazy"
-                  width="1920"
-                  height="1440"
-                  className="w-100"
-                  style={{ color: 'transparent', width: '100%', height: 'auto' }}
-                  src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1400&q=80"
-                />
-              </div>
-              <div className="container container-1830">
-                <div className="row">
-                  <div className="col-xl-12">
-                    <div className="studio-hero-banner-text d-flex justify-content-start justify-content-md-between align-items-center">
-                      <span>We</span>
-                      <span>build</span>
-                      <span>custom</span>
-                      <span>high-converting</span>
-                      <span>e-commerce</span>
-                      <span>websites</span>
-                      <span>&amp;</span>
-                      <span>marketplaces</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* About Section */}
-            <div className="studio-about-area pt-200 pb-140" id="ec-about">
-              <div className="container container-1830">
-                <div className="studio-about-wrap">
-                  <div className="row align-items-start">
-                    <div className="col-xl-10">
-                      <div className="studio-about-title-box mb-80">
-                        <span className="tp-section-subtitle-clash clash-subtitle-pos">
-                          Our <br /> Services
-                          <i>
-                            <ArrowLine width={102} />
-                          </i>
-                        </span>
-                        <h3 className="tp-section-title-clash tp-text-revel-anim">
-                          <span className="clash-subtitle-space-1">We build</span>
-                          <br /> custom e-commerce stores.
-                        </h3>
-                      </div>
-                    </div>
-                    <div className="col-xl-2 d-none d-xl-block">
-                      <div className="studio-about-thumb tp_fade_anim" data-delay="0.2">
-                        <img
-                          alt="E-Commerce Design"
-                          loading="lazy"
-                          width="270"
-                          height="180"
-                          style={{ color: 'transparent', width: '100%', height: 'auto' }}
-                          src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1200&q=80"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                  <div className="row align-items-end">
-                    <div className="col-xl-4 col-lg-6 col-md-6">
-                      <div className="studio-about-thumb thumb-1 tp_fade_anim" data-fade-from="left" data-fade-offset="60">
-                        <img
-                          alt="Storefront Architecture"
-                          loading="lazy"
-                          width="460"
-                          height="580"
-                          style={{ color: 'transparent', width: '100%', height: 'auto', objectFit: 'cover' }}
-                          src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80"
-                        />
-                      </div>
-                    </div>
-                    <div className="col-xl-4 col-lg-6 col-md-6">
-                      <div className="studio-about-content tp_text_anim">
-                        <p className="mb-30">
-                          StarchainLab engineers custom e-commerce websites, D2C storefronts, and
-                          multi-vendor marketplaces for ambitious brands &amp; enterprises.
-                        </p>
-                        <p className="mb-40">
-                          From ultra-fast product discovery to UPI, Razorpay, Stripe &amp; ERP
-                          inventory sync, we build commerce platforms you 100% own.
-                        </p>
-                        <div className="tp_fade_anim" data-delay="0.3">
-                          <a
-                            className="tp-btn-red-border"
-                            href="#ec-contact"
-                            onClick={(e) => scrollToSection(e, '#ec-contact')}
-                          >
-                            Get in Touch
-                          </a>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="col-xl-4 col-lg-6 d-none d-xl-block">
-                      <div
-                        className="studio-about-thumb text-end text-xxl-start tp_fade_anim"
-                        data-fade-from="right"
-                        data-fade-offset="60"
+                    <span className="ec-cf-mono" style={{ color: 'var(--cg-brass)' }}>
+                      {openFaq === idx ? '↓' : '→'}
+                    </span>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {openFaq === idx && (
+                      <motion.div
+                        className="ec-cf-faq-ans"
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                        style={{ overflow: 'hidden' }}
                       >
-                        <img
-                          alt="Mobile Commerce"
-                          loading="lazy"
-                          width="220"
-                          height="308"
-                          style={{ color: 'transparent', objectFit: 'cover' }}
-                          src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1000&q=80"
-                        />
-                      </div>
-                    </div>
-                  </div>
+                        {item.a}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 13 · Insights */}
+        <section className="ec-cf-light ec-cf-sec" id="ec-insights">
+          <div className="cg-wrap">
+            <span className="ec-cf-eyebrow">[ INSIGHTS ]</span>
+            <h2 className="ec-cf-h2 ec-cf-reveal">NOTES FROM THE BUILD</h2>
+            <div className="ec-cf-blog-grid">
+              {INSIGHTS.map((post) => (
+                <article className="ec-cf-post ec-cf-reveal" key={post.title}>
+                  <img src={post.img} alt={post.title} loading="lazy" />
+                  <div className="ec-cf-post-body">
+                    <span className="ec-cf-mono" style={{ fontSize: '11px', color: 'var(--cg-brass)' }}>
+                      {post.tag} · {post.meta}
+                    </span>
+                    <h3 className="ec-cf-disp" style={{ fontSize: '21px', margin: 0 }}>
+                      {post.title}
+                    </h3>
+                    <p style={{ fontSize: '14.5px', color: 'var(--cg-mut)', margin: 0 }}>{post.desc}</p>
+                    <a
+                      href="#ec-start"
+                      onClick={(e) => scrollToSection(e, '#ec-start')}
+                      className="ec-cf-mono"
+                      style={{ marginTop: 'auto', fontSize: '12px', color: 'var(--cg-ink)', fontWeight: 700, textDecoration: 'none' }}
+                    >
+                      READ →
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 14 · Final CTA */}
+        <section className="ec-cf-dark ec-cf-sec" id="ec-start">
+          <div className="cg-wrap ec-cf-cta-grid">
+            <div>
+              <span className="ec-cf-eyebrow">[ START A PROJECT ]</span>
+              <h2 className="ec-cf-h2 ec-cf-reveal">LET&apos;S BUILD YOUR STORE.</h2>
+              {!quoteSent ? (
+                <form
+                  className="ec-cf-quote-form"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    if (quoteEmail.trim()) setQuoteSent(true);
+                  }}
+                >
+                  <input
+                    type="email"
+                    required
+                    value={quoteEmail}
+                    onChange={(e) => setQuoteEmail(e.target.value)}
+                    placeholder="Work email (you@brand.com)"
+                  />
+                  <button type="submit" className="ec-cf-btn is-solid">
+                    <span>GET A QUOTE</span>
+                    <span className="ec-cf-btn-arr">↗</span>
+                  </button>
+                </form>
+              ) : (
+                <div
+                  className="ec-cf-mono"
+                  style={{ margin: '24px 0', padding: '16px', border: '1px solid var(--cg-brass)', color: '#ffffff', fontSize: '13px' }}
+                >
+                  ✓ RECEIVED ({quoteEmail}) — OUR COMMERCE ARCHITECT WILL REACH OUT WITHIN 24 HOURS.
+                </div>
+              )}
+              <div className="ec-cf-mono" style={{ display: 'grid', gap: '8px', fontSize: '12px', color: 'rgba(255,255,255,0.72)' }}>
+                <span>■ FIXED-SCOPE MILESTONES · ZERO HIDDEN FEES</span>
+                <span>■ 100% SOURCE CODE &amp; CLOUD OWNERSHIP</span>
+                <span>■ DIRECT CALL / WHATSAPP: +91 91043 79253</span>
               </div>
             </div>
 
-            {/* 4-Step DNA Section */}
-            <div className="studio-step-area pt-100 pb-195">
-              <div className="container-fluid">
-                <div className="row justify-content-center">
-                  <div className="col-xl-8">
-                    <div className="studio-about-title-box text-center mb-80">
-                      <h3 className="tp-section-title-clash tp-text-revel-anim">
-                        our 50+ high-converting stores&apos; DNA
-                      </h3>
-                    </div>
-                  </div>
-                </div>
-                <div className="row">
-                  <div className="col-xl-12">
-                    <div className="studio-step-wrap">
-                      <div className="swiper studio-step-slider-active">
-                        <div className="swiper-wrapper">
-                          {DNA_STEPS.map((step, idx) => (
-                            <div className="swiper-slide" key={step.num}>
-                              <div
-                                className="studio-step-item text-center tp_fade_anim"
-                                data-delay={(idx * 0.15).toFixed(2)}
-                                data-fade-offset="60"
-                              >
-                                <span>[ {step.num} ]</span>
-                                <h4 className="studio-step-title">
-                                  {step.title.split('\n').map((line, i) => (
-                                    <span key={line}>
-                                      {i > 0 && <br />}
-                                      {line}
-                                    </span>
-                                  ))}
-                                </h4>
-                                <p>{step.desc}</p>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div>
+              <CubeVisual />
             </div>
+          </div>
+        </section>
+      </main>
 
-            {/* Recent Projects / Case Studies */}
-            <div className="studio-project-area studio-project-ptb pb-60" id="ec-projects">
-              <div className="container container-1830">
-                <div className="studio-project-top-wrap mb-70">
-                  <div className="row">
-                    <div className="col-xxl-4 col-xl-2">
-                      <div className="studio-project-subtitle-box">
-                        <h3 className="tp-section-subtitle-clash color-red mb-0">
-                          Our <br /> case studies
-                          <i>
-                            <ArrowLine width={102} strokeWidth="1.5" />
-                          </i>
-                        </h3>
-                      </div>
-                    </div>
-                    <div className="col-xxl-8 col-xl-10">
-                      <div className="studio-project-title-wrap">
-                        <div className="row align-items-end">
-                          <div className="col-xl-8 col-lg-9">
-                            <div className="studio-project-title-box">
-                              <h3 className="tp-section-title-clash mb-0 tp-text-revel-anim">
-                                OUR RECENT PROJECTS
-                              </h3>
-                            </div>
-                          </div>
-                          <div className="col-xl-4 col-lg-3">
-                            <div className="studio-project-btn text-start text-lg-end tp_fade_anim" data-delay="0.2">
-                              <a
-                                className="tp-btn-red-border"
-                                href="#ec-contact"
-                                onClick={(e) => scrollToSection(e, '#ec-contact')}
-                              >
-                                Launch your store
-                              </a>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="studio-project-wrap">
-                  {RECENT_PROJECTS.map((proj) => (
-                    <div className="studio-project-item mb-80" key={proj.num}>
-                      <div className="row">
-                        <div className="col-xl-4">
-                          <div className="studio-project-content-wrap d-flex align-items-start tp_fade_anim">
-                            <div className="studio-project-number">
-                              <span>{proj.num}</span>
-                              <i>
-                                <ArrowLine width={202} strokeWidth="1.5" />
-                              </i>
-                            </div>
-                            <div className="studio-project-content">
-                              <h4 className="studio-project-title-sm">
-                                <a href="#ec-contact" onClick={(e) => scrollToSection(e, '#ec-contact')}>
-                                  {proj.title}
-                                </a>
-                              </h4>
-                              <span>{proj.category}</span>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="col-xl-8">
-                          <div className="not-hide-cursor">
-                            <a
-                              className="cursor-hide"
-                              data-cursor="View"
-                              href="#ec-contact"
-                              onClick={(e) => scrollToSection(e, '#ec-contact')}
-                            >
-                              <div className="studio-project-thumb">
-                                <img
-                                  alt={proj.title}
-                                  loading="lazy"
-                                  width="1092"
-                                  height="630"
-                                  style={{ color: 'transparent', width: '100%', height: 'auto' }}
-                                  src={proj.img}
-                                />
-                              </div>
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+      {/* 15 · Footer */}
+      <footer className="ec-cf-footer">
+        <div className="cg-wrap">
+          <div className="ec-cf-footer-cols">
+            <div>
+              <span className="ec-cf-eyebrow">[ STARCHAINLAB COMMERCE ]</span>
+              <a href="mailto:hello@starchainlab.com" style={{ fontSize: '20px', fontWeight: 700, color: '#ffffff' }}>
+                hello@starchainlab.com
+              </a>
+              <a href="tel:+919104379253">+91 91043 79253</a>
+              <p className="ec-cf-mono" style={{ fontSize: '11.5px', color: 'rgba(255,255,255,0.55)', marginTop: '14px' }}>
+                BHOPAL · PAN-INDIA · GLOBAL · {clock}
+              </p>
             </div>
-
-            {/* Dark Showcase Grid with Scroll Parallax */}
-            <div className="studio-showcase-area mb-200 black-bg">
-              <div className="container-fluid">
-                <div className="studio-showcase-wrap">
-                  <div className="studio-showcase-main d-flex">
-                    <div className="studio-showcase-item ec-showcase-slow d-none d-md-block">
-                      {SHOWCASE_COL_1.map((src, i) => (
-                        <div className="studio-showcase-thumb mb-30" key={`c1-${i}`}>
-                          <img alt={`Showcase 1-${i + 1}`} loading="lazy" style={{ color: 'transparent', width: '100%', height: 'auto' }} src={src} />
-                        </div>
-                      ))}
-                    </div>
-                    <div className="studio-showcase-item ec-showcase-fast">
-                      {SHOWCASE_COL_2.map((src, i) => (
-                        <div className="studio-showcase-thumb mb-30" key={`c2-${i}`}>
-                          <img alt={`Showcase 2-${i + 1}`} loading="lazy" style={{ color: 'transparent', width: '100%', height: 'auto' }} src={src} />
-                        </div>
-                      ))}
-                    </div>
-                    <div className="studio-showcase-item ec-showcase-slow d-none d-md-block">
-                      {SHOWCASE_COL_3.map((src, i) => (
-                        <div className="studio-showcase-thumb mb-30" key={`c3-${i}`}>
-                          <img alt={`Showcase 3-${i + 1}`} loading="lazy" style={{ color: 'transparent', width: '100%', height: 'auto' }} src={src} />
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div>
+              <span className="ec-cf-eyebrow">SERVICES</span>
+              <a href="#ec-services" onClick={(e) => scrollToSection(e, '#ec-services')}>Custom Storefronts</a>
+              <a href="#ec-services" onClick={(e) => scrollToSection(e, '#ec-services')}>Mobile Shopping Apps</a>
+              <a href="#ec-services" onClick={(e) => scrollToSection(e, '#ec-services')}>Multi-Vendor Marketplaces</a>
+              <a href="#ec-services" onClick={(e) => scrollToSection(e, '#ec-services')}>ERP &amp; Payments</a>
             </div>
-
-            {/* Services / Expertise List with Cursor-Following Image Reveal */}
-            <div className="studio-service-area pb-200" id="ec-services">
-              <div className="container container-1830">
-                <div className="studio-service-wrap">
-                  <div className="row">
-                    <div className="col-xl-9">
-                      <div className="studio-service-title-box mb-90">
-                        <span className="tp-section-subtitle-clash clash-subtitle-pos">
-                          Our <br /> Services
-                          <i>
-                            <ArrowLine width={102} />
-                          </i>
-                        </span>
-                        <h3 className="tp-section-title-clash tp-text-revel-anim">
-                          <span className="clash-subtitle-space-1">Explore</span>
-                          <br />
-                          Our Expertise
-                        </h3>
-                      </div>
-                    </div>
-                    <div className="col-xl-12">
-                      <div className="studio-service-item-wrap">
-                        <div className="tp-award-item-wrap p-relative">
-                          {EXPERTISE_ITEMS.map((item) => (
-                            <a key={item.num} href="#ec-contact" onClick={(e) => scrollToSection(e, '#ec-contact')}>
-                              <div className="tp-award-item hover-reveal-item p-relative" onMouseMove={handleServiceMouseMove}>
-                                <div className="row align-items-center">
-                                  <div className="col-md-8">
-                                    <div className="tp-award-box-left z-index-3">
-                                      <span className="tp-award-year">{item.num}</span>
-                                      <span className="tp-award-text">{item.title}</span>
-                                    </div>
-                                  </div>
-                                  <div className="col-md-4">
-                                    <div className="tp-award-box-right z-index-3 d-flex justify-content-start justify-content-md-end">
-                                      <span className="tp-award-icon">
-                                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                          <path
-                                            d="M1 11L11 1M11 1H1M11 1V11"
-                                            stroke="currentColor"
-                                            strokeWidth="1.5"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                          />
-                                        </svg>
-                                      </span>
-                                    </div>
-                                  </div>
-                                </div>
-                                <div className="studio-service-reveal-img" style={{ backgroundImage: `url(${item.img})` }} />
-                              </div>
-                            </a>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div>
+              <span className="ec-cf-eyebrow">COMPANY</span>
+              <a href="/" onClick={(e) => onNavigate(e, '/')}>Home</a>
+              <a href="/crm" onClick={(e) => onNavigate(e, '/crm')}>CRM &amp; ERP</a>
+              <a href="/marketing" onClick={(e) => onNavigate(e, '/marketing')}>Marketing</a>
+              <a href="/gaming" onClick={(e) => onNavigate(e, '/gaming')}>Gaming</a>
             </div>
-
-            {/* Clients Marquee (PNGs Preserved) */}
-            <div className="des-brand-area pb-200">
-              <div className="container container-1830">
-                <div className="row">
-                  <div className="col-xl-6">
-                    <div className="des-brand-title-box mb-40">
-                      <h3 className="tp-section-subtitle-clash color-red mb-0">
-                        Our clients
-                        <i>
-                          <ArrowLine width={102} />
-                        </i>
-                      </h3>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="des-brand-moving-wrap">
-                <div className="des-brand-moving-top moving-text pb-10">
-                  <div className="des-brand-item wrapper-text black-style d-flex align-items-center">
-                    {BRAND_LOGOS.map((b, i) => (
-                      <div className="des-brand-item-inner" key={`bt-${i}`}>
-                        <img alt={b.alt} loading="lazy" width={b.w} height={b.h} src={b.src} />
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <div className="des-brand-moving-bottom moving-text">
-                  <div className="des-brand-item wrapper-text black-style d-flex align-items-center">
-                    {BRAND_LOGOS.map((b, i) => (
-                      <div className="des-brand-item-inner" key={`bb-${i}`}>
-                        <img alt={b.alt} loading="lazy" width={b.w} height={b.h} src={b.src} />
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Awards & Recognition (PNGs Preserved) */}
-            <div className="studio-award-area pb-200">
-              <div className="container container-1230">
-                <div className="row">
-                  <div className="col-xl-10">
-                    <div className="studio-award-title-box mb-65">
-                      <h3 className="tp-section-title-clash tp-text-revel-anim">Awards &amp; recognition</h3>
-                    </div>
-                  </div>
-                </div>
-                <div className="row">
-                  <div className="col-xl-4 col-lg-4">
-                    <div className="studio-award-subtitle-box">
-                      <h3 className="tp-section-subtitle-clash color-red mb-0">
-                        Our <br /> Achievements
-                        <i>
-                          <ArrowLine width={102} />
-                        </i>
-                      </h3>
-                    </div>
-                  </div>
-                  <div className="col-xl-8 col-lg-8">
-                    <div className="studio-award-content-wrap">
-                      <div className="studio-award-content tp_text_anim">
-                        <p>
-                          With 50+ custom e-commerce &amp; marketplace deployments, we guarantee
-                          sub-second storefronts and reliable checkout for every project.
-                        </p>
-                      </div>
-                      <div className="row gx-55">
-                        <div className="col-md-4 mb-30">
-                          <div className="studio-award-item tp_fade_anim" data-delay="0">
-                            <div className="studio-award-icon">
-                              <img alt="Award 1" loading="lazy" width="104" height="60" src="/agntix/_next/award-1.png" />
-                            </div>
-                            <span>99.9% Store Uptime</span>
-                          </div>
-                        </div>
-                        <div className="col-md-4 mb-30">
-                          <div className="studio-award-item tp_fade_anim" data-delay="0.15">
-                            <div className="studio-award-icon">
-                              <img alt="Award 2" loading="lazy" width="60" height="60" src="/agntix/_next/award-2.png" />
-                            </div>
-                            <span>100% IP Ownership</span>
-                          </div>
-                        </div>
-                        <div className="col-md-4 mb-30">
-                          <div className="studio-award-item tp_fade_anim" data-delay="0.3">
-                            <div className="studio-award-icon">
-                              <img alt="Award 3" loading="lazy" width="55" height="60" src="/agntix/_next/award-3.png" />
-                            </div>
-                            <span>50+ Stores Shipped</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Testimonials */}
-            <div className="design-testimonial-area pb-200">
-              <div className="container container-1830">
-                <div className="row">
-                  <div className="col-xl-6">
-                    <div className="des-testtimonial-title-box mb-40">
-                      <h3 className="tp-section-subtitle-clash color-red mb-0">
-                        testimonials
-                        <i>
-                          <ArrowLine width={102} />
-                        </i>
-                      </h3>
-                    </div>
-                  </div>
-                </div>
-                <div className="design-testimonial-slide-wrap tp_fade_anim">
-                  <div className="swiper design-testimonial-active">
-                    <div className="swiper-wrapper">
-                      {[...TESTIMONIALS, ...TESTIMONIALS].map((t, idx) => (
-                        <div className="swiper-slide" key={`${t.name}-${idx}`}>
-                          <div className="design-testimonial-item">
-                            <div className="design-testimonial-author">
-                              <h4>{t.name}</h4>
-                              <span>{t.role}</span>
-                            </div>
-                            <div className="design-testimonial-review d-flex align-items-end">
-                              <h4>5.0</h4>
-                              <div className="design-testimonial-review-icon">
-                                <StarIcon />
-                                <StarIcon />
-                                <StarIcon />
-                                <StarIcon />
-                                <StarIcon />
-                              </div>
-                            </div>
-                            <div className="design-testimonial-text">
-                              <p>{t.quote}</p>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Team Section */}
-            <div className="studio-team-area mb-60">
-              <div className="container container-1460">
-                <div className="row justify-content-center">
-                  <div className="col-xl-8">
-                    <div className="studio-team-title-box tp_text_anim text-center mb-80">
-                      <h3 className="tp-section-title-clash tp-text-revel-anim fs-200 mb-20">Our Team Member</h3>
-                      <p>
-                        Our ability to combine commerce engineering and conversion <br />
-                        thinking is what fuels us as a team.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div className="studio-team-wrap z-index-5">
-                  {[0, 2, 4].map((pairStart) => (
-                    <div className="row" key={pairStart}>
-                      {TEAM_MEMBERS.slice(pairStart, pairStart + 2).map((m) => (
-                        <div className="col-md-6 col-sm-6" key={m.name}>
-                          <div className={`studio-team-thumb-wrap ${m.colCls}`}>
-                            <div className={`studio-team-thumb ${m.thumbCls} p-relative mb-120`}>
-                              <img src={m.img} alt={m.name} loading="lazy" />
-                              <div className="studio-team-content text-center">
-                                <h4 className="studio-team-title-sm">
-                                  <a href="#ec-contact" onClick={(e) => scrollToSection(e, '#ec-contact')}>
-                                    {m.name}
-                                  </a>
-                                </h4>
-                                <span>{m.role}</span>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </main>
-
-          {/* Footer */}
-          <div className="tp-footer-area tp-footer-style-6 pt-120 pb-35" style={{ backgroundColor: '#1b1b1d' }} id="ec-contact">
-            <div className="container">
-              <div className="row align-items-center">
-                <div className="col-xl-4 col-lg-4 col-md-12">
-                  <div className="tp-footer-widget tp-footer-col-1 pb-40 tp_fade_anim" data-delay="0">
-                    <h4 className="tp-footer-widget-title">
-                      Helping <br /> e-commerce brands scale.
-                    </h4>
-                    <div className="tp-footer-widget-social">
-                      <a href="/" onClick={(e) => onNavigate(e, '/')} aria-label="StarchainLab Home">
-                        <span>
-                          <svg width="12" height="16" viewBox="0 0 12 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path
-                              fillRule="evenodd"
-                              clipRule="evenodd"
-                              d="M1.82727 6.83333C1.14284 6.83333 1 6.96763 1 7.61111V8.77778C1 9.42126 1.14284 9.55556 1.82727 9.55556H3.48182V14.2222C3.48182 14.8657 3.62466 15 4.30909 15H5.96364C6.64807 15 6.79091 14.8657 6.79091 14.2222V9.55556H8.64871C9.1678 9.55556 9.30155 9.4607 9.44416 8.99145L9.7987 7.82478C10.043 7.02095 9.89246 6.83333 9.00326 6.83333H6.79091V4.88889C6.79091 4.45933 7.16129 4.11111 7.61818 4.11111H9.97273C10.6572 4.11111 10.8 3.97681 10.8 3.33333V1.77778C10.8 1.1343 10.6572 1 9.97273 1H7.61818C5.33373 1 3.48182 2.74111 3.48182 4.88889V6.83333H1.82727Z"
-                              stroke="currentColor"
-                              strokeWidth="1.5"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
-                        </span>
-                      </a>
-                      <a href="/marketing" onClick={(e) => onNavigate(e, '/marketing')} aria-label="Marketing">
-                        <span>
-                          <svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path
-                              fillRule="evenodd"
-                              clipRule="evenodd"
-                              d="M4.41177 0H0L5.23083 6.87316L0.334618 12.6389H2.59681L6.29998 8.27809L9.58823 12.5988H14L8.6172 5.52593L8.62673 5.53813L13.2614 0.0802914H10.9992L7.55741 4.13336L4.41177 0ZM2.43522 1.20371H3.80866L11.5648 11.395H10.1913L2.43522 1.20371Z"
-                              fill="currentColor"
-                            />
-                          </svg>
-                        </span>
-                      </a>
-                      <a href="/crm" onClick={(e) => onNavigate(e, '/crm')} aria-label="CRM">
-                        <span>
-                          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path
-                              d="M16.9989 10.0113C16.2575 9.87227 15.4949 9.7998 14.7168 9.7998C10.435 9.7998 6.62665 11.9938 4.19922 15.3997M14.5997 3.39941C12.0962 6.33329 8.33416 8.19931 4.12763 8.19931C3.05145 8.19931 2.00436 8.07718 1 7.84627M11.0941 17.0005C11.2946 16.0293 11.3999 15.0235 11.3999 13.9931C11.3999 8.94036 8.86738 4.47788 5 1.80078M16.9997 8.99983C16.9997 13.418 13.418 16.9997 8.99983 16.9997C4.58165 16.9997 1 13.418 1 8.99983C1 4.58165 4.58165 1 8.99983 1C13.418 1 16.9997 4.58165 16.9997 8.99983Z"
-                              stroke="currentColor"
-                              strokeWidth="1.5"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
-                        </span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-                <div className="col-xl-5 col-lg-4 col-md-6">
-                  <div className="tp-footer-widget tp-footer-col-2 pb-40 tp_fade_anim" data-delay="0.15">
-                    <h4 className="tp-footer-widget-title-sm pre mb-25">Quick links</h4>
-                    <div className="tp-footer-widget-menu">
-                      <ul>
-                        <li>
-                          <a href="/" onClick={(e) => onNavigate(e, '/')}>Home</a>
-                        </li>
-                        <li>
-                          <a href="#ec-about" onClick={(e) => scrollToSection(e, '#ec-about')}>Who we are</a>
-                        </li>
-                        <li>
-                          <a href="#ec-services" onClick={(e) => scrollToSection(e, '#ec-services')}>Services</a>
-                        </li>
-                        <li>
-                          <a href="#ec-projects" onClick={(e) => scrollToSection(e, '#ec-projects')}>Projects</a>
-                        </li>
-                        <li>
-                          <a href="/crm" onClick={(e) => onNavigate(e, '/crm')}>CRM &amp; ERP</a>
-                        </li>
-                        <li>
-                          <a href="/marketing" onClick={(e) => onNavigate(e, '/marketing')}>Marketing</a>
-                        </li>
-                        <li>
-                          <a href="/gaming" onClick={(e) => onNavigate(e, '/gaming')}>Gaming</a>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-                <div className="col-xl-3 col-lg-4 col-md-6">
-                  <div className="tp-footer-widget tp-footer-col-3 pb-40 mb-30 tp_fade_anim" data-delay="0.3">
-                    <h4 className="tp-footer-widget-title-sm pre mb-20">Contact</h4>
-                    <div className="tp-footer-widget-info">
-                      <a href="mailto:hello@starchainlab.com">hello@starchainlab.com</a>
-                      <a href="tel:+919104379253">+91 91043 79253</a>
-                    </div>
-                    <div className="tp-footer-widget-info">
-                      <a href="#ec-contact" onClick={(e) => scrollToSection(e, '#ec-contact')}>
-                        Bhopal · Pan-India · <br />
-                        Global Delivery
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div>
+              <span className="ec-cf-eyebrow">NAVIGATION</span>
+              <a href="#ec-work" onClick={(e) => scrollToSection(e, '#ec-work')}>Selected Work ↗</a>
+              <a href="#ec-process" onClick={(e) => scrollToSection(e, '#ec-process')}>Process ↗</a>
+              <a href="#ec-pricing" onClick={(e) => scrollToSection(e, '#ec-pricing')}>Pricing ↗</a>
+              <button
+                type="button"
+                className="ec-cf-btn"
+                style={{ marginTop: '10px' }}
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              >
+                BACK TO TOP ↑
+              </button>
             </div>
           </div>
 
-          <div className="tp-copyright-area tp-copyright-style-6" style={{ backgroundColor: '#1b1b1d' }}>
-            <div className="container">
-              <div className="row">
-                <div className="col-xl-12">
-                  <div className="tp-copyright-content text-center text-md-start">
-                    <h2 className="tp-copyright-big-text">StarchainLab</h2>
-                  </div>
-                </div>
-              </div>
-              <div className="tp-copyright-bottom">
-                <div className="row">
-                  <div className="col-md-6">
-                    <div className="tp-copyright-left text-center text-md-start">
-                      <span>© 2026 StarchainLab. All rights reserved.</span>
-                    </div>
-                  </div>
-                  <div className="col-md-6">
-                    <div className="tp-copyright-right text-center text-md-end">
-                      <a href="/" onClick={(e) => onNavigate(e, '/')}>Terms and Conditions</a>
-                      <a href="/" onClick={(e) => onNavigate(e, '/')}>Privacy Policy</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div className="ec-cf-wordmark">STARCHAINLAB</div>
+
+          <div className="ec-cf-copybar">
+            <span>© 2026 STARCHAINLAB. ALL RIGHTS RESERVED.</span>
+            <span>CUSTOM E-COMMERCE &amp; SOFTWARE ENGINEERING</span>
           </div>
         </div>
-      </div>
+      </footer>
     </div>
   );
 }
